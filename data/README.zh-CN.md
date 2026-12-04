@@ -2,7 +2,7 @@
 
 [English](README.md) | **简体中文**
 
-在同一批冻结输入上比较新模型，请使用 [林鸟 Benchmark v1](../benchmark/v1/README.zh-CN.md)。
+对比新模型请使用固定的 [林鸟 Benchmark 500](../benchmark/500/README.zh-CN.md)。
 
 ## 先选用途
 

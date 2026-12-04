@@ -1,0 +1,8 @@
+{
+  "file": "forest-bird-benchmark-500-v1-inputs.zip",
+  "bytes": 85895380,
+  "sha256": "d03a9eb2e7efaf9f97d895ed2070b0d0f4007f1bbc58e142edbd23e38e3912c2",
+  "pngs": 500,
+  "manifest": "manifest.json",
+  "url": "https://github.com/aoyukkk/forest-bird-af/releases/download/benchmark-500-v1/forest-bird-benchmark-500-v1-inputs.zip"
+}

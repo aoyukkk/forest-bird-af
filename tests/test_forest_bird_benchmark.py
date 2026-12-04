@@ -1,11 +1,12 @@
 from copy import deepcopy
+import hashlib
 import json
 from pathlib import Path
 import sys
 import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts/tools'))
-from forest_bird_benchmark import (BENCHMARK, FIRMWARE_THRESHOLDS, comparison, indexed,
+from forest_bird_benchmark import (BENCHMARK, BENCHMARK_500, FIRMWARE_THRESHOLDS, comparison, indexed,
                                    load_data, maximum_matches, measure, validate_predictions)
 
 
@@ -71,3 +72,25 @@ class BenchmarkTests(unittest.TestCase):
                 result, _ = measure(refs, baseline, FIRMWARE_THRESHOLDS)
                 saved = json.loads((BENCHMARK / f'firmware-{split}.json').read_text())['firmware']
                 self.assertEqual(result, {k: saved[k] for k in result})
+
+    def test_full_benchmark_has_exact_frozen_cohort_and_reproducible_firmware_score(self):
+        cohort = json.loads((BENCHMARK_500 / 'cohort.json').read_text())
+        manifest, refs, baseline = load_data('benchmark500')
+        old_train, _, _ = load_data('train')
+        old_val, _, _ = load_data('val')
+        old_test, _, _ = load_data('test')
+        train = {r['image_id']: r for r in old_train['images']}
+        quarantine = {k for k, r in train.items() if r['group'] == 'fb_0496'}
+        thin = set(sorted((k for k, r in train.items() if r['group'] == 'fb_0001'),
+                          key=lambda k: hashlib.sha256(f'forest-bird-af-500-v1:{k}'.encode()).hexdigest())[:14])
+        expect = (set(train) - quarantine - thin) | {r['image_id'] for m in (old_val, old_test) for r in m['images']}
+        self.assertEqual(len(expect), 500)
+        self.assertEqual(cohort['image_ids'], sorted(expect))
+        self.assertEqual([r['image_id'] for r in manifest['images']], sorted(expect))
+        validate_predictions(baseline, manifest)
+        with self.assertRaises(ValueError):
+            validate_predictions({k: v for k, v in baseline.items() if k in train}, manifest)
+        result, _ = measure(refs, baseline, FIRMWARE_THRESHOLDS)
+        saved = json.loads((BENCHMARK_500 / 'firmware.json').read_text())['firmware']
+        self.assertEqual(result, {k: saved[k] for k in result})
+        self.assertEqual(result['guidance']['explicit_empty'], 2)

@@ -1,4 +1,4 @@
-"""Score Forest Bird Benchmark v1 (Python standard library only)."""
+"""Score Forest Bird Benchmark 500 or a historical split (standard library only)."""
 import argparse
 from collections import Counter, defaultdict
 from contextlib import ExitStack
@@ -11,6 +11,7 @@ from zipfile import ZipFile
 
 ROOT = Path(__file__).resolve().parents[2]
 BENCHMARK = ROOT / 'benchmark' / 'v1'
+BENCHMARK_500 = ROOT / 'benchmark' / '500'
 PARTS = ('eye', 'head', 'bird')
 SLOTS = {0: 'bird', 4: 'bird', 1: 'head', 2: 'eye', 3: 'eye'}
 W, H = 384, 256
@@ -68,16 +69,24 @@ def load_data(split):
         hashes.add(image['input_sha256'])
     if any(len(v) != 1 for v in groups.values()):
         raise ValueError('Group leakage in frozen split')
+    cohort, selected_ids = None, None
+    if split == 'benchmark500':
+        cohort = read_json(BENCHMARK_500 / 'cohort.json')
+        if (cohort['benchmark'] != 'forest-bird-af-500-v1'
+                or len(cohort['image_ids']) != 500 or len(set(cohort['image_ids'])) != 500
+                or not set(cohort['image_ids']) <= images.keys()):
+            raise ValueError('Invalid frozen 500-image cohort')
+        selected_ids = set(cohort['image_ids'])
     manifest, refs, baseline = [], {}, {}
     for key, r in sorted(images.items()):
-        if r['split'] != split:
+        if (selected_ids is not None and key not in selected_ids) or (selected_ids is None and r['split'] != split):
             continue
         gt, src, native = labels[key], first_pass[key], all_preds[key]
         a = gt['annotation_image']
         if (not src['confirmed'] or src['review_status'] != 'confirmed'
                 or any(gt[k] != src[k] for k in ('items', 'presence', 'revision', 'annotation_image'))
                 or gt['presence'] not in ('present', 'absent')
-                or gt['split'] != split or not gt['in_queue']
+                or gt['split'] != r['split'] or not gt['in_queue']
                 or a['png_sha256'] != r['png_sha256']
                 or not a['input_chw_u8_sha256'] == r['input_sha256'] == native['input_sha256']
                 or not a['preprocess_id'] == r['preprocess_id'] == native['preprocess_id']
@@ -88,15 +97,24 @@ def load_data(split):
         manifest.append(dict(image_id=key, input_sha256=r['input_sha256'], png_sha256=r['png_sha256'],
                              png=f'input-png/{key}.png', chw=f'input-chw-u8/{key}.bin',
                              archive=assets[r['batch']]['file'], group=r['leakage_group_id']))
+        if cohort:
+            manifest[-1]['historical_split'] = r['split']
         baseline[key] = dict(image_id=key, input_sha256=r['input_sha256'], candidates=[
             dict(kind=SLOTS[c['class_slot']], box_xyxy=c['box_input_xyxy'], score=c['native_integer_score'] / 1000)
             for c in native['candidates'] if c['class_slot'] in SLOTS])
     archives = sorted((a for a in assets.values() if any(r['archive'] == a['file'] for r in manifest)),
                       key=lambda a: a['file'])
-    if len(manifest) != lock['split_counts'][split]:
+    if len(manifest) != (500 if cohort else lock['split_counts'][split]):
         raise ValueError('Frozen split count mismatch')
-    return dict(benchmark='forest-bird-af-v1', split=split, width=W, height=H,
-                archives=archives, images=manifest), refs, baseline
+    info = dict(benchmark=cohort['benchmark'] if cohort else 'forest-bird-af-v1', split=split, width=W,
+                height=H, archives=archives, images=manifest)
+    if cohort:
+        if (Counter(r['historical_split'] for r in manifest) != cohort['historical_split_counts']
+                or Counter(r['presence'] for r in refs.values()) != cohort['presence_counts']
+                or len({r['group'] for r in manifest}) != cohort['group_count']):
+            raise ValueError('Frozen cohort composition mismatch')
+        info['cohort_sha256'] = sha_file(BENCHMARK_500 / 'cohort.json')
+    return info, refs, baseline
 
 
 def numbers(value, count):
@@ -321,7 +339,7 @@ def verify_inputs(manifest, directory):
 def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument('action', choices=('manifest', 'prepare-inputs', 'verify-inputs', 'export-firmware', 'score'))
-    p.add_argument('--split', choices=('train', 'val', 'test'), default='test')
+    p.add_argument('--split', choices=('benchmark500', 'train', 'val', 'test'), default='benchmark500')
     p.add_argument('--archives', type=Path, help='Directory with existing GitHub Release ZIPs')
     p.add_argument('--inputs', type=Path, help='Directory containing input-png/')
     p.add_argument('--predictions', type=Path, help='New model JSONL; omitted to score Nikon firmware baseline')
@@ -360,6 +378,10 @@ def main():
                           firmware=dict(model='Nikon Z8 C3.11 resource744', body_sha256=FIRMWARE_BODY,
                                         provenance='archived original model + original firmware IPU postprocess on frozen inputs; not in-camera AF',
                                         **factory), verified_inputs=verified)
+            if 'cohort_sha256' in manifest:
+                report['cohort_sha256'] = manifest['cohort_sha256']
+                report['branch_false_locks'] = dict(rate=None, status='not_annotated',
+                                                   reason='First-round labels do not identify foreground branch surfaces')
             if a.details:
                 report['firmware']['per_image'] = factory_detail
             if a.predictions:
