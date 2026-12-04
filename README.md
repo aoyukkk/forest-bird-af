@@ -8,12 +8,13 @@ independent YOLO26-derived bird-parts experiments. Whole-camera autofocus has no
 
 **694 image assets · 547 confirmed records · 535 deduplicated usable records**
 
-Updated: **2026-10-29**.
+Updated: **2026-12-04**.
 
 ## Start here
 
 | I want to… | Open |
 |---|---|
+| Compare a new model with Nikon firmware | [Forest Bird Benchmark v1](benchmark/v1/README.md) · [Nikon test scores](benchmark/v1/firmware-test.json) |
 | Download photographs or exact 384×256 inputs | [Image downloads](data/README.md#image-downloads) |
 | Use the complete confirmed labels | [Labels and formats](data/annotations-2026-10-25/README.md) |
 | Reproduce or improve the native detector | [Training code and prerequisites](docs/training/README.md) |

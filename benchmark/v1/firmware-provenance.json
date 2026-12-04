@@ -1,0 +1,26 @@
+{
+  "model": "Nikon Z8 C3.11 resource744",
+  "resource_sha256": "c5b564ff0c08f876b717649cacdd22ae5e997e0b1239fd99f9e7300531193f72",
+  "body_sha256": "e8d371e77efc3035d0c633c8c90aa4851f1675e5abcf7999edb23adc6439722b",
+  "body_length": 1543726,
+  "body_matched_original_firmware_bytes": true,
+  "prelabel_runtime": "Five archived community runs of original model body and local firmware IPU decoder",
+  "archived_predictions_checked_against": "Previously saved original C-consumer results; tuples include ordered center, size, native score and class slot",
+  "parity": {
+    "val": {
+      "frames": 80,
+      "candidate_tuples": 219,
+      "record_mismatches": 0,
+      "historical_replay_sha256": "75f6c49c9fd604221a540d3bd14b10f44d0b4816e63a6b2dbcf9395e25b4b356"
+    },
+    "test": {
+      "frames": 80,
+      "candidate_tuples": 156,
+      "record_mismatches": 0,
+      "historical_replay_sha256": "44ddfe9169b3c5b0d906fd748d889fcf04a8be93cc8e3ace17f5caa15e41b094"
+    }
+  },
+  "new_forward_run": false,
+  "camera_AF_verified": false,
+  "firmware_or_model_files_distributed": false
+}

@@ -1,0 +1,81 @@
+{
+  "benchmark": "forest-bird-af-v1",
+  "frozen_label_round": "2026-10-25 Z8-assisted human correction round",
+  "freeze_date": "2026-12-04",
+  "labels": "data/annotations-2026-10-25/confirmed/confirmed.jsonl",
+  "first_pass": "data/annotations-2026-10-25/labels/community-corrections-v1.jsonl",
+  "split_manifest": "data/annotations-2026-10-25/splits/evaluation-split-v1.json",
+  "native_predictions": [
+    "data/community-2026-10-24/predictions.jsonl",
+    "data/community-2026-10-24-batch02/predictions.jsonl",
+    "data/community-2026-10-24-batch03/predictions.jsonl",
+    "data/community-2026-10-24-batch04/predictions.jsonl",
+    "data/community-2026-10-25-batch05/predictions.jsonl"
+  ],
+  "native_runtime_locks": [
+    "experiments/community-prelabel-2026-10-24/runtime-lock.json",
+    "experiments/community-prelabel-2026-10-24-batch02/runtime-lock.json",
+    "experiments/community-prelabel-2026-10-24-batch03/runtime-lock.json",
+    "experiments/community-prelabel-2026-10-24-batch04/runtime-lock.json",
+    "experiments/community-prelabel-2026-10-25-batch05/runtime-lock.json"
+  ],
+  "firmware_body_sha256": "e8d371e77efc3035d0c633c8c90aa4851f1675e5abcf7999edb23adc6439722b",
+  "split_counts": {
+    "train": 375,
+    "val": 80,
+    "test": 80
+  },
+  "group_counts": {
+    "train": 56,
+    "val": 6,
+    "test": 5
+  },
+  "source_sha256": {
+    "data/annotations-2026-10-25/confirmed/confirmed.jsonl": "95704a91efb9eeeaca9c9c5355f68a0ab0cf13c925051de4e2ecdd233ebc324a",
+    "data/annotations-2026-10-25/labels/community-corrections-v1.jsonl": "8e9a130d1c5cd2f5b21cb538ef761e06bfd4a85ecafc477c902fcb79c36431ce",
+    "data/annotations-2026-10-25/splits/evaluation-split-v1.json": "44ad1bee6b3e8480a52a0b978f1d49cefc0c0186d9c07256f3a7f0988229c9e4",
+    "data/community-2026-10-24/predictions.jsonl": "1c2089da0bed53c6bd28c81ef9d68bdc31f126207b8aaf09e26d18cf06c628a3",
+    "data/community-2026-10-24-batch02/predictions.jsonl": "5bd92f9e3f076f400cfa5b0cb17d615592d75c2a1c8089fb57063b73fb438c38",
+    "data/community-2026-10-24-batch03/predictions.jsonl": "527386733d3bead5342fe1dc6c132f27ba6a78056398b15de032bd191a308a56",
+    "data/community-2026-10-24-batch04/predictions.jsonl": "f7cf449a97efd09e705706ff1745633ee3f3a78f60128edf2c1319098d5efe79",
+    "data/community-2026-10-25-batch05/predictions.jsonl": "9d9eea30cbb3ae768765d96a78a974b62f12bb199195de82320c00bec23ea643",
+    "experiments/community-prelabel-2026-10-24/runtime-lock.json": "491f6ce130daebdd0e650f298afe14c82691abf810504713b638b0f969e262df",
+    "experiments/community-prelabel-2026-10-24-batch02/runtime-lock.json": "e3ef65961634f3c964a3eab87b9598ffdce0febb1870e7de9f0f698ee649d95d",
+    "experiments/community-prelabel-2026-10-24-batch03/runtime-lock.json": "8cda4949daf1334306535b4be24dfcdb7fafcab4cc55dddf92dd081e0cfc1222",
+    "experiments/community-prelabel-2026-10-24-batch04/runtime-lock.json": "6f7d09ae226d7c13d0707e47b55379694b325fbb358512acc45e55b9a8b31477",
+    "experiments/community-prelabel-2026-10-25-batch05/runtime-lock.json": "5f7ce37f9fdbfa952472d248ddeb3da183c0d297186556344f338dbc42f3e157"
+  },
+  "input_archives": {
+    "community-images-2026-10-24-v1": {
+      "file": "z8-inputs-384x256-20261024.zip",
+      "url": "https://github.com/aoyukkk/forest-bird-af/releases/download/community-images-2026-10-24-v1/z8-inputs-384x256-20261024.zip",
+      "bytes": 111906720,
+      "sha256": "7079969cde4acee2eb99bf21e1861480ad28e5b7809f05c7db145f51f839abd7"
+    },
+    "community-images-2026-10-24-v2": {
+      "file": "z8-inputs-384x256-20261024-batch02.zip",
+      "url": "https://github.com/aoyukkk/forest-bird-af/releases/download/community-images-2026-10-24-v2/z8-inputs-384x256-20261024-batch02.zip",
+      "bytes": 94750640,
+      "sha256": "d0664f3bfb7c1df5e471ba903e86aa8c3347df27ad2936a84f352a160a5b0f2b"
+    },
+    "community-images-2026-10-24-v3": {
+      "file": "z8-inputs-384x256-20261024-batch03.zip",
+      "url": "https://github.com/aoyukkk/forest-bird-af/releases/download/community-images-2026-10-24-v3/z8-inputs-384x256-20261024-batch03.zip",
+      "bytes": 19853839,
+      "sha256": "ce1a5800bce48330e82ae19ae58faab7044f227403853f2f412979bf3665b110"
+    },
+    "community-images-2026-10-24-v4": {
+      "file": "z8-inputs-384x256-20261024-batch04.zip",
+      "url": "https://github.com/aoyukkk/forest-bird-af/releases/download/community-images-2026-10-24-v4/z8-inputs-384x256-20261024-batch04.zip",
+      "bytes": 27132032,
+      "sha256": "b37da1aa12a4bf6addf24df12a43b69996a319164053938fac15b769cbcc709b"
+    },
+    "community-images-2026-10-25-v5": {
+      "file": "z8-inputs-384x256-20261025-batch05.zip",
+      "url": "https://github.com/aoyukkk/forest-bird-af/releases/download/community-images-2026-10-25-v5/z8-inputs-384x256-20261025-batch05.zip",
+      "bytes": 24876925,
+      "sha256": "e0fd935de64efe34cc97bf09789224d168f6fdc60749bfe59c485d6ff039fbb0"
+    }
+  },
+  "source_sha256_normalization": "JSON and JSONL only: replace CRLF with LF; other bytes unchanged"
+}

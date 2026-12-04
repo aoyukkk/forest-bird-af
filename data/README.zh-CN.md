@@ -2,6 +2,8 @@
 
 [English](README.md) | **简体中文**
 
+在同一批冻结输入上比较新模型，请使用 [林鸟 Benchmark v1](../benchmark/v1/README.zh-CN.md)。
+
 ## 先选用途
 
 | 需要什么 | 入口 |

@@ -1,0 +1,119 @@
+{
+  "benchmark": "forest-bird-af-v1",
+  "split": "test",
+  "firmware": {
+    "model": "Nikon Z8 C3.11 resource744",
+    "body_sha256": "e8d371e77efc3035d0c633c8c90aa4851f1675e5abcf7999edb23adc6439722b",
+    "provenance": "archived original model + original firmware IPU postprocess on frozen inputs; not in-camera AF",
+    "images": 80,
+    "detection": {
+      "bird": {
+        "tp": 31,
+        "fp": 17,
+        "fn": 52,
+        "labelled_images": 80,
+        "evaluated_images": 80,
+        "ignored_predictions": 0,
+        "precision": 0.6458333333333334,
+        "recall": 0.37349397590361444,
+        "f1": 0.4732824427480916
+      },
+      "head": {
+        "tp": 29,
+        "fp": 18,
+        "fn": 30,
+        "labelled_images": 56,
+        "evaluated_images": 56,
+        "ignored_predictions": 1,
+        "precision": 0.6170212765957447,
+        "recall": 0.4915254237288136,
+        "f1": 0.5471698113207547
+      },
+      "eye": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 18,
+        "labelled_images": 22,
+        "evaluated_images": 22,
+        "ignored_predictions": 0,
+        "precision": 0.8,
+        "recall": 0.18181818181818182,
+        "f1": 0.2962962962962963
+      },
+      "eye_8px": {
+        "tp": 4,
+        "fp": 1,
+        "fn": 18,
+        "labelled_images": 22,
+        "evaluated_images": 22,
+        "ignored_predictions": 0,
+        "precision": 0.8,
+        "recall": 0.18181818181818182,
+        "f1": 0.2962962962962963
+      }
+    },
+    "strict_macro_f1": 0.4389161834550475,
+    "guidance": {
+      "present": 80,
+      "supported": 31,
+      "outside_labelled_geometry": 16,
+      "abstain_present": 33,
+      "present_no_support_geometry": 0,
+      "explicit_empty": 0,
+      "empty_selected": 0,
+      "empty_abstain": 0,
+      "labelled_eye_frames": 22,
+      "labelled_eye_hit_4px": 4,
+      "labelled_eye_hit_8px": 4,
+      "labelled_eye_selected_miss_4px": 0,
+      "eye_selected_unassessed": 0,
+      "thresholds": {
+        "eye": 0.6,
+        "head": 0.5,
+        "bird": 0.4
+      },
+      "geometric_support_rate": 0.3875,
+      "group_macro_geometric_support_rate": 0.2862068965517241,
+      "labelled_eye_hit_rate_4px": 0.18181818181818182,
+      "explicit_empty_selection_rate": null
+    },
+    "groups": [
+      {
+        "group": "fb_0257",
+        "images": 2,
+        "present": 2,
+        "supported": 0,
+        "support_rate": 0.0
+      },
+      {
+        "group": "fb_0270",
+        "images": 6,
+        "present": 6,
+        "supported": 2,
+        "support_rate": 0.3333333333333333
+      },
+      {
+        "group": "fb_0285",
+        "images": 8,
+        "present": 8,
+        "supported": 0,
+        "support_rate": 0.0
+      },
+      {
+        "group": "fb_0517",
+        "images": 6,
+        "present": 6,
+        "supported": 4,
+        "support_rate": 0.6666666666666666
+      },
+      {
+        "group": "fb_0571",
+        "images": 58,
+        "present": 58,
+        "supported": 25,
+        "support_rate": 0.43103448275862066
+      }
+    ]
+  },
+  "verified_inputs": null
+}

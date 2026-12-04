@@ -1,0 +1,73 @@
+from copy import deepcopy
+import json
+from pathlib import Path
+import sys
+import unittest
+
+sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts/tools'))
+from forest_bird_benchmark import (BENCHMARK, FIRMWARE_THRESHOLDS, comparison, indexed,
+                                   load_data, maximum_matches, measure, validate_predictions)
+
+
+def eye(x, y=10, score=.9):
+    return dict(kind='eye', point_xy=[x, y], score=score)
+
+
+class BenchmarkTests(unittest.TestCase):
+    def test_eye_assignment_maximizes_one_to_one_matches(self):
+        self.assertEqual(maximum_matches([eye(14), eye(10)], [eye(10), eye(18)], 'eye'), 2)
+        self.assertEqual(maximum_matches([eye(14), eye(14)], [eye(10)], 'eye'), 1)
+        self.assertEqual(maximum_matches([eye(14.01)], [eye(10)], 'eye'), 0)
+
+    def test_box_threshold_and_clipping(self):
+        straight = dict(kind='bird', box_xyxy=[0, 0, 20, 10])
+        edge = dict(kind='bird', box_xyxy=[-1, 0, 10, 10])
+        self.assertEqual(maximum_matches([edge], [straight], 'bird'), 1)
+        edge['box_xyxy'][2] = 9.99
+        self.assertEqual(maximum_matches([edge], [straight], 'bird'), 0)
+
+    def test_partial_parts_and_explicit_empty_remain_separate(self):
+        bird = dict(kind='bird', box_xyxy=[0, 0, 20, 20], score=.8)
+        refs = {'a': dict(presence='present', group='g', items=[bird]),
+                'b': dict(presence='absent', group='h', items=[]),
+                'c': dict(presence='present', group='i', items=[eye(10), bird])}
+        pred = {'a': dict(candidates=[eye(10)]), 'b': dict(candidates=[eye(10)]),
+                'c': dict(candidates=[bird, eye(17)])}
+        result, detail = measure(refs, pred, FIRMWARE_THRESHOLDS)
+        self.assertEqual(result['detection']['eye']['ignored_predictions'], 1)
+        self.assertEqual(result['detection']['eye']['fp'], 2)
+        g = result['guidance']
+        self.assertEqual(g['supported'], 2)
+        self.assertEqual(g['explicit_empty_selection_rate'], 1.)
+        self.assertEqual((g['labelled_eye_hit_4px'], g['labelled_eye_hit_8px']), (0, 1))
+        self.assertEqual(g['eye_selected_unassessed'], 1)
+        self.assertEqual(detail[2]['selected_kind'], 'eye')
+
+    def test_presence_abstention_and_no_empty_denominator(self):
+        refs = {'a': dict(presence='present', group='g', items=[eye(10)])}
+        old, old_detail = measure(refs, {'a': dict(candidates=[])}, FIRMWARE_THRESHOLDS)
+        _, new_detail = measure(refs, {'a': dict(candidates=[eye(10)])}, FIRMWARE_THRESHOLDS)
+        self.assertIsNone(old['guidance']['explicit_empty_selection_rate'])
+        self.assertEqual(old['guidance']['abstain_present'], 1)
+        self.assertEqual(comparison(old_detail, new_detail)['gained_ids'], ['a'])
+
+    def test_predictions_require_all_ids_hashes_and_finite_coordinates(self):
+        manifest = {'images': [dict(image_id='a', input_sha256='a' * 64)]}
+        row = dict(image_id='a', input_sha256='a' * 64, candidates=[eye(10)])
+        validate_predictions(indexed([row]), manifest)
+        for invalid in ({}, {'a': dict(row, input_sha256='b' * 64)},
+                        {'a': dict(row, candidates=[eye(float('nan'))])},
+                        {'a': dict(row, candidates=[eye(10, score=float('inf'))])}):
+            with self.assertRaises(ValueError):
+                validate_predictions(invalid, manifest)
+        with self.assertRaises(ValueError):
+            indexed([row, deepcopy(row)])
+
+    def test_committed_firmware_scores_reproduce_on_all_splits(self):
+        for split in ('train', 'val', 'test'):
+            with self.subTest(split=split):
+                manifest, refs, baseline = load_data(split)
+                validate_predictions(baseline, manifest)
+                result, _ = measure(refs, baseline, FIRMWARE_THRESHOLDS)
+                saved = json.loads((BENCHMARK / f'firmware-{split}.json').read_text())['firmware']
+                self.assertEqual(result, {k: saved[k] for k in result})

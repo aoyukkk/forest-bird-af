@@ -7,12 +7,13 @@
 
 **694 个图片资产 · 547 条人工确认记录 · 535 条去重后可用记录**
 
-更新于 **2026-10-29**。
+更新于 **2026-12-04**。
 
 ## 从这里开始
 
 | 你想做什么 | 入口 |
 |---|---|
+| 把新模型与尼康原厂比较 | [林鸟 Benchmark v1](benchmark/v1/README.zh-CN.md) · [原厂测试成绩](benchmark/v1/firmware-test.json) |
 | 下载照片或精确的 384×256 输入 | [图片下载](data/README.zh-CN.md#图片下载) |
 | 使用完整人工确认标注 | [标注与格式](data/annotations-2026-10-25/README.zh-CN.md) |
 | 复现或改进原生识别模型 | [训练代码与依赖](docs/training/README.zh-CN.md) |

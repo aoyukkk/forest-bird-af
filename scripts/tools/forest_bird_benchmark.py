@@ -1,0 +1,384 @@
+"""Score Forest Bird Benchmark v1 (Python standard library only)."""
+import argparse
+from collections import Counter, defaultdict
+from contextlib import ExitStack
+import hashlib
+import json
+import math
+from pathlib import Path
+from zipfile import ZipFile
+
+
+ROOT = Path(__file__).resolve().parents[2]
+BENCHMARK = ROOT / 'benchmark' / 'v1'
+PARTS = ('eye', 'head', 'bird')
+SLOTS = {0: 'bird', 4: 'bird', 1: 'head', 2: 'eye', 3: 'eye'}
+W, H = 384, 256
+FIRMWARE_THRESHOLDS = dict(eye=.6, head=.5, bird=.4)
+FIRMWARE_BODY = 'e8d371e77efc3035d0c633c8c90aa4851f1675e5abcf7999edb23adc6439722b'
+
+
+def sha_file(path):
+    with path.open('rb') as f:
+        return hashlib.file_digest(f, 'sha256').hexdigest()
+
+
+def read_json(path):
+    return json.loads(path.read_text(encoding='utf-8'))
+
+
+def indexed(rows):
+    out = {}
+    for row in rows:
+        if not isinstance(row, dict) or not isinstance(row.get('image_id'), str):
+            raise ValueError('Expected an object with a string image_id')
+        key = row['image_id']
+        if key in out:
+            raise ValueError(f'Duplicate image_id: {key}')
+        out[key] = row
+    return out
+
+
+def jsonl(path):
+    return indexed(json.loads(line) for line in path.read_text(encoding='utf-8').splitlines() if line.strip())
+
+
+def load_data(split):
+    lock = read_json(BENCHMARK / 'lock.json')
+    for name, value in lock['source_sha256'].items():
+        # Ignore Git checkout line endings for source JSON/JSONL only.
+        raw = (ROOT / name).read_bytes().replace(b'\r\n', b'\n')
+        if hashlib.sha256(raw).hexdigest() != value:
+            raise ValueError(f'Frozen benchmark source changed: {name}')
+    if (lock['firmware_body_sha256'] != FIRMWARE_BODY
+            or any(read_json(ROOT / name)['model_body_sha256'] != FIRMWARE_BODY
+                   for name in lock['native_runtime_locks'])):
+        raise ValueError('Firmware model identity mismatch')
+    labels = jsonl(ROOT / lock['labels'])
+    first_pass = jsonl(ROOT / lock['first_pass'])
+    images = indexed(read_json(ROOT / lock['split_manifest'])['images'])
+    assets = lock['input_archives']
+    all_preds = indexed(row for name in lock['native_predictions'] for row in jsonl(ROOT / name).values())
+    groups = defaultdict(set)
+    hashes = set()
+    for key, image in images.items():
+        groups[image['leakage_group_id']].add(image['split'])
+        if image['input_sha256'] in hashes:
+            raise ValueError(f'Duplicate exact input in benchmark: {key}')
+        hashes.add(image['input_sha256'])
+    if any(len(v) != 1 for v in groups.values()):
+        raise ValueError('Group leakage in frozen split')
+    manifest, refs, baseline = [], {}, {}
+    for key, r in sorted(images.items()):
+        if r['split'] != split:
+            continue
+        gt, src, native = labels[key], first_pass[key], all_preds[key]
+        a = gt['annotation_image']
+        if (not src['confirmed'] or src['review_status'] != 'confirmed'
+                or any(gt[k] != src[k] for k in ('items', 'presence', 'revision', 'annotation_image'))
+                or gt['presence'] not in ('present', 'absent')
+                or gt['split'] != split or not gt['in_queue']
+                or a['png_sha256'] != r['png_sha256']
+                or not a['input_chw_u8_sha256'] == r['input_sha256'] == native['input_sha256']
+                or not a['preprocess_id'] == r['preprocess_id'] == native['preprocess_id']
+                or [a['width'], a['height']] != [W, H]):
+            raise ValueError(f'Label/input/native provenance mismatch: {key}')
+        refs[key] = dict(presence=gt['presence'], items=[i for i in gt['items'] if i['kind'] in PARTS],
+                         group=r['leakage_group_id'])
+        manifest.append(dict(image_id=key, input_sha256=r['input_sha256'], png_sha256=r['png_sha256'],
+                             png=f'input-png/{key}.png', chw=f'input-chw-u8/{key}.bin',
+                             archive=assets[r['batch']]['file'], group=r['leakage_group_id']))
+        baseline[key] = dict(image_id=key, input_sha256=r['input_sha256'], candidates=[
+            dict(kind=SLOTS[c['class_slot']], box_xyxy=c['box_input_xyxy'], score=c['native_integer_score'] / 1000)
+            for c in native['candidates'] if c['class_slot'] in SLOTS])
+    archives = sorted((a for a in assets.values() if any(r['archive'] == a['file'] for r in manifest)),
+                      key=lambda a: a['file'])
+    if len(manifest) != lock['split_counts'][split]:
+        raise ValueError('Frozen split count mismatch')
+    return dict(benchmark='forest-bird-af-v1', split=split, width=W, height=H,
+                archives=archives, images=manifest), refs, baseline
+
+
+def numbers(value, count):
+    return (isinstance(value, list) and len(value) == count
+            and all(type(x) in (int, float) and math.isfinite(x) for x in value))
+
+
+def center(item):
+    if 'point_xy' in item:
+        return item['point_xy']
+    x, y, r, b = item['box_xyxy']
+    return [(x + r) / 2, (y + b) / 2]
+
+
+def validate_predictions(rows, manifest):
+    expected = {r['image_id']: r['input_sha256'] for r in manifest['images']}
+    if set(rows) != set(expected):
+        raise ValueError(f'Image set mismatch; missing={sorted(set(expected) - set(rows))[:8]}, '
+                         f'extra={sorted(set(rows) - set(expected))[:8]}')
+    for key, row in rows.items():
+        if row.get('input_sha256') != expected[key] or not isinstance(row.get('candidates'), list):
+            raise ValueError(f'Input hash or candidates mismatch: {key}')
+        for i, c in enumerate(row['candidates']):
+            def bad(message):
+                raise ValueError(f'{key} candidate {i}: {message}')
+            if not isinstance(c, dict) or c.get('kind') not in PARTS:
+                bad('Expected eye/head/bird')
+            if not numbers([c.get('score')], 1) or not 0 <= c['score'] <= 1:
+                bad('Score must be finite in [0,1]')
+            if 'box_xyxy' in c:
+                b = c['box_xyxy']
+                if (not numbers(b, 4) or not max(0, b[0]) < min(W, b[2])
+                        or not max(0, b[1]) < min(H, b[3])):
+                    bad('Box must have positive area inside the input')
+            elif c['kind'] != 'eye' or 'point_xy' not in c:
+                bad('Head/bird require a box; eye requires a point or a box')
+            if 'point_xy' in c and (c['kind'] != 'eye' or not numbers(c['point_xy'], 2)):
+                bad('Only eye may provide an explicit point')
+            x, y = center(c)
+            if not (0 <= x < W and 0 <= y < H):
+                bad('Point/center outside the input plane')
+
+
+def ratio(a, b):
+    return a / b if b else None
+
+
+def iou(a, b):
+    def clip(x):
+        return [max(0., x[0]), max(0., x[1]), min(W, x[2]), min(H, x[3])]
+    a, b = clip(a), clip(b)
+    intersection = max(0., min(a[2], b[2]) - max(a[0], b[0])) * max(0., min(a[3], b[3]) - max(a[1], b[1]))
+    area = lambda r: (r[2] - r[0]) * (r[3] - r[1])
+    return intersection / (area(a) + area(b) - intersection)
+
+
+def maximum_matches(pred, truth, kind, radius=4):
+    """Maximum one-to-one matches at the submitted operating point (not AP)."""
+    neighbors = []
+    for p in pred:
+        neighbors.append([j for j, t in enumerate(truth)
+                          if (math.dist(center(p), center(t)) <= radius if kind == 'eye'
+                              else iou(p['box_xyxy'], t['box_xyxy']) >= .5)])
+    # Iterative augmenting paths: no Python recursion limit on crowds.
+    owner = {}
+    for start in range(len(pred)):
+        queue, predecessor, seen = [start], {}, {start}
+        free = None
+        for i in queue:
+            for j in neighbors[i]:
+                if j in predecessor:
+                    continue
+                predecessor[j] = i
+                if j not in owner:
+                    free = j
+                    break
+                k = owner[j]
+                if k not in seen:
+                    queue.append(k)
+                    seen.add(k)
+            if free is not None:
+                break
+        while free is not None:
+            i = predecessor[free]
+            old = next((j for j, k in owner.items() if k == i), None)
+            owner[free] = i
+            free = old
+    return len(owner)
+
+
+def summarize_detection(c):
+    return dict(c, precision=ratio(c['tp'], c['tp'] + c['fp']), recall=ratio(c['tp'], c['tp'] + c['fn']),
+                f1=ratio(2 * c['tp'], 2 * c['tp'] + c['fp'] + c['fn']))
+
+
+def select(candidates, thresholds):
+    for kind in PARTS:
+        eligible = [c for c in candidates if c['kind'] == kind and c['score'] >= thresholds[kind]]
+        if eligible:
+            return max(eligible, key=lambda c: c['score'])
+    return None
+
+
+def measure(refs, rows, thresholds):
+    metrics = {k: Counter(tp=0, fp=0, fn=0, labelled_images=0, evaluated_images=0,
+                          ignored_predictions=0) for k in ('bird', 'head', 'eye', 'eye_8px')}
+    totals = Counter(present=0, supported=0, outside_labelled_geometry=0, abstain_present=0,
+                     present_no_support_geometry=0, explicit_empty=0, empty_selected=0, empty_abstain=0,
+                     labelled_eye_frames=0, labelled_eye_hit_4px=0, labelled_eye_hit_8px=0,
+                     labelled_eye_selected_miss_4px=0, eye_selected_unassessed=0)
+    by_group = defaultdict(Counter)
+    detail = []
+    for key, gt in refs.items():
+        items, candidates = gt['items'], rows[key]['candidates']
+        present = gt['presence'] == 'present'
+        expected = {k: [i for i in items if i['kind'] == k] for k in PARTS}
+        stats = {}
+        for name, c in metrics.items():
+            kind = 'eye' if name == 'eye_8px' else name
+            truth = expected[kind]
+            predictions = [p for p in candidates if p['kind'] == kind]
+            c['labelled_images'] += bool(truth)
+            if not truth and present:
+                c['ignored_predictions'] += len(predictions)
+                stats[name] = None
+                continue
+            hits = maximum_matches(predictions, truth, kind, 8 if name == 'eye_8px' else 4)
+            stats[name] = dict(tp=hits, fp=len(predictions) - hits, fn=len(truth) - hits)
+            c.update(stats[name])
+            c['evaluated_images'] += 1
+        picked = select(candidates, thresholds)
+        point = center(picked) if picked else None
+        distance = min((math.dist(point, center(t)) for t in expected['eye']), default=None) if picked else None
+        is_eye = picked is not None and picked['kind'] == 'eye'
+        totals['labelled_eye_frames'] += bool(expected['eye'])
+        if is_eye and expected['eye']:
+            totals['labelled_eye_hit_4px'] += distance <= 4
+            totals['labelled_eye_hit_8px'] += distance <= 8
+            totals['labelled_eye_selected_miss_4px'] += distance > 4
+        elif is_eye and present:
+            totals['eye_selected_unassessed'] += 1
+        if not present:
+            totals['explicit_empty'] += 1
+            result = 'empty_selected' if picked else 'empty_abstain'
+        else:
+            totals['present'] += 1
+            if picked is None:
+                result = 'abstain_present'
+            elif (distance is not None and distance <= 4) or any(
+                b[0] <= point[0] <= b[2] and b[1] <= point[1] <= b[3]
+                for kind in ('head', 'bird') for b in (i['box_xyxy'] for i in expected[kind])
+            ):
+                result = 'supported'
+            else:
+                result = 'outside_labelled_geometry' if items else 'present_no_support_geometry'
+        totals[result] += 1
+        g = by_group[gt['group']]
+        g['images'] += 1
+        g['present'] += present
+        g['supported'] += result == 'supported'
+        detail.append(dict(image_id=key, group=gt['group'], presence=gt['presence'], guidance=result,
+                           selected_kind=picked['kind'] if picked else None, selected_point_xy=point,
+                           nearest_labelled_eye_px=distance, detection=stats))
+    groups = [dict(group=k, **dict(v), support_rate=ratio(v['supported'], v['present']))
+              for k, v in sorted(by_group.items())]
+    rates = [v['support_rate'] for v in groups if v['support_rate'] is not None]
+    detection = {k: summarize_detection(c) for k, c in metrics.items()}
+    f1s = [detection[k]['f1'] for k in PARTS]
+    return dict(images=len(refs), detection=detection, strict_macro_f1=sum(f1s) / 3 if None not in f1s else None,
+                guidance=dict(totals, thresholds=thresholds,
+                              geometric_support_rate=ratio(totals['supported'], totals['present']),
+                              group_macro_geometric_support_rate=ratio(sum(rates), len(rates)),
+                              labelled_eye_hit_rate_4px=ratio(totals['labelled_eye_hit_4px'], totals['labelled_eye_frames']),
+                              explicit_empty_selection_rate=ratio(totals['empty_selected'], totals['explicit_empty'])),
+                groups=groups), detail
+
+
+def comparison(firmware, other):
+    old, new = (indexed(rows) for rows in (firmware, other))
+    gain, loss = [], []
+    for key in old:
+        a, b = old[key]['guidance'] == 'supported', new[key]['guidance'] == 'supported'
+        if not a and b:
+            gain.append(key)
+        elif a and not b:
+            loss.append(key)
+    return dict(geometry_gain=len(gain), geometry_loss=len(loss), net=len(gain) - len(loss),
+                gained_ids=gain, lost_ids=loss)
+
+
+def prepare_inputs(manifest, archive_dir, target):
+    if target.exists():
+        raise ValueError(f'Use a new output directory: {target}')
+    with ExitStack() as stack:
+        zips = {}
+        for a in manifest['archives']:
+            p = archive_dir / a['file']
+            if p.stat().st_size != a['bytes'] or sha_file(p) != a['sha256']:
+                raise ValueError(f'Archive checksum mismatch: {a["file"]}')
+            zips[a['file']] = stack.enter_context(ZipFile(p))
+        # Look up exact known members, never extract arbitrary archive paths.
+        pngs = {}
+        for r in manifest['images']:
+            raw = zips[r['archive']].read(r['png'])
+            if hashlib.sha256(raw).hexdigest() != r['png_sha256']:
+                raise ValueError(f'PNG checksum mismatch: {r["image_id"]}')
+            pngs[r['png']] = raw
+        (target / 'input-png').mkdir(parents=True, exist_ok=False)
+        for name, raw in pngs.items():
+            with (target / name).open('xb') as stream:
+                stream.write(raw)
+    return verify_inputs(manifest, target)
+
+
+def verify_inputs(manifest, directory):
+    for r in manifest['images']:
+        if sha_file(directory / r['png']) != r['png_sha256']:
+            raise ValueError(f'PNG checksum mismatch: {r["image_id"]}')
+    return dict(split=manifest['split'], verified_pngs=len(manifest['images']))
+
+
+def main():
+    p = argparse.ArgumentParser(description=__doc__)
+    p.add_argument('action', choices=('manifest', 'prepare-inputs', 'verify-inputs', 'export-firmware', 'score'))
+    p.add_argument('--split', choices=('train', 'val', 'test'), default='test')
+    p.add_argument('--archives', type=Path, help='Directory with existing GitHub Release ZIPs')
+    p.add_argument('--inputs', type=Path, help='Directory containing input-png/')
+    p.add_argument('--predictions', type=Path, help='New model JSONL; omitted to score Nikon firmware baseline')
+    p.add_argument('--output', type=Path, help='New output file; omitted to print to stdout')
+    p.add_argument('--details', action='store_true', help='Include per-image assignments and guidance')
+    for kind, threshold in FIRMWARE_THRESHOLDS.items():
+        p.add_argument(f'--{kind}-threshold', type=float, default=threshold, help='Guidance only; choose on val')
+    a = p.parse_args()
+    try:
+        manifest, refs, baseline = load_data(a.split)
+        if a.action == 'export-firmware':
+            validate_predictions(baseline, manifest)
+            rows = ''.join(json.dumps(row, separators=(',', ':'), allow_nan=False) + '\n' for row in baseline.values())
+            if a.output:
+                with a.output.open('x', encoding='utf-8', newline='\n') as stream:
+                    stream.write(rows)
+            else:
+                print(rows, end='')
+            return
+        if a.action == 'manifest':
+            report = manifest
+        elif a.action in ('prepare-inputs', 'verify-inputs'):
+            if not a.inputs or (a.action == 'prepare-inputs' and not a.archives):
+                p.error('Specify --inputs and, for prepare-inputs, --archives')
+            report = prepare_inputs(manifest, a.archives, a.inputs) if a.action == 'prepare-inputs' else verify_inputs(manifest, a.inputs)
+        else:
+            thresholds = {k: getattr(a, f'{k}_threshold') for k in PARTS}
+            if any(not 0 <= v <= 1 for v in thresholds.values()):
+                p.error('Guidance thresholds must be finite and in [0,1]')
+            if not a.predictions and thresholds != FIRMWARE_THRESHOLDS:
+                p.error('Firmware baseline thresholds are locked')
+            verified = verify_inputs(manifest, a.inputs) if a.inputs else None
+            validate_predictions(baseline, manifest)
+            factory, factory_detail = measure(refs, baseline, FIRMWARE_THRESHOLDS)
+            report = dict(benchmark=manifest['benchmark'], split=a.split,
+                          firmware=dict(model='Nikon Z8 C3.11 resource744', body_sha256=FIRMWARE_BODY,
+                                        provenance='archived original model + original firmware IPU postprocess on frozen inputs; not in-camera AF',
+                                        **factory), verified_inputs=verified)
+            if a.details:
+                report['firmware']['per_image'] = factory_detail
+            if a.predictions:
+                predicted = jsonl(a.predictions)
+                validate_predictions(predicted, manifest)
+                result, detail = measure(refs, predicted, thresholds)
+                report['candidate'] = dict(predictions_sha256=sha_file(a.predictions), **result)
+                report['paired_guidance_vs_firmware'] = comparison(factory_detail, detail)
+                if a.details:
+                    report['candidate']['per_image'] = detail
+        serialized = json.dumps(report, indent=2, allow_nan=False) + '\n'
+        if a.output:
+            with a.output.open('x', encoding='utf-8', newline='\n') as stream:
+                stream.write(serialized)
+        else:
+            print(serialized, end='')
+    except (ValueError, OSError, KeyError) as exc:
+        p.exit(2, f'Benchmark error: {exc}\n')
+
+
+if __name__ == '__main__':
+    main()

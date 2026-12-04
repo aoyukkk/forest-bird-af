@@ -2,6 +2,8 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
+To compare a new model on the frozen images, use [Forest Bird Benchmark v1](../benchmark/v1/README.md).
+
 ## Choose a dataset view
 
 | Need | Entry |
