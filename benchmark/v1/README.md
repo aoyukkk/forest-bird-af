@@ -2,6 +2,8 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
+This page records the historical strict protocol. Add `--metric-protocol strict-v1` to `score` to reproduce these numbers; see [Benchmark 500](../500/README.md) for the current default.
+
 Compare a new model with **Nikon Z8 C3.11 resource744** on identical frozen **384×256 RGB inputs**. The benchmark uses the original boxes and eye points from the first human correction round, frozen on 2026-10-25. Scoring needs Python 3.11+ only. Reproducing the Nikon scores needs no GPU, images or firmware package.
 
 ## Dataset and splits

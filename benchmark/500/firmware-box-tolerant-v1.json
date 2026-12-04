@@ -1,0 +1,596 @@
+{
+  "benchmark": "forest-bird-af-500-v1",
+  "split": "benchmark500",
+  "firmware": {
+    "model": "Nikon Z8 C3.11 resource744",
+    "body_sha256": "e8d371e77efc3035d0c633c8c90aa4851f1675e5abcf7999edb23adc6439722b",
+    "provenance": "archived original model + original firmware IPU postprocess on frozen inputs; not in-camera AF",
+    "images": 500,
+    "detection": {
+      "bird": {
+        "tp": 217,
+        "fp": 123,
+        "fn": 294,
+        "labelled_images": 493,
+        "evaluated_images": 495,
+        "ignored_predictions": 2,
+        "precision": 0.638235294117647,
+        "recall": 0.4246575342465753,
+        "f1": 0.5099882491186839
+      },
+      "head": {
+        "tp": 184,
+        "fp": 108,
+        "fn": 193,
+        "labelled_images": 367,
+        "evaluated_images": 369,
+        "ignored_predictions": 26,
+        "precision": 0.6301369863013698,
+        "recall": 0.4880636604774536,
+        "f1": 0.5500747384155455
+      },
+      "eye": {
+        "tp": 50,
+        "fp": 8,
+        "fn": 150,
+        "labelled_images": 192,
+        "evaluated_images": 194,
+        "ignored_predictions": 1,
+        "precision": 0.8620689655172413,
+        "recall": 0.25,
+        "f1": 0.3875968992248062
+      },
+      "eye_8px": {
+        "tp": 50,
+        "fp": 8,
+        "fn": 150,
+        "labelled_images": 192,
+        "evaluated_images": 194,
+        "ignored_predictions": 1,
+        "precision": 0.8620689655172413,
+        "recall": 0.25,
+        "f1": 0.3875968992248062
+      }
+    },
+    "strict_macro_f1": 0.48255329558634524,
+    "guidance": {
+      "present": 498,
+      "supported": 233,
+      "outside_labelled_geometry": 85,
+      "abstain_present": 180,
+      "present_no_support_geometry": 0,
+      "explicit_empty": 2,
+      "empty_selected": 0,
+      "empty_abstain": 2,
+      "labelled_eye_frames": 192,
+      "labelled_eye_hit_4px": 49,
+      "labelled_eye_hit_8px": 49,
+      "labelled_eye_selected_miss_4px": 6,
+      "eye_selected_unassessed": 1,
+      "thresholds": {
+        "eye": 0.6,
+        "head": 0.5,
+        "bird": 0.4
+      },
+      "geometric_support_rate": 0.4678714859437751,
+      "group_macro_geometric_support_rate": 0.4348368761271257,
+      "labelled_eye_hit_rate_4px": 0.2552083333333333,
+      "explicit_empty_selection_rate": 0.0
+    },
+    "groups": [
+      {
+        "group": "fb_0001",
+        "images": 118,
+        "present": 118,
+        "supported": 58,
+        "support_rate": 0.4915254237288136
+      },
+      {
+        "group": "fb_0135",
+        "images": 1,
+        "present": 1,
+        "supported": 0,
+        "support_rate": 0.0
+      },
+      {
+        "group": "fb_0136",
+        "images": 1,
+        "present": 1,
+        "supported": 0,
+        "support_rate": 0.0
+      },
+      {
+        "group": "fb_0137",
+        "images": 1,
+        "present": 1,
+        "supported": 1,
+        "support_rate": 1.0
+      },
+      {
+        "group": "fb_0138",
+        "images": 1,
+        "present": 1,
+        "supported": 1,
+        "support_rate": 1.0
+      },
+      {
+        "group": "fb_0139",
+        "images": 1,
+        "present": 1,
+        "supported": 0,
+        "support_rate": 0.0
+      },
+      {
+        "group": "fb_0140",
+        "images": 1,
+        "present": 1,
+        "supported": 1,
+        "support_rate": 1.0
+      },
+      {
+        "group": "fb_0141",
+        "images": 1,
+        "present": 1,
+        "supported": 0,
+        "support_rate": 0.0
+      },
+      {
+        "group": "fb_0142",
+        "images": 1,
+        "present": 1,
+        "supported": 0,
+        "support_rate": 0.0
+      },
+      {
+        "group": "fb_0143",
+        "images": 1,
+        "present": 1,
+        "supported": 0,
+        "support_rate": 0.0
+      },
+      {
+        "group": "fb_0144",
+        "images": 1,
+        "present": 1,
+        "supported": 1,
+        "support_rate": 1.0
+      },
+      {
+        "group": "fb_0145",
+        "images": 1,
+        "present": 1,
+        "supported": 0,
+        "support_rate": 0.0
+      },
+      {
+        "group": "fb_0146",
+        "images": 1,
+        "present": 1,
+        "supported": 1,
+        "support_rate": 1.0
+      },
+      {
+        "group": "fb_0147",
+        "images": 1,
+        "present": 1,
+        "supported": 1,
+        "support_rate": 1.0
+      },
+      {
+        "group": "fb_0148",
+        "images": 1,
+        "present": 1,
+        "supported": 0,
+        "support_rate": 0.0
+      },
+      {
+        "group": "fb_0149",
+        "images": 1,
+        "present": 1,
+        "supported": 1,
+        "support_rate": 1.0
+      },
+      {
+        "group": "fb_0150",
+        "images": 1,
+        "present": 1,
+        "supported": 0,
+        "support_rate": 0.0
+      },
+      {
+        "group": "fb_0151",
+        "images": 1,
+        "present": 1,
+        "supported": 0,
+        "support_rate": 0.0
+      },
+      {
+        "group": "fb_0152",
+        "images": 1,
+        "present": 1,
+        "supported": 1,
+        "support_rate": 1.0
+      },
+      {
+        "group": "fb_0153",
+        "images": 2,
+        "present": 2,
+        "supported": 0,
+        "support_rate": 0.0
+      },
+      {
+        "group": "fb_0155",
+        "images": 1,
+        "present": 1,
+        "supported": 1,
+        "support_rate": 1.0
+      },
+      {
+        "group": "fb_0156",
+        "images": 1,
+        "present": 1,
+        "supported": 1,
+        "support_rate": 1.0
+      },
+      {
+        "group": "fb_0157",
+        "images": 1,
+        "present": 1,
+        "supported": 1,
+        "support_rate": 1.0
+      },
+      {
+        "group": "fb_0158",
+        "images": 1,
+        "present": 1,
+        "supported": 0,
+        "support_rate": 0.0
+      },
+      {
+        "group": "fb_0159",
+        "images": 1,
+        "present": 1,
+        "supported": 0,
+        "support_rate": 0.0
+      },
+      {
+        "group": "fb_0160",
+        "images": 1,
+        "present": 1,
+        "supported": 0,
+        "support_rate": 0.0
+      },
+      {
+        "group": "fb_0161",
+        "images": 1,
+        "present": 1,
+        "supported": 0,
+        "support_rate": 0.0
+      },
+      {
+        "group": "fb_0162",
+        "images": 1,
+        "present": 1,
+        "supported": 0,
+        "support_rate": 0.0
+      },
+      {
+        "group": "fb_0163",
+        "images": 1,
+        "present": 1,
+        "supported": 0,
+        "support_rate": 0.0
+      },
+      {
+        "group": "fb_0164",
+        "images": 1,
+        "present": 1,
+        "supported": 0,
+        "support_rate": 0.0
+      },
+      {
+        "group": "fb_0165",
+        "images": 1,
+        "present": 1,
+        "supported": 0,
+        "support_rate": 0.0
+      },
+      {
+        "group": "fb_0166",
+        "images": 1,
+        "present": 1,
+        "supported": 0,
+        "support_rate": 0.0
+      },
+      {
+        "group": "fb_0167",
+        "images": 1,
+        "present": 1,
+        "supported": 1,
+        "support_rate": 1.0
+      },
+      {
+        "group": "fb_0168",
+        "images": 1,
+        "present": 1,
+        "supported": 0,
+        "support_rate": 0.0
+      },
+      {
+        "group": "fb_0169",
+        "images": 1,
+        "present": 1,
+        "supported": 1,
+        "support_rate": 1.0
+      },
+      {
+        "group": "fb_0170",
+        "images": 1,
+        "present": 1,
+        "supported": 0,
+        "support_rate": 0.0
+      },
+      {
+        "group": "fb_0171",
+        "images": 2,
+        "present": 2,
+        "supported": 2,
+        "support_rate": 1.0
+      },
+      {
+        "group": "fb_0173",
+        "images": 24,
+        "present": 23,
+        "supported": 16,
+        "support_rate": 0.6956521739130435
+      },
+      {
+        "group": "fb_0209",
+        "images": 3,
+        "present": 3,
+        "supported": 0,
+        "support_rate": 0.0
+      },
+      {
+        "group": "fb_0218",
+        "images": 1,
+        "present": 1,
+        "supported": 0,
+        "support_rate": 0.0
+      },
+      {
+        "group": "fb_0241",
+        "images": 12,
+        "present": 12,
+        "supported": 11,
+        "support_rate": 0.9166666666666666
+      },
+      {
+        "group": "fb_0257",
+        "images": 2,
+        "present": 2,
+        "supported": 0,
+        "support_rate": 0.0
+      },
+      {
+        "group": "fb_0259",
+        "images": 9,
+        "present": 9,
+        "supported": 5,
+        "support_rate": 0.5555555555555556
+      },
+      {
+        "group": "fb_0270",
+        "images": 6,
+        "present": 6,
+        "supported": 2,
+        "support_rate": 0.3333333333333333
+      },
+      {
+        "group": "fb_0283",
+        "images": 2,
+        "present": 2,
+        "supported": 2,
+        "support_rate": 1.0
+      },
+      {
+        "group": "fb_0285",
+        "images": 8,
+        "present": 8,
+        "supported": 0,
+        "support_rate": 0.0
+      },
+      {
+        "group": "fb_0293",
+        "images": 1,
+        "present": 1,
+        "supported": 0,
+        "support_rate": 0.0
+      },
+      {
+        "group": "fb_0294",
+        "images": 1,
+        "present": 1,
+        "supported": 1,
+        "support_rate": 1.0
+      },
+      {
+        "group": "fb_0295",
+        "images": 1,
+        "present": 1,
+        "supported": 1,
+        "support_rate": 1.0
+      },
+      {
+        "group": "fb_0296",
+        "images": 1,
+        "present": 1,
+        "supported": 0,
+        "support_rate": 0.0
+      },
+      {
+        "group": "fb_0297",
+        "images": 10,
+        "present": 10,
+        "supported": 6,
+        "support_rate": 0.6
+      },
+      {
+        "group": "fb_0364",
+        "images": 13,
+        "present": 13,
+        "supported": 13,
+        "support_rate": 1.0
+      },
+      {
+        "group": "fb_0377",
+        "images": 20,
+        "present": 20,
+        "supported": 7,
+        "support_rate": 0.35
+      },
+      {
+        "group": "fb_0401",
+        "images": 4,
+        "present": 4,
+        "supported": 1,
+        "support_rate": 0.25
+      },
+      {
+        "group": "fb_0408",
+        "images": 6,
+        "present": 6,
+        "supported": 6,
+        "support_rate": 1.0
+      },
+      {
+        "group": "fb_0415",
+        "images": 7,
+        "present": 7,
+        "supported": 4,
+        "support_rate": 0.5714285714285714
+      },
+      {
+        "group": "fb_0446",
+        "images": 5,
+        "present": 5,
+        "supported": 1,
+        "support_rate": 0.2
+      },
+      {
+        "group": "fb_0456",
+        "images": 9,
+        "present": 9,
+        "supported": 4,
+        "support_rate": 0.4444444444444444
+      },
+      {
+        "group": "fb_0465",
+        "images": 1,
+        "present": 1,
+        "supported": 0,
+        "support_rate": 0.0
+      },
+      {
+        "group": "fb_0466",
+        "images": 22,
+        "present": 22,
+        "supported": 14,
+        "support_rate": 0.6363636363636364
+      },
+      {
+        "group": "fb_0488",
+        "images": 8,
+        "present": 8,
+        "supported": 8,
+        "support_rate": 1.0
+      },
+      {
+        "group": "fb_0517",
+        "images": 6,
+        "present": 6,
+        "supported": 4,
+        "support_rate": 0.6666666666666666
+      },
+      {
+        "group": "fb_0523",
+        "images": 1,
+        "present": 1,
+        "supported": 1,
+        "support_rate": 1.0
+      },
+      {
+        "group": "fb_0524",
+        "images": 43,
+        "present": 43,
+        "supported": 13,
+        "support_rate": 0.3023255813953488
+      },
+      {
+        "group": "fb_0571",
+        "images": 58,
+        "present": 58,
+        "supported": 25,
+        "support_rate": 0.43103448275862066
+      },
+      {
+        "group": "fb_0635",
+        "images": 60,
+        "present": 59,
+        "supported": 15,
+        "support_rate": 0.2542372881355932
+      }
+    ],
+    "detection_box_tolerant": {
+      "bird": {
+        "tp": 226,
+        "fp": 114,
+        "fn": 285,
+        "labelled_images": 493,
+        "evaluated_images": 495,
+        "ignored_predictions": 2,
+        "precision": 0.6647058823529411,
+        "recall": 0.44227005870841485,
+        "f1": 0.5311398354876615
+      },
+      "head": {
+        "tp": 188,
+        "fp": 104,
+        "fn": 189,
+        "labelled_images": 367,
+        "evaluated_images": 369,
+        "ignored_predictions": 26,
+        "precision": 0.6438356164383562,
+        "recall": 0.4986737400530504,
+        "f1": 0.5620328849028401
+      },
+      "eye": {
+        "tp": 50,
+        "fp": 8,
+        "fn": 150,
+        "labelled_images": 192,
+        "evaluated_images": 194,
+        "ignored_predictions": 1,
+        "precision": 0.8620689655172413,
+        "recall": 0.25,
+        "f1": 0.3875968992248062
+      }
+    },
+    "box_tolerant_macro_f1": 0.49358987320510267
+  },
+  "verified_inputs": null,
+  "metric_protocol": {
+    "id": "box-tolerant-v1",
+    "primary": "box_tolerant_macro_f1",
+    "strict_box_iou": 0.5,
+    "tolerant_box_iou": 0.3,
+    "extra_match_requires_prediction_center_in_reference": true,
+    "eye_distance_px": 4
+  },
+  "cohort_sha256": "109957e9640c55a86924265a709b3c869cab567048850db9cf0fc86c356fc042",
+  "branch_false_locks": {
+    "rate": null,
+    "status": "not_annotated",
+    "reason": "First-round labels do not identify foreground branch surfaces"
+  }
+}

@@ -4,7 +4,7 @@
 
 **林鸟 Benchmark 500** 固定 500 张图片和第一轮人工标注，用于比较第三方模型与 Nikon Z8 C3.11 原厂检测器。分别评估鸟框、头框、眼点和最终落点的几何支持。
 
-[下载 500 张输入](https://github.com/aoyukkk/forest-bird-af/releases/download/benchmark-500-v1/forest-bird-benchmark-500-v1-inputs.zip) · [给新模型打分](benchmark/500/README.zh-CN.md) · [原厂基线](benchmark/500/firmware.json)
+[下载 500 张输入](https://github.com/aoyukkk/forest-bird-af/releases/download/benchmark-500-v1/forest-bird-benchmark-500-v1-inputs.zip) · [给新模型打分](benchmark/500/README.zh-CN.md) · [原厂基线](benchmark/500/firmware-box-tolerant-v1.json)
 
 完整数据、原有划分和历史训练实验保留供复现。
 

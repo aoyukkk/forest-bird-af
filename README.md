@@ -6,7 +6,7 @@
 Nikon Z8 C3.11 factory detector on 500 fixed images with first-round human labels.
 It measures bird boxes, head boxes, eye points and geometric guidance.
 
-[Download the 500-image bundle](https://github.com/aoyukkk/forest-bird-af/releases/download/benchmark-500-v1/forest-bird-benchmark-500-v1-inputs.zip) · [Score a new model](benchmark/500/README.md) · [Nikon baseline](benchmark/500/firmware.json)
+[Download the 500-image bundle](https://github.com/aoyukkk/forest-bird-af/releases/download/benchmark-500-v1/forest-bird-benchmark-500-v1-inputs.zip) · [Score a new model](benchmark/500/README.md) · [Nikon baseline](benchmark/500/firmware-box-tolerant-v1.json)
 
 The full dataset, earlier splits and training experiments remain available for reproducibility.
 

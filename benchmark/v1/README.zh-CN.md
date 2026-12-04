@@ -2,6 +2,8 @@
 
 [English](README.md) | **简体中文**
 
+本页记录历史严格口径。要复现本页分数，请在 `score` 命令加上 `--metric-protocol strict-v1`；当前默认口径见 [Benchmark 500](../500/README.zh-CN.md)。
+
 用同一批冻结的 **384×256 RGB 输入**，对比新模型与 **Nikon Z8 C3.11 原厂 resource744**。参考标注取自 2026-10-25 的第一轮人工纠错快照，保留当时的框和眼点。评测脚本只需 Python 3.11+，复现原厂分数无需 GPU、图片或厂商模型。
 
 ## 数据与划分

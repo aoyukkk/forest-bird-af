@@ -4,7 +4,7 @@
 
 A fixed **500-image** public evaluation set for comparing third-party bird models with the Nikon Z8 C3.11 factory detector. Inputs are previously published **384×256 RGB PNGs**. Bird boxes, head boxes and eye points come from the first human correction round.
 
-[Download all 500 inputs (one ZIP, 85.9 MB)](https://github.com/aoyukkk/forest-bird-af/releases/download/benchmark-500-v1/forest-bird-benchmark-500-v1-inputs.zip) · [ZIP checksum](input-bundle.json) · [Frozen cohort and exclusions](cohort.json) · [Firmware scores](firmware.json)
+[Download all 500 inputs (one ZIP, 85.9 MB)](https://github.com/aoyukkk/forest-bird-af/releases/download/benchmark-500-v1/forest-bird-benchmark-500-v1-inputs.zip) · [ZIP checksum](input-bundle.json) · [Frozen cohort and exclusions](cohort.json) · [Current firmware scores](firmware-box-tolerant-v1.json) · [Legacy scores](firmware.json)
 
 From the 535 confirmed deduplicated frames, retain every historical validation and test image. Drop training group `fb_0496` (21 images) because of a suspected related validation scene, then remove 14 bird-present images from the largest remaining training group by a fixed hash order on image IDs. Selection does not use model scores. The 500 include **340 historical train, 80 validation and 80 test images** across 66 groups, with 498 bird-present and two explicitly empty frames.
 
@@ -12,19 +12,28 @@ A third-party model that has not used these data can score all 500 after locking
 
 ## Nikon baseline on all 500
 
-| Metric | Nikon Z8 C3.11 |
+| Detection metric | Current primary | Legacy strict |
+|---|---:|---:|
+| Bird box F1 | 53.11% | 51.00% |
+| Head box F1 | 56.20% | 55.01% |
+| Eye point F1 (distance ≤ 4 px) | 38.76% | 38.76% |
+| Three-part macro F1 | **49.36%** | 48.26% |
+
+| Guidance metric (unchanged) | Nikon Z8 C3.11 |
 |---|---:|
-| Bird box F1 (IoU ≥ 0.50) | 51.00% |
-| Head box F1 (IoU ≥ 0.50) | 55.01% |
-| Eye point F1 (distance ≤ 4 px) | 38.76% |
-| Strict macro F1 | **48.26%** |
 | Geometrically supported final point | **233/498 (46.79%)** |
 | Geometric support, equal-group mean | 43.48% |
 | Selected eye hit (≤ 4 px) | 49/192 eye-labelled frames (25.52%) |
 | Selected point outside labels / abstained on bird-present frames | 85 / 180 |
 | Selection on confirmed empty frames | 0/2 (too few to estimate false lock rate) |
 
-Scores use [verified archived firmware outputs](../v1/firmware-provenance.json) and the [original metric definitions](../v1/README.md#metric-definitions-and-comparison-rules). Geometric support does not establish optical focus. Unlabelled parts are not negatives.
+Scores use [verified archived firmware outputs](../v1/firmware-provenance.json). Geometric support does not establish optical focus. Unlabelled parts are not negatives.
+
+### Primary protocol: tolerant head and bird boxes
+
+The default `box-tolerant-v1` retains all strict matches (IoU ≥ 0.50). Below 0.50, a same-class box also matches when **IoU ≥ 0.30 and the predicted box center lies inside the reference box**. Matching remains one-to-one. This accepts boxes that are looser or tighter around a target while excluding very low overlap and off-target centers on the new branch of the rule. Eye matching stays at ≤ 4 px. Guidance and explicit-empty rules still follow the [historical definitions](../v1/README.md#metric-definitions-and-comparison-rules).
+
+The primary JSON fields are `detection_box_tolerant` and `box_tolerant_macro_f1`; `detection` and `strict_macro_f1` retain strict scores. Add `--metric-protocol strict-v1` for exact legacy replay. This revision follows inspection of example frames; rescore all models with the same protocol before comparing them.
 
 ## Score a new model
 

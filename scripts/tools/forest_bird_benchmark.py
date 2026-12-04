@@ -17,6 +17,8 @@ SLOTS = {0: 'bird', 4: 'bird', 1: 'head', 2: 'eye', 3: 'eye'}
 W, H = 384, 256
 FIRMWARE_THRESHOLDS = dict(eye=.6, head=.5, bird=.4)
 FIRMWARE_BODY = 'e8d371e77efc3035d0c633c8c90aa4851f1675e5abcf7999edb23adc6439722b'
+STRICT_BOX_IOU = .50
+TOLERANT_BOX_IOU = .30
 
 
 def sha_file(path):
@@ -171,13 +173,25 @@ def iou(a, b):
     return intersection / (area(a) + area(b) - intersection)
 
 
-def maximum_matches(pred, truth, kind, radius=4):
+def box_match(prediction, reference, tolerant=False):
+    reference_box = reference['box_xyxy']
+    overlap = iou(prediction['box_xyxy'], reference_box)
+    if overlap >= STRICT_BOX_IOU:
+        return True
+    if not tolerant or overlap < TOLERANT_BOX_IOU:
+        return False
+    x, y = center(prediction)
+    l, t, r, b = reference_box
+    return l <= x <= r and t <= y <= b
+
+
+def maximum_matches(pred, truth, kind, radius=4, *, tolerant_boxes=False):
     """Maximum one-to-one matches at the submitted operating point (not AP)."""
     neighbors = []
     for p in pred:
         neighbors.append([j for j, t in enumerate(truth)
                           if (math.dist(center(p), center(t)) <= radius if kind == 'eye'
-                              else iou(p['box_xyxy'], t['box_xyxy']) >= .5)])
+                              else box_match(p, t, tolerant_boxes))])
     # Iterative augmenting paths: no Python recursion limit on crowds.
     owner = {}
     for start in range(len(pred)):
@@ -218,9 +232,12 @@ def select(candidates, thresholds):
     return None
 
 
-def measure(refs, rows, thresholds):
+def measure(refs, rows, thresholds, *, include_tolerant=False):
+    kinds = {k:k for k in ('bird', 'head', 'eye')} | {'eye_8px':'eye'}
+    if include_tolerant:
+        kinds.update(bird_tolerant='bird', head_tolerant='head')
     metrics = {k: Counter(tp=0, fp=0, fn=0, labelled_images=0, evaluated_images=0,
-                          ignored_predictions=0) for k in ('bird', 'head', 'eye', 'eye_8px')}
+                          ignored_predictions=0) for k in kinds}
     totals = Counter(present=0, supported=0, outside_labelled_geometry=0, abstain_present=0,
                      present_no_support_geometry=0, explicit_empty=0, empty_selected=0, empty_abstain=0,
                      labelled_eye_frames=0, labelled_eye_hit_4px=0, labelled_eye_hit_8px=0,
@@ -233,7 +250,7 @@ def measure(refs, rows, thresholds):
         expected = {k: [i for i in items if i['kind'] == k] for k in PARTS}
         stats = {}
         for name, c in metrics.items():
-            kind = 'eye' if name == 'eye_8px' else name
+            kind = kinds[name]
             truth = expected[kind]
             predictions = [p for p in candidates if p['kind'] == kind]
             c['labelled_images'] += bool(truth)
@@ -241,7 +258,8 @@ def measure(refs, rows, thresholds):
                 c['ignored_predictions'] += len(predictions)
                 stats[name] = None
                 continue
-            hits = maximum_matches(predictions, truth, kind, 8 if name == 'eye_8px' else 4)
+            hits = maximum_matches(predictions, truth, kind, 8 if name == 'eye_8px' else 4,
+                                   tolerant_boxes=name.endswith('_tolerant'))
             stats[name] = dict(tp=hits, fp=len(predictions) - hits, fn=len(truth) - hits)
             c.update(stats[name])
             c['evaluated_images'] += 1
@@ -275,21 +293,32 @@ def measure(refs, rows, thresholds):
         g['images'] += 1
         g['present'] += present
         g['supported'] += result == 'supported'
-        detail.append(dict(image_id=key, group=gt['group'], presence=gt['presence'], guidance=result,
+        tolerant_stats = {k:stats.pop(k+'_tolerant') for k in ('bird','head')} if include_tolerant else None
+        row_detail = dict(image_id=key, group=gt['group'], presence=gt['presence'], guidance=result,
                            selected_kind=picked['kind'] if picked else None, selected_point_xy=point,
-                           nearest_labelled_eye_px=distance, detection=stats))
+                           nearest_labelled_eye_px=distance, detection=stats)
+        if include_tolerant:
+            row_detail['detection_box_tolerant'] = dict(tolerant_stats, eye=stats['eye'])
+        detail.append(row_detail)
     groups = [dict(group=k, **dict(v), support_rate=ratio(v['supported'], v['present']))
               for k, v in sorted(by_group.items())]
     rates = [v['support_rate'] for v in groups if v['support_rate'] is not None]
-    detection = {k: summarize_detection(c) for k, c in metrics.items()}
+    detection = {k: summarize_detection(metrics[k]) for k in ('bird','head','eye','eye_8px')}
     f1s = [detection[k]['f1'] for k in PARTS]
-    return dict(images=len(refs), detection=detection, strict_macro_f1=sum(f1s) / 3 if None not in f1s else None,
+    report = dict(images=len(refs), detection=detection, strict_macro_f1=sum(f1s) / 3 if None not in f1s else None,
                 guidance=dict(totals, thresholds=thresholds,
                               geometric_support_rate=ratio(totals['supported'], totals['present']),
                               group_macro_geometric_support_rate=ratio(sum(rates), len(rates)),
                               labelled_eye_hit_rate_4px=ratio(totals['labelled_eye_hit_4px'], totals['labelled_eye_frames']),
                               explicit_empty_selection_rate=ratio(totals['empty_selected'], totals['explicit_empty'])),
-                groups=groups), detail
+                groups=groups)
+    if include_tolerant:
+        tolerant = {k:summarize_detection(metrics[k+'_tolerant']) for k in ('bird','head')}
+        tolerant['eye'] = detection['eye']
+        f1s = [tolerant[k]['f1'] for k in PARTS]
+        report.update(detection_box_tolerant=tolerant,
+                      box_tolerant_macro_f1=sum(f1s) / 3 if None not in f1s else None)
+    return report, detail
 
 
 def comparison(firmware, other):
@@ -344,6 +373,8 @@ def main():
     p.add_argument('--inputs', type=Path, help='Directory containing input-png/')
     p.add_argument('--predictions', type=Path, help='New model JSONL; omitted to score Nikon firmware baseline')
     p.add_argument('--output', type=Path, help='New output file; omitted to print to stdout')
+    p.add_argument('--metric-protocol', choices=('box-tolerant-v1','strict-v1'), default='box-tolerant-v1',
+                   help='Default adds the tolerant primary metric; strict-v1 replays legacy reports')
     p.add_argument('--details', action='store_true', help='Include per-image assignments and guidance')
     for kind, threshold in FIRMWARE_THRESHOLDS.items():
         p.add_argument(f'--{kind}-threshold', type=float, default=threshold, help='Guidance only; choose on val')
@@ -373,11 +404,17 @@ def main():
                 p.error('Firmware baseline thresholds are locked')
             verified = verify_inputs(manifest, a.inputs) if a.inputs else None
             validate_predictions(baseline, manifest)
-            factory, factory_detail = measure(refs, baseline, FIRMWARE_THRESHOLDS)
+            tolerant = a.metric_protocol == 'box-tolerant-v1'
+            factory, factory_detail = measure(refs, baseline, FIRMWARE_THRESHOLDS, include_tolerant=tolerant)
             report = dict(benchmark=manifest['benchmark'], split=a.split,
                           firmware=dict(model='Nikon Z8 C3.11 resource744', body_sha256=FIRMWARE_BODY,
                                         provenance='archived original model + original firmware IPU postprocess on frozen inputs; not in-camera AF',
                                         **factory), verified_inputs=verified)
+            if tolerant:
+                report['metric_protocol'] = dict(id=a.metric_protocol, primary='box_tolerant_macro_f1',
+                                                 strict_box_iou=STRICT_BOX_IOU, tolerant_box_iou=TOLERANT_BOX_IOU,
+                                                 extra_match_requires_prediction_center_in_reference=True,
+                                                 eye_distance_px=4)
             if 'cohort_sha256' in manifest:
                 report['cohort_sha256'] = manifest['cohort_sha256']
                 report['branch_false_locks'] = dict(rate=None, status='not_annotated',
@@ -387,7 +424,7 @@ def main():
             if a.predictions:
                 predicted = jsonl(a.predictions)
                 validate_predictions(predicted, manifest)
-                result, detail = measure(refs, predicted, thresholds)
+                result, detail = measure(refs, predicted, thresholds, include_tolerant=tolerant)
                 report['candidate'] = dict(predictions_sha256=sha_file(a.predictions), **result)
                 report['paired_guidance_vs_firmware'] = comparison(factory_detail, detail)
                 if a.details:

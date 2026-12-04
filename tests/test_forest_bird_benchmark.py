@@ -27,6 +27,31 @@ class BenchmarkTests(unittest.TestCase):
         edge['box_xyxy'][2] = 9.99
         self.assertEqual(maximum_matches([edge], [straight], 'bird'), 0)
 
+    def test_size_tolerance_preserves_old_hits_and_rejects_offset_or_huge_boxes(self):
+        def box(coords): return dict(kind='bird', box_xyxy=coords)
+        ref = box([100, 100, 120, 120])
+        big, small = box([92,92,128,128]), box([106,102,114,118])
+        shifted, huge = box([79,100,110,120]), box([80,80,140,140])
+        self.assertEqual(maximum_matches([big], [ref], 'bird'), 0)
+        self.assertEqual(maximum_matches([small], [ref], 'bird'), 0)
+        for cand in (big,small,ref):
+            self.assertEqual(maximum_matches([cand], [ref], 'bird', tolerant_boxes=True), 1)
+        for cand in (shifted,huge):
+            self.assertEqual(maximum_matches([cand], [ref], 'bird', tolerant_boxes=True), 0)
+        self.assertEqual(maximum_matches([big,small], [ref], 'bird', tolerant_boxes=True), 1)
+
+    def test_relaxed_metrics_do_not_change_eye_guidance_or_old_counts(self):
+        ref = dict(kind='head', box_xyxy=[100,100,120,120])
+        head = dict(kind='head', box_xyxy=[92,92,128,128], score=.9)
+        refs = {'a':dict(presence='present',group='g',items=[ref,eye(111,111)])}
+        rows = {'a':dict(candidates=[head,eye(115.1,111)])}
+        strict, old = measure(refs,rows,FIRMWARE_THRESHOLDS)
+        relaxed, new = measure(refs,rows,FIRMWARE_THRESHOLDS,include_tolerant=True)
+        self.assertEqual({k:relaxed[k] for k in strict}, strict)
+        self.assertEqual(relaxed['detection_box_tolerant']['head']['tp'], 1)
+        self.assertEqual(relaxed['detection_box_tolerant']['eye']['tp'], 0)
+        self.assertEqual({k:new[0][k] for k in old[0]}, old[0])
+
     def test_partial_parts_and_explicit_empty_remain_separate(self):
         bird = dict(kind='bird', box_xyxy=[0, 0, 20, 20], score=.8)
         refs = {'a': dict(presence='present', group='g', items=[bird]),
@@ -94,3 +119,7 @@ class BenchmarkTests(unittest.TestCase):
         saved = json.loads((BENCHMARK_500 / 'firmware.json').read_text())['firmware']
         self.assertEqual(result, {k: saved[k] for k in result})
         self.assertEqual(result['guidance']['explicit_empty'], 2)
+        expanded, _ = measure(refs, baseline, FIRMWARE_THRESHOLDS, include_tolerant=True)
+        current = json.loads((BENCHMARK_500 / 'firmware-box-tolerant-v1.json').read_text())
+        self.assertEqual(expanded, {k: current['firmware'][k] for k in expanded})
+        self.assertEqual(current['metric_protocol']['primary'], 'box_tolerant_macro_f1')
