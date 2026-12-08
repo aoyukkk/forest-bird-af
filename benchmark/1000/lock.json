@@ -1,0 +1,34 @@
+{
+  "benchmark": "forest-bird-af-1000-v1",
+  "release_date": "2026-12-09",
+  "hard_benchmark": "forest-bird-af-500-v1",
+  "hard_cohort_sha256": "109957e9640c55a86924265a709b3c869cab567048850db9cf0fc86c356fc042",
+  "ordinary_count": 500,
+  "standby_excluded": 18,
+  "source_counts": {
+    "local-photo": 154,
+    "NABirds": 346
+  },
+  "historical_source_id_overlap": {
+    "parts-yolo-v3": {
+      "public_train": 306,
+      "public_val": 39,
+      "not-matched": 1
+    },
+    "public-expansion-v2": {
+      "not-matched": 346
+    }
+  },
+  "firmware_body_sha256": "e8d371e77efc3035d0c633c8c90aa4851f1675e5abcf7999edb23adc6439722b",
+  "annotation": "Nikon Z8-assisted human correction; latest accepted revisions",
+  "caveats": {
+    "fb_0721": "Additional visible bird not labelled",
+    "fb_0863": "Partial secondary bird at right frame edge not labelled",
+    "fb_1134": "Eye not annotated; retained head box"
+  },
+  "sha256": {
+    "ordinary-manifest.jsonl": "cf85f351cf2151538a689a7e4e5d712df345f04a92cffedac52d579e5a769f33",
+    "ordinary-labels.jsonl": "26c6eec25eebe276241bff54a74c8212b583b8a2cb39d01363b885721dc5fdb2",
+    "ordinary-firmware.jsonl": "5b9e8eaf4366082abf523d88681145ded9c90dc5892b4c802a65ddff442861b0"
+  }
+}

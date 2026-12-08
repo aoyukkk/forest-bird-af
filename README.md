@@ -2,21 +2,19 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-**Forest Bird Benchmark 500** compares third-party bird detectors against the
-Nikon Z8 C3.11 factory detector on 500 fixed images with first-round human labels.
-It measures bird boxes, head boxes, eye points and geometric guidance.
+**Forest Bird Benchmark 1000 is annotated and frozen.** It combines **Benchmark 500 Hard** (the original public 500 images) with **Benchmark 500 Ordinary** (500 newly annotated images). Report bird boxes, head boxes, eye points and offline geometric guidance separately for each cohort.
 
-[Download the 500-image bundle](https://github.com/aoyukkk/forest-bird-af/releases/download/benchmark-500-v1/forest-bird-benchmark-500-v1-inputs.zip) · [Score a new model](benchmark/500/README.md) · [Nikon baseline](benchmark/500/firmware-box-tolerant-v1.json)
+[Benchmark 1000 protocol and scoring](benchmark/1000/README.md) · [Nikon results by cohort](benchmark/1000/firmware-box-tolerant-v1.json) · [Download the 500 public hard inputs](https://github.com/aoyukkk/forest-bird-af/releases/download/benchmark-500-v1/forest-bird-benchmark-500-v1-inputs.zip)
 
-The full dataset, earlier splits and training experiments remain available for reproducibility.
+The ordinary cohort publishes annotations, input hashes and Nikon predictions, not images or model inputs without redistribution clearance. Historical splits and scores are unchanged.
 
-Updated: **2026-12-04**.
+Updated: **2026-12-09**.
 
 ## Start here
 
 | I want to… | Open |
 |---|---|
-| Compare a new model with Nikon firmware | [Benchmark 500](benchmark/500/README.md) |
+| Compare a new model with Nikon firmware | [Benchmark 1000](benchmark/1000/README.md) · [Benchmark 500 Hard](benchmark/500/README.md) |
 | Reuse the historical test split and metrics | [Historical protocol](benchmark/v1/README.md) · [80-image Nikon test scores](benchmark/v1/firmware-test.json) |
 | Download photographs or exact 384×256 inputs | [Image downloads](data/README.md#image-downloads) |
 | Use the complete confirmed labels | [Labels and formats](data/annotations-2026-10-25/README.md) |

@@ -1,6 +1,8 @@
-# Forest Bird Benchmark 500
+# Forest Bird Benchmark 500 Hard
 
 **English** | [简体中文](README.zh-CN.md)
+
+This is the hard cohort of [Benchmark 1000](../1000/README.md). The original 500 images, labels, download URLs and commands are unchanged.
 
 A fixed **500-image** public evaluation set for comparing third-party bird models with the Nikon Z8 C3.11 factory detector. Inputs are previously published **384×256 RGB PNGs**. Bird boxes, head boxes and eye points come from the first human correction round.
 

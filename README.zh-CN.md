@@ -2,19 +2,19 @@
 
 [English](README.md) | **简体中文**
 
-**林鸟 Benchmark 500** 固定 500 张图片和第一轮人工标注，用于比较第三方模型与 Nikon Z8 C3.11 原厂检测器。分别评估鸟框、头框、眼点和最终落点的几何支持。
+**林鸟 Benchmark 1000 已完成标注并冻结**：由 **Benchmark 500 难例**（原有公开 500 张）和 **Benchmark 500 常规**（新标注 500 张）组成。两组分别报告鸟框、头框、眼点和离线几何落点，不用总分掩盖难例表现。
 
-[下载 500 张输入](https://github.com/aoyukkk/forest-bird-af/releases/download/benchmark-500-v1/forest-bird-benchmark-500-v1-inputs.zip) · [给新模型打分](benchmark/500/README.zh-CN.md) · [原厂基线](benchmark/500/firmware-box-tolerant-v1.json)
+[Benchmark 1000 说明与评分](benchmark/1000/README.zh-CN.md) · [原厂分组成绩](benchmark/1000/firmware-box-tolerant-v1.json) · [下载 500 张公开难例](https://github.com/aoyukkk/forest-bird-af/releases/download/benchmark-500-v1/forest-bird-benchmark-500-v1-inputs.zip)
 
-完整数据、原有划分和历史训练实验保留供复现。
+常规组公开标注、输入哈希和原厂候选，不分发未获再分发许可的照片或输入。历史划分与成绩保持不变。
 
-更新于 **2026-12-04**。
+更新于 **2026-12-09**。
 
 ## 从这里开始
 
 | 你想做什么 | 入口 |
 |---|---|
-| 把新模型与尼康原厂比较 | [林鸟 Benchmark 500](benchmark/500/README.zh-CN.md) |
+| 把新模型与尼康原厂比较 | [Benchmark 1000](benchmark/1000/README.zh-CN.md) · [Benchmark 500 难例](benchmark/500/README.zh-CN.md) |
 | 复跑历史测试集及指标 | [历史协议](benchmark/v1/README.zh-CN.md) · [80 张原厂测试成绩](benchmark/v1/firmware-test.json) |
 | 下载照片或精确的 384×256 输入 | [图片下载](data/README.zh-CN.md#图片下载) |
 | 使用完整人工确认标注 | [标注与格式](data/annotations-2026-10-25/README.zh-CN.md) |
