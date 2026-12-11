@@ -48,11 +48,29 @@ def load():
     return lock, {'hard': hard, 'ordinary': normal}
 
 
-def measure(refs, predictions, *, group_ready):
-    score, _ = bm.measure(refs, predictions, bm.FIRMWARE_THRESHOLDS, include_tolerant=True)
+def tiny_bird_refs(refs, max_extent_px=40.0):
+    out = {}
+    for key, gt in refs.items():
+        if gt['presence'] != 'present':
+            continue
+        boxes = ([i['box_xyxy'] for i in gt['items'] if i['kind'] == 'bird']
+                 or [i['box_xyxy'] for i in gt['items'] if i['kind'] == 'head'])
+        if boxes and max(max(b[2] - b[0], b[3] - b[1]) for b in boxes) < max_extent_px:
+            out[key] = gt
+    return out
+
+
+def measure(refs, predictions, *, group_ready, thresholds=None, include_composite=True):
+    thr = bm.FIRMWARE_THRESHOLDS if thresholds is None else thresholds
+    score, _ = bm.measure(refs, predictions, thr, include_tolerant=True)
     score.pop('groups')
     if not group_ready:
         score['guidance'].pop('group_macro_geometric_support_rate')
+    if include_composite:
+        score['composite_af_v3'] = bm.score_composite_v3(refs, predictions, thr)
+        tiny = tiny_bird_refs(refs)
+        if tiny:
+            score['composite_af_v3_tiny_lt40px'] = bm.score_composite_v3(tiny, predictions, thr)
     return score
 
 
@@ -63,6 +81,11 @@ def main():
     p.add_argument('--inputs', type=Path, help='Root containing exact input-png/ images')
     p.add_argument('--predictions', type=Path, help='Candidate JSONL; requires --inputs and exact subset coverage')
     p.add_argument('--output', type=Path, help='Write a new file')
+    p.add_argument('--metric-protocol', choices=('composite-af-v3', 'box-tolerant-v1'), default='composite-af-v3',
+                   help='Default adds composite-af-v3 alongside box-tolerant F1; box-tolerant-v1 replays legacy baseline')
+    for kind, threshold in bm.FIRMWARE_THRESHOLDS.items():
+        p.add_argument(f'--{kind}-threshold', type=float, default=threshold,
+                       help='Candidate operating threshold for guidance and composite-af-v3 (firmware stays locked)')
     args = p.parse_args()
     try:
         lock, subsets = load()
@@ -74,6 +97,11 @@ def main():
         bm.validate_predictions(stock, manifest)
         if args.predictions is not None and (args.action != 'score' or not args.inputs):
             p.error('--predictions requires score and --inputs')
+        cand_thresholds = {k: getattr(args, f'{k}_threshold') for k in bm.PARTS}
+        if any(not 0 <= v <= 1 for v in cand_thresholds.values()):
+            p.error('Thresholds must be finite and in [0,1]')
+        if not args.predictions and cand_thresholds != bm.FIRMWARE_THRESHOLDS:
+            p.error('Firmware baseline thresholds are locked')
         if args.action == 'manifest':
             report = manifest
         elif args.action == 'verify-inputs':
@@ -84,21 +112,28 @@ def main():
             report = None
         else:
             verified = bm.verify_inputs(manifest, args.inputs) if args.inputs else None
+            include_composite = args.metric_protocol == 'composite-af-v3'
             results = {}
-            prediction_sets = {'firmware': stock}
+            prediction_sets = {'firmware': (stock, bm.FIRMWARE_THRESHOLDS)}
             if args.predictions:
                 candidate = bm.jsonl(args.predictions)
                 bm.validate_predictions(candidate, manifest)
-                prediction_sets['candidate'] = candidate
-            for name, predictions in prediction_sets.items():
-                results[name] = dict(cohorts={key: measure(dataset[1], predictions, group_ready=key=='hard')
-                                               for key, dataset in picked.items()})
+                prediction_sets['candidate'] = (candidate, cand_thresholds)
+            for name, (predictions, thr) in prediction_sets.items():
+                results[name] = dict(cohorts={
+                    key: measure(dataset[1], predictions, group_ready=key == 'hard',
+                                 thresholds=thr, include_composite=include_composite)
+                    for key, dataset in picked.items()
+                })
                 if args.subset == 'all':
-                    results[name]['pooled'] = measure(refs, predictions, group_ready=False)
+                    results[name]['pooled'] = measure(refs, predictions, group_ready=False,
+                                                      thresholds=thr, include_composite=include_composite)
             report = dict(benchmark=lock['benchmark'], subset=args.subset, images=len(refs),
-                          metric_protocol='box-tolerant-v1', verified_inputs=verified,
+                          metric_protocol=args.metric_protocol, verified_inputs=verified,
                           firmware_body_sha256=bm.FIRMWARE_BODY,
                           branch_false_locks=None, **results)
+            if include_composite:
+                report['composite_protocol'] = bm.COMPOSITE_V3_PROTOCOL
             if args.predictions:
                 report['predictions_sha256'] = bm.sha_file(args.predictions)
         output = (''.join(json.dumps(row, allow_nan=False, separators=(',', ':'))+'\n' for row in stock.values())

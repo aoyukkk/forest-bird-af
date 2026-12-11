@@ -1,0 +1,502 @@
+{
+  "benchmark": "forest-bird-af-1000-v1",
+  "subset": "all",
+  "images": 1000,
+  "metric_protocol": "composite-af-v3",
+  "verified_inputs": null,
+  "firmware_body_sha256": "e8d371e77efc3035d0c633c8c90aa4851f1675e5abcf7999edb23adc6439722b",
+  "branch_false_locks": null,
+  "firmware": {
+    "cohorts": {
+      "hard": {
+        "images": 500,
+        "detection": {
+          "bird": {
+            "tp": 217,
+            "fp": 123,
+            "fn": 294,
+            "labelled_images": 493,
+            "evaluated_images": 495,
+            "ignored_predictions": 2,
+            "precision": 0.638235294117647,
+            "recall": 0.4246575342465753,
+            "f1": 0.5099882491186839
+          },
+          "head": {
+            "tp": 184,
+            "fp": 108,
+            "fn": 193,
+            "labelled_images": 367,
+            "evaluated_images": 369,
+            "ignored_predictions": 26,
+            "precision": 0.6301369863013698,
+            "recall": 0.4880636604774536,
+            "f1": 0.5500747384155455
+          },
+          "eye": {
+            "tp": 50,
+            "fp": 8,
+            "fn": 150,
+            "labelled_images": 192,
+            "evaluated_images": 194,
+            "ignored_predictions": 1,
+            "precision": 0.8620689655172413,
+            "recall": 0.25,
+            "f1": 0.3875968992248062
+          },
+          "eye_8px": {
+            "tp": 50,
+            "fp": 8,
+            "fn": 150,
+            "labelled_images": 192,
+            "evaluated_images": 194,
+            "ignored_predictions": 1,
+            "precision": 0.8620689655172413,
+            "recall": 0.25,
+            "f1": 0.3875968992248062
+          }
+        },
+        "strict_macro_f1": 0.48255329558634524,
+        "guidance": {
+          "present": 498,
+          "supported": 233,
+          "outside_labelled_geometry": 85,
+          "abstain_present": 180,
+          "present_no_support_geometry": 0,
+          "explicit_empty": 2,
+          "empty_selected": 0,
+          "empty_abstain": 2,
+          "labelled_eye_frames": 192,
+          "labelled_eye_hit_4px": 49,
+          "labelled_eye_hit_8px": 49,
+          "labelled_eye_selected_miss_4px": 6,
+          "eye_selected_unassessed": 1,
+          "thresholds": {
+            "eye": 0.6,
+            "head": 0.5,
+            "bird": 0.4
+          },
+          "geometric_support_rate": 0.4678714859437751,
+          "group_macro_geometric_support_rate": 0.4348368761271257,
+          "labelled_eye_hit_rate_4px": 0.2552083333333333,
+          "explicit_empty_selection_rate": 0.0
+        },
+        "detection_box_tolerant": {
+          "bird": {
+            "tp": 226,
+            "fp": 114,
+            "fn": 285,
+            "labelled_images": 493,
+            "evaluated_images": 495,
+            "ignored_predictions": 2,
+            "precision": 0.6647058823529411,
+            "recall": 0.44227005870841485,
+            "f1": 0.5311398354876615
+          },
+          "head": {
+            "tp": 188,
+            "fp": 104,
+            "fn": 189,
+            "labelled_images": 367,
+            "evaluated_images": 369,
+            "ignored_predictions": 26,
+            "precision": 0.6438356164383562,
+            "recall": 0.4986737400530504,
+            "f1": 0.5620328849028401
+          },
+          "eye": {
+            "tp": 50,
+            "fp": 8,
+            "fn": 150,
+            "labelled_images": 192,
+            "evaluated_images": 194,
+            "ignored_predictions": 1,
+            "precision": 0.8620689655172413,
+            "recall": 0.25,
+            "f1": 0.3875968992248062
+          }
+        },
+        "box_tolerant_macro_f1": 0.49358987320510267,
+        "composite_af_v3": {
+          "protocol": "composite-af-v3",
+          "thresholds": {
+            "eye": 0.6,
+            "head": 0.5,
+            "bird": 0.4
+          },
+          "present_frames": 498,
+          "explicit_empty_frames": 2,
+          "explicit_empty_selected": 0,
+          "score_v3": 37.370281124497936,
+          "score_v2": 38.25301204819273,
+          "background_box_penalty": -0.882730923694779,
+          "support_rate": 0.4678714859437751,
+          "eye_hit_rate_adaptive": 0.3854166666666667,
+          "head_only_rate": 0.21084337349397592,
+          "body_only_rate": 0.10843373493975904,
+          "abstain_rate": 0.3614457831325301,
+          "outside_primary_count": 85,
+          "outside_primary_rate": 0.1706827309236948,
+          "pure_outside_count": 65,
+          "pure_outside_rate": 0.13052208835341367,
+          "correctable_outside_count": 20,
+          "correctable_outside_rate": 0.040160642570281124,
+          "avg_admitted_boxes": 1.4176706827309238,
+          "avg_background_boxes": 0.3895582329317269,
+          "high_conf_background_boxes_080": 57
+        },
+        "composite_af_v3_tiny_lt40px": {
+          "protocol": "composite-af-v3",
+          "thresholds": {
+            "eye": 0.6,
+            "head": 0.5,
+            "bird": 0.4
+          },
+          "present_frames": 132,
+          "explicit_empty_frames": 0,
+          "explicit_empty_selected": 0,
+          "score_v3": 5.239015151515151,
+          "score_v2": 5.871212121212123,
+          "background_box_penalty": -0.6321969696969698,
+          "support_rate": 0.15151515151515152,
+          "eye_hit_rate_adaptive": 0.04,
+          "head_only_rate": 0.05303030303030303,
+          "body_only_rate": 0.09090909090909091,
+          "abstain_rate": 0.6363636363636364,
+          "outside_primary_count": 28,
+          "outside_primary_rate": 0.21212121212121213,
+          "pure_outside_count": 27,
+          "pure_outside_rate": 0.20454545454545456,
+          "correctable_outside_count": 1,
+          "correctable_outside_rate": 0.007575757575757576,
+          "avg_admitted_boxes": 0.5454545454545454,
+          "avg_background_boxes": 0.3560606060606061,
+          "high_conf_background_boxes_080": 12
+        }
+      },
+      "ordinary": {
+        "images": 500,
+        "detection": {
+          "bird": {
+            "tp": 499,
+            "fp": 17,
+            "fn": 5,
+            "labelled_images": 500,
+            "evaluated_images": 500,
+            "ignored_predictions": 0,
+            "precision": 0.9670542635658915,
+            "recall": 0.9900793650793651,
+            "f1": 0.9784313725490196
+          },
+          "head": {
+            "tp": 484,
+            "fp": 71,
+            "fn": 16,
+            "labelled_images": 497,
+            "evaluated_images": 497,
+            "ignored_predictions": 1,
+            "precision": 0.872072072072072,
+            "recall": 0.968,
+            "f1": 0.9175355450236967
+          },
+          "eye": {
+            "tp": 337,
+            "fp": 37,
+            "fn": 116,
+            "labelled_images": 443,
+            "evaluated_images": 443,
+            "ignored_predictions": 8,
+            "precision": 0.9010695187165776,
+            "recall": 0.7439293598233996,
+            "f1": 0.814993954050786
+          },
+          "eye_8px": {
+            "tp": 356,
+            "fp": 18,
+            "fn": 97,
+            "labelled_images": 443,
+            "evaluated_images": 443,
+            "ignored_predictions": 8,
+            "precision": 0.9518716577540107,
+            "recall": 0.7858719646799117,
+            "f1": 0.8609431680773881
+          }
+        },
+        "strict_macro_f1": 0.9036536238745008,
+        "guidance": {
+          "present": 500,
+          "supported": 494,
+          "outside_labelled_geometry": 2,
+          "abstain_present": 4,
+          "present_no_support_geometry": 0,
+          "explicit_empty": 0,
+          "empty_selected": 0,
+          "empty_abstain": 0,
+          "labelled_eye_frames": 443,
+          "labelled_eye_hit_4px": 330,
+          "labelled_eye_hit_8px": 348,
+          "labelled_eye_selected_miss_4px": 31,
+          "eye_selected_unassessed": 6,
+          "thresholds": {
+            "eye": 0.6,
+            "head": 0.5,
+            "bird": 0.4
+          },
+          "geometric_support_rate": 0.988,
+          "labelled_eye_hit_rate_4px": 0.744920993227991,
+          "explicit_empty_selection_rate": null
+        },
+        "detection_box_tolerant": {
+          "bird": {
+            "tp": 499,
+            "fp": 17,
+            "fn": 5,
+            "labelled_images": 500,
+            "evaluated_images": 500,
+            "ignored_predictions": 0,
+            "precision": 0.9670542635658915,
+            "recall": 0.9900793650793651,
+            "f1": 0.9784313725490196
+          },
+          "head": {
+            "tp": 487,
+            "fp": 68,
+            "fn": 13,
+            "labelled_images": 497,
+            "evaluated_images": 497,
+            "ignored_predictions": 1,
+            "precision": 0.8774774774774775,
+            "recall": 0.974,
+            "f1": 0.9232227488151659
+          },
+          "eye": {
+            "tp": 337,
+            "fp": 37,
+            "fn": 116,
+            "labelled_images": 443,
+            "evaluated_images": 443,
+            "ignored_predictions": 8,
+            "precision": 0.9010695187165776,
+            "recall": 0.7439293598233996,
+            "f1": 0.814993954050786
+          }
+        },
+        "box_tolerant_macro_f1": 0.9055493584716571,
+        "composite_af_v3": {
+          "protocol": "composite-af-v3",
+          "thresholds": {
+            "eye": 0.6,
+            "head": 0.5,
+            "bird": 0.4
+          },
+          "present_frames": 500,
+          "explicit_empty_frames": 0,
+          "explicit_empty_selected": 0,
+          "score_v3": 95.75911600000006,
+          "score_v2": 95.95000000000006,
+          "background_box_penalty": -0.19088399999999997,
+          "support_rate": 0.988,
+          "eye_hit_rate_adaptive": 0.8758465011286681,
+          "head_only_rate": 0.182,
+          "body_only_rate": 0.03,
+          "abstain_rate": 0.008,
+          "outside_primary_count": 2,
+          "outside_primary_rate": 0.004,
+          "pure_outside_count": 0,
+          "pure_outside_rate": 0.0,
+          "correctable_outside_count": 2,
+          "correctable_outside_rate": 0.004,
+          "avg_admitted_boxes": 2.886,
+          "avg_background_boxes": 0.102,
+          "high_conf_background_boxes_080": 20
+        }
+      }
+    },
+    "pooled": {
+      "images": 1000,
+      "detection": {
+        "bird": {
+          "tp": 716,
+          "fp": 140,
+          "fn": 299,
+          "labelled_images": 993,
+          "evaluated_images": 995,
+          "ignored_predictions": 2,
+          "precision": 0.8364485981308412,
+          "recall": 0.7054187192118226,
+          "f1": 0.7653661143773384
+        },
+        "head": {
+          "tp": 668,
+          "fp": 179,
+          "fn": 209,
+          "labelled_images": 864,
+          "evaluated_images": 866,
+          "ignored_predictions": 27,
+          "precision": 0.7886658795749705,
+          "recall": 0.7616875712656784,
+          "f1": 0.7749419953596288
+        },
+        "eye": {
+          "tp": 387,
+          "fp": 45,
+          "fn": 266,
+          "labelled_images": 635,
+          "evaluated_images": 637,
+          "ignored_predictions": 9,
+          "precision": 0.8958333333333334,
+          "recall": 0.5926493108728943,
+          "f1": 0.7133640552995392
+        },
+        "eye_8px": {
+          "tp": 406,
+          "fp": 26,
+          "fn": 247,
+          "labelled_images": 635,
+          "evaluated_images": 637,
+          "ignored_predictions": 9,
+          "precision": 0.9398148148148148,
+          "recall": 0.6217457886676876,
+          "f1": 0.7483870967741936
+        }
+      },
+      "strict_macro_f1": 0.7512240550121687,
+      "guidance": {
+        "present": 998,
+        "supported": 727,
+        "outside_labelled_geometry": 87,
+        "abstain_present": 184,
+        "present_no_support_geometry": 0,
+        "explicit_empty": 2,
+        "empty_selected": 0,
+        "empty_abstain": 2,
+        "labelled_eye_frames": 635,
+        "labelled_eye_hit_4px": 379,
+        "labelled_eye_hit_8px": 397,
+        "labelled_eye_selected_miss_4px": 37,
+        "eye_selected_unassessed": 7,
+        "thresholds": {
+          "eye": 0.6,
+          "head": 0.5,
+          "bird": 0.4
+        },
+        "geometric_support_rate": 0.7284569138276553,
+        "labelled_eye_hit_rate_4px": 0.5968503937007874,
+        "explicit_empty_selection_rate": 0.0
+      },
+      "detection_box_tolerant": {
+        "bird": {
+          "tp": 725,
+          "fp": 131,
+          "fn": 290,
+          "labelled_images": 993,
+          "evaluated_images": 995,
+          "ignored_predictions": 2,
+          "precision": 0.8469626168224299,
+          "recall": 0.7142857142857143,
+          "f1": 0.774986638161411
+        },
+        "head": {
+          "tp": 675,
+          "fp": 172,
+          "fn": 202,
+          "labelled_images": 864,
+          "evaluated_images": 866,
+          "ignored_predictions": 27,
+          "precision": 0.7969303423848878,
+          "recall": 0.7696693272519954,
+          "f1": 0.7830626450116009
+        },
+        "eye": {
+          "tp": 387,
+          "fp": 45,
+          "fn": 266,
+          "labelled_images": 635,
+          "evaluated_images": 637,
+          "ignored_predictions": 9,
+          "precision": 0.8958333333333334,
+          "recall": 0.5926493108728943,
+          "f1": 0.7133640552995392
+        }
+      },
+      "box_tolerant_macro_f1": 0.7571377794908504,
+      "composite_af_v3": {
+        "protocol": "composite-af-v3",
+        "thresholds": {
+          "eye": 0.6,
+          "head": 0.5,
+          "bird": 0.4
+        },
+        "present_frames": 998,
+        "explicit_empty_frames": 2,
+        "explicit_empty_selected": 0,
+        "score_v3": 66.62320440881759,
+        "score_v2": 67.1593186372745,
+        "background_box_penalty": -0.5361142284569137,
+        "support_rate": 0.7284569138276553,
+        "eye_hit_rate_adaptive": 0.7275590551181103,
+        "head_only_rate": 0.1963927855711423,
+        "body_only_rate": 0.06913827655310621,
+        "abstain_rate": 0.1843687374749499,
+        "outside_primary_count": 87,
+        "outside_primary_rate": 0.0871743486973948,
+        "pure_outside_count": 65,
+        "pure_outside_rate": 0.06513026052104208,
+        "correctable_outside_count": 22,
+        "correctable_outside_rate": 0.022044088176352707,
+        "avg_admitted_boxes": 2.153306613226453,
+        "avg_background_boxes": 0.24549098196392785,
+        "high_conf_background_boxes_080": 77
+      },
+      "composite_af_v3_tiny_lt40px": {
+        "protocol": "composite-af-v3",
+        "thresholds": {
+          "eye": 0.6,
+          "head": 0.5,
+          "bird": 0.4
+        },
+        "present_frames": 132,
+        "explicit_empty_frames": 0,
+        "explicit_empty_selected": 0,
+        "score_v3": 5.239015151515151,
+        "score_v2": 5.871212121212123,
+        "background_box_penalty": -0.6321969696969698,
+        "support_rate": 0.15151515151515152,
+        "eye_hit_rate_adaptive": 0.04,
+        "head_only_rate": 0.05303030303030303,
+        "body_only_rate": 0.09090909090909091,
+        "abstain_rate": 0.6363636363636364,
+        "outside_primary_count": 28,
+        "outside_primary_rate": 0.21212121212121213,
+        "pure_outside_count": 27,
+        "pure_outside_rate": 0.20454545454545456,
+        "correctable_outside_count": 1,
+        "correctable_outside_rate": 0.007575757575757576,
+        "avg_admitted_boxes": 0.5454545454545454,
+        "avg_background_boxes": 0.3560606060606061,
+        "high_conf_background_boxes_080": 12
+      }
+    }
+  },
+  "composite_protocol": {
+    "id": "composite-af-v3",
+    "scale": 100.0,
+    "eye_hit": 1.0,
+    "head_when_eye_labelled": 0.8,
+    "body_when_finer_labelled": 0.55,
+    "abstain": 0.0,
+    "correctable_outside_with_eye_or_head": 0.0,
+    "correctable_outside_with_body": -0.1,
+    "pure_outside": -0.4,
+    "explicit_empty_selected": -0.4,
+    "eye_radius_min_px": 2.5,
+    "eye_radius_max_px": 6.0,
+    "eye_radius_head_diag_ratio": 0.15,
+    "eye_radius_fallback_px": 4.0,
+    "bg_box_grace_count": 1,
+    "bg_box_base_penalty": 0.03,
+    "bg_box_conf_penalty": 0.06,
+    "bg_box_frame_cap": 0.4,
+    "frame_score_floor": -0.55
+  }
+}

@@ -2,7 +2,7 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-**Status: annotation complete; frozen on 2026-12-09.** Two cohorts of 500 images each, bound to 384×256 RGB inputs.
+**Status: annotation complete; cohorts and inputs frozen on 2026-12-09; `composite-af-v3` scoring protocol added on 2026-12-11.** Two cohorts of 500 images each, bound to 384×256 RGB inputs.
 
 | Cohort | Composition | Access |
 |---|---|---|
@@ -13,23 +13,60 @@ Ordinary photos and derived inputs are not redistributed. Obtain NABirds under i
 
 ## Nikon baseline
 
-Offline replay of Nikon Z8 C3.11 resource744. The [hard-cohort box-tolerant protocol](../500/README.md) accepts IoU ≥ 0.50, or IoU ≥ 0.30 when the prediction center is inside the reference box. Eye matching stays at ≤ 4 px.
+Offline replay of Nikon Z8 C3.11 resource744 at locked cloud evaluation thresholds (`eye ≥ 0.60`, `head ≥ 0.50`, `bird ≥ 0.40`). The [box-tolerant part protocol](../500/README.md) accepts IoU ≥ 0.50, or IoU ≥ 0.30 when the prediction center is inside the reference box, with eye matching at ≤ 4 px. The new **`composite-af-v3`** protocol adds a unified single-frame AF score (0–100) alongside part F1.
 
-| Cohort | Bird F1 | Head F1 | Eye F1 | Part macro F1 | Geometric guidance support |
-|---|---:|---:|---:|---:|---:|
-| Hard 500 | 53.11% | 56.20% | 38.76% | **49.36%** | 233/498 (46.79%) |
-| Ordinary 500 | 97.84% | 92.32% | 81.50% | **90.55%** | 494/500 (98.80%) |
-| Pooled 1000 | 77.50% | 78.31% | 71.34% | **75.71%** | 727/998 (72.85%) |
+| Cohort | Bird F1 | Head F1 | Eye F1 | Part macro F1 | Geometric guidance support | **Composite AF v3** (`v2` / BG pen) | Tiny `<40px` v3 |
+|---|---:|---:|---:|---:|---:|---:|---:|
+| Hard 500 | 53.11% | 56.20% | 38.76% | **49.36%** | 233/498 (46.79%) | **37.37** (`38.25` / `-0.88`) | **5.24** (n=132) |
+| Ordinary 500 | 97.84% | 92.32% | 81.50% | **90.55%** | 494/500 (98.80%) | **95.76** (`95.95` / `-0.19`) | — |
+| Pooled 1000 | 77.50% | 78.31% | 71.34% | **75.71%** | 727/998 (72.85%) | **66.62** (`67.16` / `-0.54`) | **5.24** (n=132) |
 
-The [JSON baseline](firmware-box-tolerant-v1.json) retains strict IoU results as well. Pooled F1 is recomputed from pooled counts, not averaged across cohorts. Ordinary has no explicit empty frames and no frozen capture grouping. Ordinary and pooled reports therefore omit group-weighted support. Neither cohort measures branch false locks or actual camera focus.
+Machine-readable baselines: [firmware-composite-af-v3.json](firmware-composite-af-v3.json) (current default) and [firmware-box-tolerant-v1.json](firmware-box-tolerant-v1.json) (preserved legacy baseline; strict IoU metrics remain in both). Pooled F1 is recomputed from pooled counts, not averaged across cohorts. Ordinary has no explicit empty frames and no frozen capture grouping, so ordinary and pooled reports omit group-weighted support. Neither cohort has foreground branch-surface ground truth, so offline geometry support does not equal actual camera focus.
+
+## Composite AF v3 scoring protocol (`composite-af-v3`)
+
+Each image is evaluated at the fixed cloud operating thresholds (default `eye 0.60 / head 0.50 / bird 0.40`, independent of in-camera host admission gates). Primary selection follows `eye > head > bird`, breaking ties by highest score.
+
+### 1. Per-frame base score (`v2` AF hierarchy)
+
+| Frame outcome | Credit | Rule details |
+|---|---:|---|
+| **Eye hit** | `+1.00` | Primary center within adaptive eye radius `clamp(0.15 × head_diag, 2.5, 6.0)` px (4.0 px if no head box) and inside a reference head box when heads are labelled. If a present frame has no finer part labelled, locking its highest available part also scores `+1.00`. |
+| **Head hit (eye labelled)** | `+0.80` | Primary center falls inside a reference head box when an eye is labelled. |
+| **Body hit (head/eye labelled)** | `+0.55` | Primary center falls inside a reference bird box when a head or eye is labelled. |
+| **Abstain** | `0.00` | No candidate passes threshold on a present frame. |
+| **Correctable outside lock** | `0.00` / `-0.10` | Primary center falls outside bird geometry, **but** another admitted candidate on the same frame hits the bird (`0.00` if co-occurring eye/head; `-0.10` if co-occurring body only). |
+| **Pure outside lock** | `-0.40` | Primary center falls outside bird geometry and **no** admitted candidate hits the bird (or any admitted box on an explicit empty frame). |
+
+### 2. Confidence-weighted background false-box penalty (`v3` addition)
+
+On every frame, collect all admitted candidates whose center falls `outside` all labelled bird/head/eye geometry, and compute each box's normalized excess confidence above its kind threshold:
+
+$$w = \mathrm{clamp}\!\left(\frac{\text{score} - \text{thr}}{1 - \text{thr}},\; 0,\; 1\right)$$
+
+1. Sort the frame's background false boxes ascending by $w$ and **forgive the 1 lowest-confidence stray box** (`grace = 1`; frames with `≤ 1` background box incur `0` extra penalty).
+2. From the 2nd background false box onward, deduct **`0.03 + 0.06 × w`** per box (`-0.03` at threshold up to `-0.09` at `score = 1.0`), capped at **`-0.40`** extra penalty per frame.
+3. Clamp total per-frame score at a minimum floor of **`-0.55`**.
+4. Normalize the summed frame scores over present frames and scale by `100` (`score_v3 = 100 × Σ frame_v3 / N_present`).
+
+### Protocol changelog and rationale (`box-tolerant-v1` → `v2` → `composite-af-v3`)
+
+| Change | What changed | Why it was changed |
+|---|---|---|
+| **1. Adaptive eye tolerance (`2.5–6.0 px`) + hierarchical credit (`+1.00 / +0.80 / +0.55`)** | Added a unified AF score alongside part F1; raised body-lock credit from `0.50` to `0.55` and scaled eye radius with head size. | In real birding—especially on slightly defocused or distant frames—locking the bird body or head first brings the subject into focus so subsequent frames acquire the eye. Fixed `4 px` radius is overly tight on close-up large heads and overly loose on tiny distant heads. |
+| **2. Split outside locks into `correctable` (`0 / -0.10`) vs `pure` (`-0.40`)** | Replaced flat `-0.50` outside penalties with co-occurrence-aware penalties. | When a model detects both a true bird eye/head and a stray branch box on the same frame, tracker/selection arbitration can recover; a pure background lock with zero true-bird cues cannot. |
+| **3. Added `v3` confidence-weighted background false-box penalty (`grace=1`, `-0.03` to `-0.09`, cap `-0.40`, floor `-0.55`)** | Penalizes frames that emit multiple background false boxes while leaving true-bird boxes unpenalized. | **Anti-spam fix**: under `v2`, a model emitting ~7.5 boxes/image (~4 background boxes/image) could drive abstention near 0% and convert many branch primary locks into low-penalty `correctable` frames despite ~40% part F1. **Why background-only (not total box count)**: genuine multi-bird frames (up to 8 birds) and multi-window detections on a true bird should never be penalized. **Why `grace = 1` + floor `-0.55`**: avoids punishing a benign single stray box on a hit frame, preserves single-box `correctable` behavior, and prevents double-jeopardy stacking on `-0.40` `pure` frames. **Why confidence-weighted (`0.03 + 0.06·w`)**: enforces equal responsibility (low-confidence boxes admitted to score points still pay a `-0.03` floor) while penalizing confident false locks (`-0.09`) 3× harder than borderline noise, with threshold normalization ensuring cross-brand fairness. |
 
 ## Score a model
 
-Run from the repository root. Use the exact frozen inputs and write [one prediction row per image](../v1/README.md#jsonl-format), including empty candidate lists. Map candidate coordinates back to 384×256. Guidance uses fixed thresholds of 0.60 (eye), 0.50 (head) and 0.40 (bird) for both models.
+Run from the repository root. Use the exact frozen inputs and write [one prediction row per image](../v1/README.md#jsonl-format), including empty candidate lists. Map candidate coordinates back to 384×256. Default evaluation runs `composite-af-v3` (which includes `box-tolerant-v1` F1 and guidance) at fixed thresholds of `0.60` (eye), `0.50` (head) and `0.40` (bird).
 
 ```bash
-# Recompute the supplied baseline without image files
+# Recompute the supplied composite-af-v3 baseline without image files
 python scripts/tools/forest_bird_benchmark_1000.py score
+
+# Replay the legacy box-tolerant-v1 baseline byte-for-byte
+python scripts/tools/forest_bird_benchmark_1000.py score --metric-protocol box-tolerant-v1
 
 # Check and score a complete local copy with input-png/ in its root
 python scripts/tools/forest_bird_benchmark_1000.py verify-inputs --inputs ../fb1000
@@ -39,7 +76,7 @@ python scripts/tools/forest_bird_benchmark_1000.py score --inputs ../fb1000 --pr
 python scripts/tools/forest_bird_benchmark_1000.py score --subset hard --inputs ../fb500 --predictions ../hard-model.jsonl
 ```
 
-Use `manifest` for IDs and hashes, `export-firmware` to export saved Nikon candidates, or `--subset ordinary` for the ordinary cohort only. Report individual cohorts before pooled results.
+Use `manifest` for IDs and hashes, `export-firmware` to export saved Nikon candidates, `--subset ordinary` for the ordinary cohort only, or `--eye-threshold / --head-threshold / --bird-threshold` when evaluating a cross-brand detector at its native operating thresholds (firmware thresholds stay locked). Report individual cohorts before pooled results.
 
 ## Limitations
 

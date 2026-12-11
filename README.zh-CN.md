@@ -2,13 +2,13 @@
 
 [English](README.md) | **简体中文**
 
-**林鸟 Benchmark 1000 已完成标注并冻结**：由 **Benchmark 500 难例**（原有公开 500 张）和 **Benchmark 500 常规**（新标注 500 张）组成。两组分别报告鸟框、头框、眼点和离线几何落点，不用总分掩盖难例表现。
+**林鸟 Benchmark 1000 已完成标注并冻结，现同步启用 `composite-af-v3` 综合评分协议**：由 **Benchmark 500 难例**（原有公开 500 张）和 **Benchmark 500 常规**（新标注 500 张）组成。在保留三部位 F1 与离线几何支持的同时，新增分级引导得分（`+1.00 / +0.80 / +0.55`、区分可矫正干扰与纯乱锁）与置信度加权背景废框扣分（`grace=1`、`-0.03 ~ -0.09`、单帧封底 `-0.55`），杜绝满屏刷框且不误伤多鸟场景。
 
-[Benchmark 1000 说明与评分](benchmark/1000/README.zh-CN.md) · [原厂分组成绩](benchmark/1000/firmware-box-tolerant-v1.json) · [下载 500 张公开难例](https://github.com/aoyukkk/forest-bird-af/releases/download/benchmark-500-v1/forest-bird-benchmark-500-v1-inputs.zip)
+[Benchmark 1000 协议、变更原因与评分](benchmark/1000/README.zh-CN.md) · [原厂 v3 分组成绩](benchmark/1000/firmware-composite-af-v3.json) · [旧版 v1 基线](benchmark/1000/firmware-box-tolerant-v1.json) · [下载 500 张公开难例](https://github.com/aoyukkk/forest-bird-af/releases/download/benchmark-500-v1/forest-bird-benchmark-500-v1-inputs.zip)
 
 常规组公开标注、输入哈希和原厂候选，不分发未获再分发许可的照片或输入。历史划分与成绩保持不变。
 
-更新于 **2026-12-09**。
+更新于 **2026-12-11**。
 
 ## 从这里开始
 

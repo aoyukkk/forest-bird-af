@@ -7,7 +7,8 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts/tools'))
 from forest_bird_benchmark import (BENCHMARK, BENCHMARK_500, FIRMWARE_THRESHOLDS, comparison, indexed,
-                                   load_data, maximum_matches, measure, validate_predictions)
+                                   load_data, maximum_matches, measure, score_composite_v3, validate_predictions)
+import forest_bird_benchmark_1000 as bm1000
 
 
 def eye(x, y=10, score=.9):
@@ -123,3 +124,75 @@ class BenchmarkTests(unittest.TestCase):
         current = json.loads((BENCHMARK_500 / 'firmware-box-tolerant-v1.json').read_text())
         self.assertEqual(expanded, {k: current['firmware'][k] for k in expanded})
         self.assertEqual(current['metric_protocol']['primary'], 'box_tolerant_macro_f1')
+
+    def test_composite_v3_hierarchy_adaptive_eye_and_cooccurrence(self):
+        # Head diagonal = hypot(40, 30) = 50 -> adaptive eye radius = clamp(0.15 * 50, 2.5, 6.0) = 6.0 px.
+        head = dict(kind='head', box_xyxy=[100, 100, 140, 130])
+        bird = dict(kind='bird', box_xyxy=[80, 90, 180, 170])
+        gt = dict(presence='present', group='g', items=[bird, head, eye(120, 115)])
+        # Eye within 6px inside head -> +1.00
+        r_eye = score_composite_v3({'a': gt}, {'a': dict(candidates=[eye(125.5, 115, score=0.9)])})
+        self.assertAlmostEqual(r_eye['score_v3'], 100.0)
+        self.assertAlmostEqual(r_eye['eye_hit_rate_adaptive'], 1.0)
+        # Head hit away from eye (>6px from eye) when eye is labelled -> +0.80
+        r_head = score_composite_v3({'a': gt}, {'a': dict(candidates=[dict(kind='head', box_xyxy=[100, 102, 116, 126], score=0.8)])})
+        self.assertAlmostEqual(r_head['score_v3'], 80.0)
+        # Body hit when head/eye labelled -> +0.55
+        r_body = score_composite_v3({'a': gt}, {'a': dict(candidates=[dict(kind='bird', box_xyxy=[145, 140, 175, 165], score=0.7)])})
+        self.assertAlmostEqual(r_body['score_v3'], 55.0)
+        # Primary outside + co-occurring eye -> correctable_outside = 0.00, 1 BG box forgiven (grace=1)
+        r_co_eye = score_composite_v3({'a': gt}, {'a': dict(candidates=[eye(10, 10, score=0.95), eye(120, 115, score=0.70)])})
+        self.assertAlmostEqual(r_co_eye['score_v3'], 0.0)
+        self.assertAlmostEqual(r_co_eye['background_box_penalty'], 0.0)
+        self.assertEqual(r_co_eye['correctable_outside_count'], 1)
+        # Primary outside + co-occurring body only -> -0.10, grace=1 keeps extra penalty 0
+        r_co_body = score_composite_v3({'a': gt}, {'a': dict(candidates=[eye(10, 10, score=0.95), dict(kind='bird', box_xyxy=[145, 140, 175, 165], score=0.70)])})
+        self.assertAlmostEqual(r_co_body['score_v3'], -10.0)
+        self.assertAlmostEqual(r_co_body['background_box_penalty'], 0.0)
+        # Pure outside with 1 BG box -> -0.40, NO double-counting from BG box penalty
+        r_pure1 = score_composite_v3({'a': gt}, {'a': dict(candidates=[eye(10, 10, score=0.95)])})
+        self.assertAlmostEqual(r_pure1['score_v3'], -40.0)
+        self.assertAlmostEqual(r_pure1['background_box_penalty'], 0.0)
+
+    def test_composite_v3_confidence_weighted_bg_penalty_and_multibird_immunity(self):
+        bird1 = dict(kind='bird', box_xyxy=[10, 10, 60, 60])
+        bird2 = dict(kind='bird', box_xyxy=[200, 100, 260, 160])
+        gt = dict(presence='present', group='g', items=[bird1, bird2, eye(35, 35), eye(230, 130)])
+        # Many true boxes on a multi-bird frame + 1 stray BG box -> 0 background penalty
+        true_many = [
+            eye(35, 35, score=0.95), eye(230, 130, score=0.90),
+            dict(kind='bird', box_xyxy=[10, 10, 60, 60], score=0.9),
+            dict(kind='bird', box_xyxy=[200, 100, 260, 160], score=0.9),
+            dict(kind='bird', box_xyxy=[12, 12, 58, 58], score=0.8),
+            dict(kind='bird', box_xyxy=[300, 200, 320, 220], score=0.95),  # 1 stray BG box forgiven
+        ]
+        r_multi = score_composite_v3({'a': gt}, {'a': dict(candidates=true_many)})
+        self.assertAlmostEqual(r_multi['score_v3'], 100.0)
+        self.assertAlmostEqual(r_multi['background_box_penalty'], 0.0)
+        # 2 BG boxes: lowest-conf forgiven; 2nd at threshold (w=0 -> -0.03) vs 2nd at 1.0 (w=1 -> -0.09)
+        bg_lo = [eye(35, 35, score=0.95), dict(kind='bird', box_xyxy=[300, 200, 320, 220], score=0.40),
+                 dict(kind='bird', box_xyxy=[320, 200, 340, 220], score=0.40)]
+        bg_hi = [eye(35, 35, score=0.95), dict(kind='bird', box_xyxy=[300, 200, 320, 220], score=0.40),
+                 dict(kind='bird', box_xyxy=[320, 200, 340, 220], score=1.00)]
+        r_lo = score_composite_v3({'a': gt}, {'a': dict(candidates=bg_lo)})
+        r_hi = score_composite_v3({'a': gt}, {'a': dict(candidates=bg_hi)})
+        self.assertAlmostEqual(r_lo['score_v3'], 97.0)
+        self.assertAlmostEqual(r_hi['score_v3'], 91.0)
+        # Massive spam on a pure-outside frame respects total floor -0.55 (-55.0)
+        spam_pure = [dict(kind='bird', box_xyxy=[300 + i, 200, 310 + i, 210], score=0.99) for i in range(12)]
+        r_floor = score_composite_v3({'a': gt}, {'a': dict(candidates=spam_pure)})
+        self.assertAlmostEqual(r_floor['score_v3'], -55.0)
+
+    def test_benchmark_1000_committed_v3_and_legacy_baselines_reproduce(self):
+        _, subsets = bm1000.load()
+        refs_all = {k: v for _, ds in subsets.items() for k, v in ds[1].items()}
+        stock_all = {k: v for _, ds in subsets.items() for k, v in ds[2].items()}
+        saved_v3 = json.loads((bm1000.DATA / 'firmware-composite-af-v3.json').read_text(encoding='utf-8'))['firmware']
+        for name, ds in subsets.items():
+            got = bm1000.measure(ds[1], stock_all, group_ready=(name == 'hard'), include_composite=True)
+            self.assertEqual(got, saved_v3['cohorts'][name])
+        got_pooled = bm1000.measure(refs_all, stock_all, group_ready=False, include_composite=True)
+        self.assertEqual(got_pooled, saved_v3['pooled'])
+        saved_v1 = json.loads((bm1000.DATA / 'firmware-box-tolerant-v1.json').read_text(encoding='utf-8'))['firmware']
+        got_v1_pooled = bm1000.measure(refs_all, stock_all, group_ready=False, include_composite=False)
+        self.assertEqual(got_v1_pooled, saved_v1['pooled'])

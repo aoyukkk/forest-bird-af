@@ -2,13 +2,13 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-**Forest Bird Benchmark 1000 is annotated and frozen.** It combines **Benchmark 500 Hard** (the original public 500 images) with **Benchmark 500 Ordinary** (500 newly annotated images). Report bird boxes, head boxes, eye points and offline geometric guidance separately for each cohort.
+**Forest Bird Benchmark 1000 is annotated and frozen, now scored with `composite-af-v3`.** It combines **Benchmark 500 Hard** (the original public 500 images) with **Benchmark 500 Ordinary** (500 newly annotated images). Alongside bird/head/eye F1 and offline geometric guidance, `composite-af-v3` adds a hierarchical AF score (`+1.00 / +0.80 / +0.55`, co-occurrence-aware outside penalties) plus a confidence-weighted background false-box penalty (`grace=1`, `-0.03` to `-0.09`, frame floor `-0.55`) to prevent low-threshold box spamming without penalizing multi-bird frames.
 
-[Benchmark 1000 protocol and scoring](benchmark/1000/README.md) · [Nikon results by cohort](benchmark/1000/firmware-box-tolerant-v1.json) · [Download the 500 public hard inputs](https://github.com/aoyukkk/forest-bird-af/releases/download/benchmark-500-v1/forest-bird-benchmark-500-v1-inputs.zip)
+[Benchmark 1000 protocol, changelog & scoring](benchmark/1000/README.md) · [Nikon v3 results by cohort](benchmark/1000/firmware-composite-af-v3.json) · [Legacy v1 results](benchmark/1000/firmware-box-tolerant-v1.json) · [Download the 500 public hard inputs](https://github.com/aoyukkk/forest-bird-af/releases/download/benchmark-500-v1/forest-bird-benchmark-500-v1-inputs.zip)
 
 The ordinary cohort publishes annotations, input hashes and Nikon predictions, not images or model inputs without redistribution clearance. Historical splits and scores are unchanged.
 
-Updated: **2026-12-09**.
+Updated: **2026-12-11**.
 
 ## Start here
 

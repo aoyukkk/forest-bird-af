@@ -19,6 +19,27 @@ FIRMWARE_THRESHOLDS = dict(eye=.6, head=.5, bird=.4)
 FIRMWARE_BODY = 'e8d371e77efc3035d0c633c8c90aa4851f1675e5abcf7999edb23adc6439722b'
 STRICT_BOX_IOU = .50
 TOLERANT_BOX_IOU = .30
+COMPOSITE_V3_PROTOCOL = dict(
+    id='composite-af-v3',
+    scale=100.0,
+    eye_hit=1.0,
+    head_when_eye_labelled=0.80,
+    body_when_finer_labelled=0.55,
+    abstain=0.0,
+    correctable_outside_with_eye_or_head=0.0,
+    correctable_outside_with_body=-0.10,
+    pure_outside=-0.40,
+    explicit_empty_selected=-0.40,
+    eye_radius_min_px=2.5,
+    eye_radius_max_px=6.0,
+    eye_radius_head_diag_ratio=0.15,
+    eye_radius_fallback_px=4.0,
+    bg_box_grace_count=1,
+    bg_box_base_penalty=0.03,
+    bg_box_conf_penalty=0.06,
+    bg_box_frame_cap=0.40,
+    frame_score_floor=-0.55,
+)
 
 
 def sha_file(path):
@@ -319,6 +340,153 @@ def measure(refs, rows, thresholds, *, include_tolerant=False):
         report.update(detection_box_tolerant=tolerant,
                       box_tolerant_macro_f1=sum(f1s) / 3 if None not in f1s else None)
     return report, detail
+
+
+def classify_guidance_point(point, gt):
+    """Classify a candidate center against reference parts using adaptive eye tolerance."""
+    items = gt['items']
+    birds = [i['box_xyxy'] for i in items if i['kind'] == 'bird']
+    heads = [i['box_xyxy'] for i in items if i['kind'] == 'head']
+    eyes = [center(i) for i in items if i['kind'] == 'eye']
+    in_head = any(b[0] <= point[0] <= b[2] and b[1] <= point[1] <= b[3] for b in heads)
+    in_bird = any(b[0] <= point[0] <= b[2] and b[1] <= point[1] <= b[3] for b in birds)
+    hit_eye = False
+    if eyes:
+        nearest_eye = min(eyes, key=lambda e: math.dist(point, e))
+        dist = math.dist(point, nearest_eye)
+        radius = COMPOSITE_V3_PROTOCOL['eye_radius_fallback_px']
+        if heads:
+            enclosing = [b for b in heads if b[0] <= nearest_eye[0] <= b[2] and b[1] <= nearest_eye[1] <= b[3]]
+            ref_head = (min(enclosing, key=lambda b: (b[2] - b[0]) * (b[3] - b[1])) if enclosing
+                        else min(heads, key=lambda b: math.dist(nearest_eye, ((b[0] + b[2]) / 2, (b[1] + b[3]) / 2))))
+            radius = max(COMPOSITE_V3_PROTOCOL['eye_radius_min_px'],
+                         min(COMPOSITE_V3_PROTOCOL['eye_radius_max_px'],
+                             COMPOSITE_V3_PROTOCOL['eye_radius_head_diag_ratio']
+                             * math.hypot(ref_head[2] - ref_head[0], ref_head[3] - ref_head[1])))
+        hit_eye = dist <= radius and (in_head or not heads)
+    if hit_eye:
+        return 'eye'
+    if in_head:
+        return 'head'
+    if in_bird:
+        return 'bird'
+    return 'outside'
+
+
+def _normalized_excess_confidence(score, threshold):
+    if threshold >= 1.0:
+        return 1.0
+    return max(0.0, min(1.0, (score - threshold) / (1.0 - threshold)))
+
+
+def _background_box_penalty(bg_weights):
+    grace = COMPOSITE_V3_PROTOCOL['bg_box_grace_count']
+    if len(bg_weights) <= grace:
+        return 0.0
+    ordered = sorted(bg_weights)
+    penalized = ordered[grace:]
+    base = COMPOSITE_V3_PROTOCOL['bg_box_base_penalty']
+    slope = COMPOSITE_V3_PROTOCOL['bg_box_conf_penalty']
+    return min(COMPOSITE_V3_PROTOCOL['bg_box_frame_cap'], sum(base + slope * w for w in penalized))
+
+
+def score_composite_v3(refs, rows, thresholds=None):
+    """Compute composite-af-v3: hierarchical AF guidance score minus confidence-weighted excess background-box penalty."""
+    thr = FIRMWARE_THRESHOLDS if thresholds is None else thresholds
+    p = COMPOSITE_V3_PROTOCOL
+    sum_v2 = sum_v3 = pen_sum = 0.0
+    present = explicit_empty = empty_selected = 0
+    supported = eye_labelled = eye_hits = head_only = body_only = abstain = 0
+    outside = pure_outside = correctable_outside = 0
+    admitted_total = bg_total = bg_hi_080 = 0
+
+    for key, gt in refs.items():
+        cands = [c for c in rows[key]['candidates'] if c['score'] >= thr[c['kind']]]
+        picked = select(cands, thr)
+        if gt['presence'] != 'present':
+            explicit_empty += 1
+            if picked is not None:
+                empty_selected += 1
+                bg_w = [_normalized_excess_confidence(c['score'], thr[c['kind']]) for c in cands]
+                iv2 = p['explicit_empty_selected']
+                iv3 = max(p['frame_score_floor'], iv2 - _background_box_penalty(bg_w))
+                sum_v2 += iv2
+                sum_v3 += iv3
+                pen_sum += iv2 - iv3
+            continue
+
+        present += 1
+        admitted_total += len(cands)
+        kinds = {i['kind'] for i in gt['items']}
+        has_eye, has_head = 'eye' in kinds, 'head' in kinds
+        if has_eye:
+            eye_labelled += 1
+        classes = [classify_guidance_point(center(c), gt) for c in cands]
+        if picked is None:
+            abstain += 1
+            iv2 = p['abstain']
+        else:
+            cls_p = classify_guidance_point(center(picked), gt)
+            if cls_p == 'outside':
+                outside += 1
+                if 'eye' in classes or 'head' in classes:
+                    correctable_outside += 1
+                    iv2 = p['correctable_outside_with_eye_or_head']
+                elif 'bird' in classes:
+                    correctable_outside += 1
+                    iv2 = p['correctable_outside_with_body']
+                else:
+                    pure_outside += 1
+                    iv2 = p['pure_outside']
+            else:
+                supported += 1
+                if cls_p == 'eye':
+                    eye_hits += 1
+                    iv2 = p['eye_hit']
+                elif cls_p == 'head':
+                    head_only += 1
+                    iv2 = p['head_when_eye_labelled'] if has_eye else p['eye_hit']
+                else:
+                    body_only += 1
+                    iv2 = p['body_when_finer_labelled'] if (has_head or has_eye) else p['eye_hit']
+
+        bg_w = []
+        for c, cls_c in zip(cands, classes):
+            if cls_c == 'outside':
+                bg_w.append(_normalized_excess_confidence(c['score'], thr[c['kind']]))
+                if c['score'] >= 0.80:
+                    bg_hi_080 += 1
+        bg_total += len(bg_w)
+        iv3 = max(p['frame_score_floor'], iv2 - _background_box_penalty(bg_w))
+        sum_v2 += iv2
+        sum_v3 += iv3
+        pen_sum += iv2 - iv3
+
+    scale = p['scale']
+    return dict(
+        protocol=p['id'],
+        thresholds={k: thr[k] for k in PARTS},
+        present_frames=present,
+        explicit_empty_frames=explicit_empty,
+        explicit_empty_selected=empty_selected,
+        score_v3=scale * sum_v3 / present if present else None,
+        score_v2=scale * sum_v2 / present if present else None,
+        background_box_penalty=-scale * pen_sum / present if present else None,
+        support_rate=ratio(supported, present),
+        eye_hit_rate_adaptive=ratio(eye_hits, eye_labelled),
+        head_only_rate=ratio(head_only, present),
+        body_only_rate=ratio(body_only, present),
+        abstain_rate=ratio(abstain, present),
+        outside_primary_count=outside,
+        outside_primary_rate=ratio(outside, present),
+        pure_outside_count=pure_outside,
+        pure_outside_rate=ratio(pure_outside, present),
+        correctable_outside_count=correctable_outside,
+        correctable_outside_rate=ratio(correctable_outside, present),
+        avg_admitted_boxes=ratio(admitted_total, present),
+        avg_background_boxes=ratio(bg_total, present),
+        high_conf_background_boxes_080=bg_hi_080,
+    )
 
 
 def comparison(firmware, other):
