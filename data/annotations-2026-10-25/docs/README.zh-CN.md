@@ -35,7 +35,6 @@
 不能继续作为新实验的独立测试集。
 
 标签来自 Z8 辅助人工复核，不是独立盲标、原图可见性或镜头合焦证据。
-多鸟部位实例关联尚未建立。详见[训练证据](../../../docs/training/z8-native-head-finetune.zh-CN.md)
-和[发布边界](../../../docs/releases/not-published.zh-CN.md)。
+多鸟部位实例关联尚未建立。详见[发布边界](../../../docs/releases/not-published.zh-CN.md)。
 
 离线检查：`python scripts/tools/verify_annotations.py`。

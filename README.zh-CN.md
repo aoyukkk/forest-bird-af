@@ -2,37 +2,36 @@
 
 [English](README.md) | **简体中文**
 
-**林鸟 Benchmark 1000 已完成标注并冻结，现同步启用 `composite-af-v3` 综合评分协议**：由 **Benchmark 500 难例**（原有公开 500 张）和 **Benchmark 500 常规**（新标注 500 张）组成。在保留三部位 F1 与离线几何支持的同时，新增分级引导得分（`+1.00 / +0.80 / +0.55`、区分可矫正干扰与纯乱锁）与置信度加权背景废框扣分（`grace=1`、`-0.03 ~ -0.09`、单帧封底 `-0.55`），杜绝满屏刷框且不误伤多鸟场景。
+**林鸟 Benchmark 1000 已完成标注并冻结，现同步支持 `composite-af-v3` 综合评分与去框偏置的 `eye-ap-v1`（鸟眼 AP）协议**：由 **Benchmark 500 难例**（原有公开 500 张）和 **Benchmark 500 常规**（新标注 500 张）组成。在保留三部位 F1 与离线几何支持的同时，`composite-af-v3` 提供分级引导得分（`+1.00 / +0.80 / +0.55`、区分可矫正干扰与纯乱锁）与置信度加权背景废框扣分（`grace=1`、`-0.03 ~ -0.09`、单帧封底 `-0.55`）；新增 **`eye-ap-v1`** 计算自适应半径（`2.5–6.0 px`）的 COCO 101 点鸟眼 AP 与 PR 曲线，刻意剔除鸟身/鸟头框 AP，避免各厂家画框松紧规范差异干扰跨品牌对比。
 
-[Benchmark 1000 协议、变更原因与评分](benchmark/1000/README.zh-CN.md) · [原厂 v3 分组成绩](benchmark/1000/firmware-composite-af-v3.json) · [旧版 v1 基线](benchmark/1000/firmware-box-tolerant-v1.json) · [下载 500 张公开难例](https://github.com/aoyukkk/forest-bird-af/releases/download/benchmark-500-v1/forest-bird-benchmark-500-v1-inputs.zip)
+[Benchmark 1000 协议、鸟眼 AP 与评分](benchmark/1000/README.zh-CN.md) · [原厂 v3 + 鸟眼 AP 基线](benchmark/1000/firmware-eye-ap-v1.json) · [原厂 v3 基线](benchmark/1000/firmware-composite-af-v3.json) · [旧版 v1 基线](benchmark/1000/firmware-box-tolerant-v1.json) · [下载 500 张公开难例](https://github.com/aoyukkk/forest-bird-af/releases/download/benchmark-500-v1/forest-bird-benchmark-500-v1-inputs.zip)
 
-常规组公开标注、输入哈希和原厂候选，不分发未获再分发许可的照片或输入。历史划分与成绩保持不变。
+常规组公开标注、输入哈希和原厂候选，不分发未获再分发许可的照片或输入。历史数据集划分与成绩保持不变；早期探索性训练与试跑日志已清理，仓库聚焦于数据集构建与评测基准。
 
-更新于 **2026-12-11**。
+更新于 **2026-12-13**。
 
 ## 从这里开始
 
 | 你想做什么 | 入口 |
 |---|---|
-| 把新模型与尼康原厂比较 | [Benchmark 1000](benchmark/1000/README.zh-CN.md) · [Benchmark 500 难例](benchmark/500/README.zh-CN.md) |
+| 在 Benchmark 1000 上评测模型（`composite-af-v3` + `eye-ap-v1`） | [Benchmark 1000](benchmark/1000/README.zh-CN.md) · [Benchmark 500 难例](benchmark/500/README.zh-CN.md) |
 | 复跑历史测试集及指标 | [历史协议](benchmark/v1/README.zh-CN.md) · [80 张原厂测试成绩](benchmark/v1/firmware-test.json) |
 | 下载照片或精确的 384×256 输入 | [图片下载](data/README.zh-CN.md#图片下载) |
 | 使用完整人工确认标注 | [标注与格式](data/annotations-2026-10-25/README.zh-CN.md) |
-| 复现或改进原生识别模型 | [训练代码与依赖](docs/training/README.zh-CN.md) |
 | 查看、修改标注 | [本地人工复核工具](docs/tools/z8-review.zh-CN.md) |
-| 找其他文档或脚本 | [文档索引](docs/INDEX.zh-CN.md) · [脚本索引](scripts/README.zh-CN.md) |
+| 查看数据规范、校验与脚本 | [文档索引](docs/INDEX.zh-CN.md) · [脚本索引](scripts/README.zh-CN.md) |
 
 ## 当前可用内容
 
 | 产物 | 状态 |
 |---|---|
-| 图片 | 五批 Release 已公开：568 JPG、7 PNG、119 NEF；图片本体不放 Git |
+| Benchmark 1000 | 1,000 张冻结评测集（500 难例 + 500 常规），支持 `composite-af-v3` 与 `eye-ap-v1`（鸟眼 AP / PR） |
+| 公开图片 | 五批 Release 已公开：568 JPG、7 PNG、119 NEF；图片本体不放 Git |
 | 模型输入 | 694 张冻结 RGB PNG、对应 CHW 输入和哈希 |
 | 人工确认标注 | 547 条，保留原始眼点、框、形状 ID 和辅助区域 |
 | 去重后的复核队列 | 535 张已确认可用，**仅 1 张待裁决**（`fb_0588`） |
 | 重复图归档 | 保留 12 条已确认、146 条草稿；这些草稿不是新增待标任务 |
 | 评估划分 | 训练 375 / 验证 80 / 测试 80，训练前按关联组冻结 |
-| 训练进度 | 完成原生、n/s、鸟面、RGB判别器及空景对照，仍不推荐替换 |
 
 [694 条全量快照](data/annotations-2026-10-25/labels/community-corrections-v1.jsonl)
 还包括草稿和待裁决项。**未确认记录不能当作无鸟负例。**
@@ -48,10 +47,11 @@
 - COCO/YOLO 是**部分框视图**，不能直接当作完整 BHE 检测训练真值；
   缺少眼框不代表该处是背景。
 - 本轮是在显示 Z8 候选后人工复核，不是独立盲标；多鸟部位的实例关联尚未建立。
+- 由于不同品牌与模型的鸟身/鸟头画框松紧规范不统一，跨模型无门槛 AP 对比请使用 **`eye-ap-v1`**（仅评鸟眼点 AP，建议导出下限放宽至 `≥ 0.01`）。
 
 ## 下载后先检查
 
-公开数据检查仅需 Python 3.11+ 标准库，不需要 GPU、照片或厂商包：
+公开数据检查与基准复算仅需 Python 3.11+ 标准库，不需要 GPU、照片或厂商包：
 
 ```bash
 git clone https://github.com/aoyukkk/forest-bird-af.git
@@ -59,147 +59,27 @@ cd forest-bird-af
 python scripts/tools/verify_annotations.py
 python scripts/tools/verify_links.py
 python scripts/tools/verify_repo.py
+python scripts/tools/forest_bird_benchmark_1000.py score --metric-protocol eye-ap-v1
 ```
 
-标注界面依赖见 [requirements-annotator.txt](requirements-annotator.txt)。
-训练另需 NumPy 和适配 CUDA 的 PyTorch；原生路线还需已验证厂商包，独立 YOLO 路线使用公共数据。详见
-[训练指南](docs/training/README.zh-CN.md)及[测试指南](tests/README.zh-CN.md)。
+标注界面依赖见 [requirements-annotator.txt](requirements-annotator.txt)，详见[测试指南](tests/README.zh-CN.md)与[发布边界](docs/releases/not-published.zh-CN.md)。
 仓库不包含固件、原厂或修改后的厂商权重、特征缓存和生产标注数据库。
-
-## 原生 B/H/E 联合微调与人工复核 — 2026-10-29
-
-前轮11点已确认可作鸟面引导。扩大原检测头可调范围但保持结构和格式，四组匹配训练后几何支持54→57/80，已标眼命中9→11/25；严格头框指标有退化，空景误选74→82/172，默认不变。
-[结果、取舍与复现](experiments/native-bhe-2026-10-29/README.zh-CN.md)。
-
-## 原生 E7 固件与微调 — 2026-10-29
-
-保持原结构和格式，完成四组原生检测头训练及完整读回。诊断候选已知眼命中9→11，
-未知眼选择1→3，仍未超过历史候选，默认不变；11点复核已完成，见上方后续轮。固件模型体与E7后端
-字节相同，帧门控新增112场景核验，真实检测频率仍未知。
-[结果、历史对照与边界](experiments/native-return-2026-10-29/README.zh-CN.md)。
-
-## 信息与尺度诊断 — 2026-10-28
-
-完成80张开发图、172张空景及原厂实际回放。高清整图补位仅新增2张几何支持，
-空景误选却从60增至138；自动局部补位没有新增支持。两条均拒绝，暂不追加同配方训练。
-另发现两处待人工复核的标注边界问题。原厂与候选按帧/机位统计排序不同，仍不能宣布替换成功。
-[完整结果与项目判断](experiments/information-diagnostic-2026-10-28/README.zh-CN.md)。
-
-## 分类头保真微调 — 2026-10-28
-
-四组各 8 轮训练均保住原有 68 张社区支持帧，最佳开发候选将 CCT 选点从
-60/172 降到 58/172，但新增一次人头误选。本轮隔离疑似同场景训练组，旧验证
-仍只作开发；候选权重单独保留，默认值不变。
-[结果与场景检查](experiments/classification-guard-2026-10-28/README.zh-CN.md)。
-
-## 主检测器背景微调 — 2026-10-27
-
-完成四组各 8 轮 B/H 继续训练，独立眼模型固定。空景监督减少背景选点，但损失
-小鸟／暗鸟引导，全部新候选未通过保真条件，仍保留父模型。
-[结果、退化与计时](experiments/main-background-2026-10-27/README.zh-CN.md)。
-
-## 公开数据扩充与空景 — 2026-10-27
-
-额外准入17,252张公开研究图，隔离158张并保留原文件；社区694条记录不变。
-四组判别器各完成32轮。空景监督改善内部校准，但完整推理发现主检测器已有误选，
-固定拒绝门控又会丢失鸟面，默认不改。A12入口未通过教师准入，伪标签为0。
-[数据、结果和边界](experiments/expansion-2026-10-27/README.zh-CN.md)。
-
-## 容量与真实困难负例 — 2026-10-27
-
-保留冻结 n 父模型，比较两种 RGB/上下文判别器，完成六组各8轮、六组各32轮。
-扩容仍未在较强主策略的剩余困难图建立可用收益；已准备训练侧40张、80点独立复核队列，
-没有新增确认标签。默认推理和原人工标注保留。
-[结果、耗时及问题诊断](experiments/residual-2026-10-27/README.zh-CN.md)。
-
-## 冻结鸟面分支 — 2026-10-27
-
-四组匹配训练完成32轮，新头6945参数，共享原特征。CUB开发视图中的合成遮挡误点下降，
-但真实剩余困难图仍误点枝叶，也选择了唯一人工确认无鸟图。
-500次计时中，单n/双n流程P95开销分别增加3.8%/6.3%。原输出和标注保留，**本轮不推荐替换**。
-[结果与局限](experiments/surface-2026-10-27/README.zh-CN.md)。
-
-## 落点可用性复核 — 2026-10-26
-
-51个原未评落点已完成人工确认：**可用粗引导44、不可用7**。原AI草稿与校验后的人工结果分开保存。
-低门槛空候选补位仍引入过多误点；.7门槛在重复使用验证集上每种主策略仅多1个可用点。
-未更改默认策略，本次未启动新训练。
-[发现与复核工具](docs/training/point-review-2026-10-26.zh-CN.md)。
-
-## 最终引导位置后续轮 — 2026-10-26
-
-六组匹配继续训练共48轮、27.49分钟，精细引导选型仍保留父模型。
-双n部位组合把几何支持从62/80提高到68/80，保留15/25张精确眼命中。
-旧/新粗捕获参考分别71/80、70/80，但精细眼偏差和未知眼选择不同。
-这些是开发几何代理，可见表面、景深及机身合焦仍待验证。
-[结果、运行时间与退化诊断](docs/training/guidance-2026-10-26.zh-CN.md)。
-
-## 输入/上下文后续轮 — 2026-10-26
-
-完成基线/困难上下文、两个抽样种子的四组对照。新增训练未超过保留的单次n眼模块；
-困难增强在一个种子改善、另一个种子下降。
-
-| 社区开发验证，共25个眼标签 | 眼命中 / 未匹配 | 额外n调用 |
-|---|---:|---:|
-| 原厂 | 9 / 3 | 0 |
-| 原厂鸟/头 + 父n眼点 | 15 / 3 | 1 |
-| 原厂鸟/头 + 父n整图/四切块眼点 | 17 / 3 | 5 |
-
-这是重复使用、参考Z8初标的开发验证；区域组合有额外成本。尚无新真实事件测试，
-不推荐替换机身模型。[结果、输入核对及局限](docs/training/input-context-2026-10-26.zh-CN.md)。
-
-## 最新对照 — 2026-10-26
-
-选出的 YOLO26n 衍生模型在锁定的公开原尺寸图上改善了眼点定位，但缩小至社区目标尺寸后，
-鸟框召回低于原厂。**目前不推荐替换机身模型。**
-
-| 公开测试视图 | 模型 | 鸟命中 / 200 | 眼命中 | 眼未匹配候选 |
-|---|---|---:|---:|---:|
-| 原尺寸 | 原厂 | 65 | 150/201 | 23 |
-| 原尺寸 | n 候选 | 193 | 160/201 | 19 |
-| 小目标配对视图 | 原厂 | 117 | 40/179 | 16 |
-| 小目标配对视图 | n 候选 | 64 | 48/179 | 13 |
-
-框IoU≥.5，眼≤4输入像素；阈值均在社区验证集锁定。两个视图来自同一批200张CUB，
-不是新增林鸟实拍。原厂在原尺寸图IoU≥.3时鸟命中为183/200，严格未匹配框不能解释成背景误锁。
-社区验证整体F1仍以原生候选较高，稀疏蒸馏保留n父权重。
-[完整对照、算力和局限](docs/training/next-round-2026-10-26.zh-CN.md) ·
-[实现说明](docs/training/yolo26-parts.zh-CN.md)。
-
-## 首轮历史测试
-
-候选经过验证集选型后，在 80 张留出图片上测试一次。
-严格离线标准：鸟/头 IoU≥0.5，眼中心误差≤4 个输入像素。
-
-| 测试指标 | 原模型 | 候选 |
-|---|---:|---:|
-| 宏平均 F1 | 43.89% | 46.92% |
-| 眼命中 / 标注 | 4/22 | 6/22 |
-| 眼部未匹配位置误检 | 1 | 3 |
-| 眼精确率 | 80.00% | 66.67% |
-
-**检出的眼更多，误检也更多，目前不推荐替换原模型。**
-后续四组继续微调未得到合格提升，均保留父权重。
-测试集仅有五个保守关联组，其中 58 张同组；眼精确率只统计标有该部位的图片。
-这些数字不代表机身合焦率或跟踪性能。旧测试划分保留供复现，
-不能再次当作后续调参的新测试集。
-
-[完整方法、结果与算力](docs/training/z8-native-head-finetune.zh-CN.md) ·
-[模型与数值核对证据](docs/reports/05-e7-comparison-and-cuda.zh-CN.md) ·
-[发布边界](docs/releases/not-published.zh-CN.md)
 
 ## 仓库地图
 
 | 目录 | 内容 |
 |---|---|
+| [benchmark/](benchmark/1000/README.zh-CN.md) | Benchmark 1000 / 500 / v1 冻结评测队列、协议与基线 |
 | [data/](data/README.zh-CN.md) | 图片下载、编号、标注、去重和划分 |
-| [scripts/](scripts/README.zh-CN.md) | 数据流水线、标注工具、训练、导出和检查 |
+| [scripts/](scripts/README.zh-CN.md) | 基准评分、数据流水线、标注工具、导出和检查 |
 | [src/forest_bird_annotator/](src/forest_bird_annotator/README.zh-CN.md) | 标注服务与浏览器前端 |
-| [docs/](docs/INDEX.zh-CN.md) | 当前指南、结果，以及单独保留的历史研究 |
-| [experiments/](experiments/README.zh-CN.md) | 冻结运行记录和源码路径迁移说明 |
+| [docs/](docs/INDEX.zh-CN.md) | 数据规范、标注工具、流程与校验说明 |
+| [experiments/](experiments/README.zh-CN.md) | 数据集预标注批次的校验与运行时锁 |
 | [tests/](tests/README.zh-CN.md) | 单元测试与公开数据契约检查 |
 
 ## 致谢与许可
+
+特别感谢 **[y-g-jiang](https://github.com/y-g-jiang)** 对本项目的支持，以及在数据集审查与评测指标改进上的宝贵建议。
 
 代码采用 [Apache-2.0](LICENSE)，原创文档和元数据采用 CC BY 4.0。
 照片版权归投稿者，遵循[照片使用范围](data/community-2026-10-24/README.zh-CN.md#使用范围)。

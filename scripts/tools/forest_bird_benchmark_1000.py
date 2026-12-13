@@ -60,7 +60,7 @@ def tiny_bird_refs(refs, max_extent_px=40.0):
     return out
 
 
-def measure(refs, predictions, *, group_ready, thresholds=None, include_composite=True):
+def measure(refs, predictions, *, group_ready, thresholds=None, include_composite=True, include_eye_ap=False, include_ap=False):
     thr = bm.FIRMWARE_THRESHOLDS if thresholds is None else thresholds
     score, _ = bm.measure(refs, predictions, thr, include_tolerant=True)
     score.pop('groups')
@@ -71,6 +71,10 @@ def measure(refs, predictions, *, group_ready, thresholds=None, include_composit
         tiny = tiny_bird_refs(refs)
         if tiny:
             score['composite_af_v3_tiny_lt40px'] = bm.score_composite_v3(tiny, predictions, thr)
+    if include_eye_ap:
+        score['eye_ap_v1'] = bm.score_eye_ap_v1(refs, predictions, thr)
+    if include_ap:
+        score['detection_ap_v1'] = bm.score_detection_ap_v1(refs, predictions, thr)
     return score
 
 
@@ -81,8 +85,10 @@ def main():
     p.add_argument('--inputs', type=Path, help='Root containing exact input-png/ images')
     p.add_argument('--predictions', type=Path, help='Candidate JSONL; requires --inputs and exact subset coverage')
     p.add_argument('--output', type=Path, help='Write a new file')
-    p.add_argument('--metric-protocol', choices=('composite-af-v3', 'box-tolerant-v1'), default='composite-af-v3',
-                   help='Default adds composite-af-v3 alongside box-tolerant F1; box-tolerant-v1 replays legacy baseline')
+    p.add_argument('--metric-protocol', choices=('composite-af-v3', 'eye-ap-v1', 'box-tolerant-v1', 'detection-ap-v1'), default='composite-af-v3',
+                   help='composite-af-v3 (default); eye-ap-v1 adds box-agnostic Eye AP/PR alongside composite-af-v3; box-tolerant-v1 replays legacy baseline; detection-ap-v1 adds full 3-class AP/PR')
+    p.add_argument('--include-eye-ap', action='store_true',
+                   help='Also attach eye_ap_v1 (adaptive-radius bird-eye AP/PR) to any protocol output')
     for kind, threshold in bm.FIRMWARE_THRESHOLDS.items():
         p.add_argument(f'--{kind}-threshold', type=float, default=threshold,
                        help='Candidate operating threshold for guidance and composite-af-v3 (firmware stays locked)')
@@ -112,7 +118,9 @@ def main():
             report = None
         else:
             verified = bm.verify_inputs(manifest, args.inputs) if args.inputs else None
-            include_composite = args.metric_protocol == 'composite-af-v3'
+            include_composite = args.metric_protocol in ('composite-af-v3', 'eye-ap-v1')
+            include_eye_ap = args.metric_protocol == 'eye-ap-v1' or args.include_eye_ap
+            include_ap = args.metric_protocol == 'detection-ap-v1'
             results = {}
             prediction_sets = {'firmware': (stock, bm.FIRMWARE_THRESHOLDS)}
             if args.predictions:
@@ -122,18 +130,24 @@ def main():
             for name, (predictions, thr) in prediction_sets.items():
                 results[name] = dict(cohorts={
                     key: measure(dataset[1], predictions, group_ready=key == 'hard',
-                                 thresholds=thr, include_composite=include_composite)
+                                 thresholds=thr, include_composite=include_composite,
+                                 include_eye_ap=include_eye_ap, include_ap=include_ap)
                     for key, dataset in picked.items()
                 })
                 if args.subset == 'all':
                     results[name]['pooled'] = measure(refs, predictions, group_ready=False,
-                                                      thresholds=thr, include_composite=include_composite)
+                                                      thresholds=thr, include_composite=include_composite,
+                                                      include_eye_ap=include_eye_ap, include_ap=include_ap)
             report = dict(benchmark=lock['benchmark'], subset=args.subset, images=len(refs),
                           metric_protocol=args.metric_protocol, verified_inputs=verified,
                           firmware_body_sha256=bm.FIRMWARE_BODY,
                           branch_false_locks=None, **results)
             if include_composite:
                 report['composite_protocol'] = bm.COMPOSITE_V3_PROTOCOL
+            if include_eye_ap:
+                report['eye_ap_protocol'] = bm.EYE_AP_V1_PROTOCOL
+            if include_ap:
+                report['detection_ap_protocol'] = bm.DETECTION_AP_V1_PROTOCOL
             if args.predictions:
                 report['predictions_sha256'] = bm.sha_file(args.predictions)
         output = (''.join(json.dumps(row, allow_nan=False, separators=(',', ':'))+'\n' for row in stock.values())

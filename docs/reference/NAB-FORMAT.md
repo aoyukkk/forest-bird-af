@@ -161,9 +161,7 @@ struct Tensor {
 后续用 VeriSilicon 官方 NBG 解析器（TIM-VX，提交 `702715d7`）验证时发现：
 - 该值是 `fixed_pos` 字段
 - 在 non-symmetric quantization 配置下，真正的 zero_point 是 **128**
-- `-127` 无法作为 INT8 零点使用
-
-详见 [`docs/reports/03-pilot-run-002.md`](../reports/03-pilot-run-002.md)。**[A]**
+- `-127` 无法作为 INT8 零点使用 **[A]**
 
 ### 已确认的 scale 值
 
@@ -266,8 +264,7 @@ net[16] 0x02483290 .. 0x02631490
 
 ### 校验点 4：网络结构
 
-每个网络的输入输出形状、层类型统计，见
-[`docs/reports/01-a1ii-v400-unpack.md`](../reports/01-a1ii-v400-unpack.md) 第 5 节完整清单。
+核对每个网络的输入输出形状与层类型统计是否与本机解包结果一致。
 
 三项全对，说明你的解包与解析是正确的。
 

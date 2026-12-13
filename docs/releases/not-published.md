@@ -14,9 +14,8 @@ claims can be checked from the repository alone and which can only be reproduced
 | `z8models` executor sources | local model package | vendor structural description bound to the weight package |
 
 What the repository does publish is the analysis and the hashes, for example
-[model and validation](../../README.md#model-and-validation),
-[unpack guide](../reference/UNPACK-GUIDE.md) and
-[native head fine-tune](../training/z8-native-head-finetune.md).
+[E7 comparison and CUDA validation](../reports/05-e7-comparison-and-cuda.md) and
+[unpack guide](../reference/UNPACK-GUIDE.md).
 
 ## 2. Candidate fine-tuned weights
 
@@ -70,6 +69,5 @@ appear in no performance claim:
 
 - Labels and splits: `python scripts/tools/verify_annotations.py` and
   `python -m unittest tests.test_published_exports -v`.
-- Training method: follow [reproduce](../training/z8-native-head-finetune.md#reproduce) with
-  your own verified vendor package and CUDA.
+- Benchmarks: `python scripts/tools/forest_bird_benchmark_1000.py score --metric-protocol eye-ap-v1`.
 - Repository assets: `python scripts/tools/verify_repo.py`.

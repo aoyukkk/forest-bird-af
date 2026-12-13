@@ -7,7 +7,8 @@ import unittest
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1] / 'scripts/tools'))
 from forest_bird_benchmark import (BENCHMARK, BENCHMARK_500, FIRMWARE_THRESHOLDS, comparison, indexed,
-                                   load_data, maximum_matches, measure, score_composite_v3, validate_predictions)
+                                   load_data, maximum_matches, measure, score_composite_v3, score_detection_ap_v1,
+                                   score_eye_ap_v1, validate_predictions)
 import forest_bird_benchmark_1000 as bm1000
 
 
@@ -196,3 +197,114 @@ class BenchmarkTests(unittest.TestCase):
         saved_v1 = json.loads((bm1000.DATA / 'firmware-box-tolerant-v1.json').read_text(encoding='utf-8'))['firmware']
         got_v1_pooled = bm1000.measure(refs_all, stock_all, group_ready=False, include_composite=False)
         self.assertEqual(got_v1_pooled, saved_v1['pooled'])
+        saved_eye = json.loads((bm1000.DATA / 'firmware-eye-ap-v1.json').read_text(encoding='utf-8'))['firmware']
+        for name, ds in subsets.items():
+            got_e = bm1000.measure(ds[1], stock_all, group_ready=(name == 'hard'), include_composite=True, include_eye_ap=True)
+            self.assertEqual(got_e, saved_eye['cohorts'][name])
+        got_e_pooled = bm1000.measure(refs_all, stock_all, group_ready=False, include_composite=True, include_eye_ap=True)
+        self.assertEqual(got_e_pooled, saved_eye['pooled'])
+
+    def test_detection_ap_v1_perfect_and_all_wrong(self):
+        refs = {
+            'a': dict(presence='present', group='g1', items=[
+                dict(kind='bird', box_xyxy=[10, 10, 110, 110]),
+                dict(kind='head', box_xyxy=[20, 20, 60, 50]),
+                eye(40, 35),
+            ]),
+            'b': dict(presence='absent', group='g2', items=[]),
+        }
+        perfect = {
+            'a': dict(candidates=[
+                dict(kind='bird', box_xyxy=[10, 10, 110, 110], score=0.95),
+                dict(kind='head', box_xyxy=[20, 20, 60, 50], score=0.90),
+                eye(40, 35, score=0.85),
+            ]),
+            'b': dict(candidates=[]),
+        }
+        rep_ok = score_detection_ap_v1(refs, perfect)
+        self.assertAlmostEqual(rep_ok['bird']['ap50'], 1.0)
+        self.assertAlmostEqual(rep_ok['bird']['ap50_95'], 1.0)
+        self.assertAlmostEqual(rep_ok['head']['ap50'], 1.0)
+        self.assertAlmostEqual(rep_ok['head']['ap50_95'], 1.0)
+        self.assertAlmostEqual(rep_ok['eye']['ap'], 1.0)
+        self.assertAlmostEqual(rep_ok['mAP'], 1.0)
+        self.assertAlmostEqual(rep_ok['bird']['operating_point']['precision'], 1.0)
+        self.assertAlmostEqual(rep_ok['bird']['operating_point']['recall'], 1.0)
+
+        wrong = {
+            'a': dict(candidates=[
+                dict(kind='bird', box_xyxy=[200, 150, 260, 210], score=0.95),
+                dict(kind='head', box_xyxy=[210, 160, 240, 190], score=0.90),
+                eye(225, 175, score=0.85),
+            ]),
+            'b': dict(candidates=[
+                dict(kind='bird', box_xyxy=[10, 10, 50, 50], score=0.80),
+            ]),
+        }
+        rep_bad = score_detection_ap_v1(refs, wrong)
+        self.assertAlmostEqual(rep_bad['bird']['ap50'], 0.0)
+        self.assertAlmostEqual(rep_bad['bird']['ap50_95'], 0.0)
+        self.assertAlmostEqual(rep_bad['head']['ap50'], 0.0)
+        self.assertAlmostEqual(rep_bad['eye']['ap'], 0.0)
+        self.assertAlmostEqual(rep_bad['mAP'], 0.0)
+        self.assertAlmostEqual(rep_bad['bird']['operating_point']['precision'], 0.0)
+        self.assertAlmostEqual(rep_bad['bird']['operating_point']['recall'], 0.0)
+
+    def test_detection_ap_v1_hand_calculated_boxes_and_adaptive_eyes(self):
+        refs = {
+            'a': dict(presence='present', group='g1', items=[
+                dict(kind='bird', box_xyxy=[0, 0, 100, 100]),
+                dict(kind='head', box_xyxy=[100, 100, 140, 130]),  # diag=50 -> radius=6.0
+                eye(120, 115),
+            ]),
+            'b': dict(presence='present', group='g2', items=[
+                dict(kind='bird', box_xyxy=[0, 0, 100, 100]),
+                dict(kind='head', box_xyxy=[10, 10, 18, 16]),      # diag=10 -> radius=2.5
+                eye(14, 13),
+            ]),
+            'c': dict(presence='present', group='g3', items=[
+                eye(200, 200),                                      # no head -> fallback radius=4.0
+            ]),
+            'd': dict(presence='absent', group='g4', items=[]),
+        }
+        preds = {
+            'a': dict(candidates=[
+                dict(kind='bird', box_xyxy=[0, 0, 100, 100], score=0.90),       # TP (IoU=1.0)
+                dict(kind='bird', box_xyxy=[0, 0, 100, 100], score=0.70),       # FP (dup)
+                dict(kind='head', box_xyxy=[100, 100, 140, 130], score=0.90),   # TP
+                dict(kind='eye', box_xyxy=[122, 112, 128, 118], score=0.95),    # box center (125,115), d=5<=6 TP
+            ]),
+            'b': dict(candidates=[
+                dict(kind='bird', box_xyxy=[20, 0, 120, 100], score=0.30),      # IoU=2/3: TP at <=0.65, FP at >=0.70
+                eye(17.0, 13.0, score=0.85),                                    # d=3.0 > 2.5 -> FP
+                eye(16.5, 13.0, score=0.20),                                    # d=2.5 <= 2.5 -> TP
+            ]),
+            'c': dict(candidates=[
+                eye(204.0, 200.0, score=0.75),                                  # d=4.0 <= 4.0 -> TP
+            ]),
+            'd': dict(candidates=[
+                dict(kind='bird', box_xyxy=[10, 10, 50, 50], score=0.80),       # FP (absent frame)
+            ]),
+        }
+        rep = score_detection_ap_v1(refs, preds, FIRMWARE_THRESHOLDS)
+        # Bird: AP50 = 76/101, AP50:95 = 61/101, operating point @0.40: tp=1, fp=2 -> P=1/3, R=1/2
+        self.assertAlmostEqual(rep['bird']['ap50'], 76.0 / 101.0, places=12)
+        self.assertAlmostEqual(rep['bird']['ap50_95'], 61.0 / 101.0, places=12)
+        self.assertAlmostEqual(rep['bird']['operating_point']['precision'], 1.0 / 3.0, places=12)
+        self.assertAlmostEqual(rep['bird']['operating_point']['recall'], 0.5, places=12)
+        # Head: 1 TP out of 2 GTs -> AP50 = 51/101, AP50:95 = 51/101
+        self.assertAlmostEqual(rep['head']['ap50'], 51.0 / 101.0, places=12)
+        self.assertAlmostEqual(rep['head']['ap50_95'], 51.0 / 101.0, places=12)
+        # Eye: AP = 84.25/101, operating point @0.60: tp=2, fp=1 -> P=2/3, R=2/3
+        self.assertAlmostEqual(rep['eye']['ap'], 84.25 / 101.0, places=12)
+        self.assertAlmostEqual(rep['eye']['operating_point']['precision'], 2.0 / 3.0, places=12)
+        self.assertAlmostEqual(rep['eye']['operating_point']['recall'], 2.0 / 3.0, places=12)
+        self.assertAlmostEqual(rep['mAP'], (76.0 + 51.0 + 84.25) / (3.0 * 101.0), places=12)
+
+        # Eye-only protocol must match detection-ap-v1 eye block exactly and omit bird/head box AP
+        rep_eye = score_eye_ap_v1(refs, preds, FIRMWARE_THRESHOLDS)
+        self.assertEqual(rep_eye['protocol'], 'eye-ap-v1')
+        self.assertNotIn('bird', rep_eye)
+        self.assertNotIn('head', rep_eye)
+        self.assertAlmostEqual(rep_eye['eye_ap'], 84.25 / 101.0, places=12)
+        self.assertEqual(rep_eye['eye'], rep['eye'])

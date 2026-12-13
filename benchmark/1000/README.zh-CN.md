@@ -2,7 +2,7 @@
 
 [English](README.md) | **简体中文**
 
-**状态：标注完成，队列与输入已冻结（2026-12-09）；`composite-af-v3` 综合评分协议已同步（2026-12-11）。** 两组各 500 张，全部绑定 384×256 RGB 输入。
+**状态：标注完成，队列与输入已冻结（2026-12-09）；`composite-af-v3` 已同步（2026-12-11）；新增去框偏置的 `eye-ap-v1` 鸟眼 AP 协议（2026-12-13）。** 两组各 500 张，全部绑定 384×256 RGB 输入。
 
 | 子集 | 组成 | 怎样获取 |
 |---|---|---|
@@ -15,13 +15,13 @@
 
 Nikon Z8 C3.11 resource744 的离线复放，采用锁定的云端统一选点阈值（眼 `0.60`、头 `0.50`、身 `0.40`）。部位 F1 沿用 [难例组的宽松框口径](../500/README.zh-CN.md#新主口径鸟框和头框允许大小偏差)（IoU ≥ 0.50，或 IoU ≥ 0.30 且预测中心落在参考框内，眼点距离 ≤ 4 px）；新增 **`composite-af-v3`** 给出贴合真实打鸟逻辑的 0–100 综合得分。
 
-| 子集 | 鸟框 F1 | 头框 F1 | 眼点 F1 | 三部位宏 F1 | 最终落点有几何支持 | **`composite-af-v3` 综合分** (`v2` / 废框扣分) | 极小鸟 `<40px` v3 |
-|---|---:|---:|---:|---:|---:|---:|---:|
-| 难例 500 | 53.11% | 56.20% | 38.76% | **49.36%** | 233/498（46.79%） | **37.37**（`38.25` / `-0.88`） | **5.24**（n=132） |
-| 常规 500 | 97.84% | 92.32% | 81.50% | **90.55%** | 494/500（98.80%） | **95.76**（`95.95` / `-0.19`） | — |
-| 合计 1000（汇总重算） | 77.50% | 78.31% | 71.34% | **75.71%** | 727/998（72.85%） | **66.62**（`67.16` / `-0.54`） | **5.24**（n=132） |
+| 子集 | 鸟框 F1 | 头框 F1 | 眼点 F1 | 三部位宏 F1 | 最终落点有几何支持 | **`composite-af-v3` 综合分** (`v2` / 废框扣分) | 极小鸟 `<40px` v3 | **鸟眼 AP** (截断原厂*) |
+|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| 难例 500 | 53.11% | 56.20% | 38.76% | **49.36%** | 233/498（46.79%） | **37.37**（`38.25` / `-0.88`） | **5.24**（n=132） | 24.41% |
+| 常规 500 | 97.84% | 92.32% | 81.50% | **90.55%** | 494/500（98.80%） | **95.76**（`95.95` / `-0.19`） | — | 75.23% |
+| 合计 1000（汇总重算） | 77.50% | 78.31% | 71.34% | **75.71%** | 727/998（72.85%） | **66.62**（`67.16` / `-0.54`） | **5.24**（n=132） | 59.40% |
 
-机器可读基线：[firmware-composite-af-v3.json](firmware-composite-af-v3.json)（当前默认）与 [firmware-box-tolerant-v1.json](firmware-box-tolerant-v1.json)（保留的旧版基线，两份文件均包含严格 IoU 口径）。合计 F1 由汇总计数重算，不是两组 F1 的平均值。常规组没有明确无鸟图和冻结拍摄事件组，不报告常规及合计的组等权支持率。两组均没有树枝表面真值，离线几何支持不等于相机实际合焦。
+机器可读基线：[firmware-eye-ap-v1.json](firmware-eye-ap-v1.json)（`composite-af-v3` + 鸟眼 AP）、[firmware-composite-af-v3.json](firmware-composite-af-v3.json)（当前默认）与 [firmware-box-tolerant-v1.json](firmware-box-tolerant-v1.json)（保留的旧版基线，三份文件均包含严格 IoU 口径）。\*说明：仓库随附的原厂 JSONL 在原厂阈值（`eye ≥ 0.60`）处已截断，因此其截断鸟眼 AP 仅反映高置信段；评测新模型时建议导出下限放宽至 `0.01` 以获得完整无截断鸟眼 AP（`composite-af-v3` 与部位 F1 仍按工作阈值自动过滤，不受低分尾影响）。合计 F1 由汇总计数重算，不是两组 F1 的平均值。常规组没有明确无鸟图和冻结拍摄事件组，不报告常规及合计的组等权支持率。两组均没有树枝表面真值，离线几何支持不等于相机实际合焦。
 
 ## 新评分规则：`composite-af-v3`（置信度加权防刷框）
 
@@ -57,23 +57,35 @@ $$w = \mathrm{clamp}\!\left(\frac{\text{score} - \text{thr}}{1 - \text{thr}},\; 
 | **2. 将背景误锁拆分为「可矫正干扰（`0 / -0.10`）」与「纯乱锁（`-0.40`）」** | 取消原先所有外锁一刀切 `-0.50` 的做法，区分同帧是否存在真鸟候选。 | 当模型同帧既检出真鸟眼/头又多出一个树枝框时，机身追踪与就近筛选通常能矫正回真鸟；而全图没认出真鸟的纯乱锁无法挽救，两者理应区分扣分。 |
 | **3. 新增 `v3` 置信度加权背景废框扣分（`grace=1`、`-0.03 ~ -0.09`、封顶 `-0.40`、封底 `-0.55`）** | 仅对落在鸟外的多余背景废框扣分，且按归一化超门槛置信度区分轻重。 | **① 堵住满屏刷框漏洞**：实测发现低门槛下均出 ~7.5 框（含 ~4 个背景框）的模型在 `v2` 下能把弃权率压到 0.1%，并把大量树枝主锁洗白成“可矫正干扰”，在部位 F1 仅 ~40% 时刷出虚高总分。<br>**② 不直接扣总框数，零误伤多鸟/多窗**：只统计鸟外背景废框，因此多鸟同框（最多 8 只鸟）与多区域切片在真鸟上的重叠框不扣 1 分。<br>**③ 避免与原有项重叠冲突**：`grace=1` 免扣偶发 1 个杂框，既保护命中帧与单框“可矫正干扰”（零额外扣分），又避免对单框“纯乱锁”二次扣分；`-0.55` 底线限制最坏帧叠扣。<br>**④ 置信度加权兼顾权责对等与轻重区分**：只要低分框过了门槛进场参与加分，至少承担 `-0.03` 防刷底薪，杜绝靠极低分框白嫖；同时高自信假鸟框（`-0.09`）扣分是边缘弱框的 3 倍，归一化阈值后跨品牌也公平。 |
 
+### 3. 鸟眼 AP 协议（`eye-ap-v1`，去画框规范偏差）
+
+由于不同相机厂商与模型对鸟身/鸟头画框的松紧约定不统一（如紧贴躯干框 vs 含翅尾全鸟框），**`eye-ap-v1` 只评鸟眼点 AP**，作为 `composite-af-v3` 的无阈值补充指标：
+
+1. 汇总子集内所有 `kind == "eye"` 预测（有 `point_xy` 用之，否则取框中心），按置信度降序排序（同分按 `(image_id, orig_idx)` 确定性破平）。
+2. 与同图未匹配人工眼点做一对一最近邻贪心匹配，容差半径与 `composite-af-v3` 一致：`clamp(0.15 × 头框对角线, 2.5, 6.0)` px（无头框时回退 `4.0 px`）；明确无鸟图上的眼预测计为误报（FP）。
+3. 采用 **COCO 101 点插值 AP**（在 `Recall ∈ {0.00, 0.01, …, 1.00}` 上取精确率包络均值），同时输出 `max_recall`、工作阈值处的精确率/召回率/F1 及采样 PR 曲线（`pr_101` 与 `pr_curve`）。
+4. **低门槛导出建议**：为避免截断 PR 曲线，建议将眼点预测导出下限放宽至 `0.01`；`composite-af-v3` 与 F1 会自动按工作阈值过滤，不受低分候选影响。
+
 ## 给新模型打分
 
-命令从仓库根目录运行。模型应读取冻结 PNG，把候选映回 384×256，按 [JSONL 接口](../v1/README.zh-CN.md#jsonl-接口)一图一行导出；无候选也写空列表。默认输出 `composite-af-v3`（同时包含 `box-tolerant-v1` 的部位 F1 与引导统计），采用固定云端阈值：眼 `0.60`、头 `0.50`、身 `0.40`；不要在这 1000 张上反向调参再当测试成绩。
+命令从仓库根目录运行。模型应读取冻结 PNG，把候选映回 384×256，按 [JSONL 接口](../v1/README.zh-CN.md#jsonl-接口)一图一行导出；无候选也写空列表。默认输出 `composite-af-v3`（固定云端阈值：眼 `0.60`、头 `0.50`、身 `0.40`）；传入 `--metric-protocol eye-ap-v1`（或 `--include-eye-ap`）即可在同一次运行中同时输出 **`composite-af-v3` 与 `eye-ap-v1` 鸟眼 AP**。不要在这 1000 张上反向调参再当测试成绩。
 
 ```bash
-# 复算当前默认 composite-af-v3 原厂基线，无需下载图像
+# 复算 composite-af-v3 + eye-ap-v1 原厂基线，无需下载图像
+python scripts/tools/forest_bird_benchmark_1000.py score --metric-protocol eye-ap-v1
+
+# 逐字节复算当前默认 composite-af-v3 原厂基线
 python scripts/tools/forest_bird_benchmark_1000.py score
 
 # 逐字节复现旧版 box-tolerant-v1 基线
 python scripts/tools/forest_bird_benchmark_1000.py score --metric-protocol box-tolerant-v1
 
-# 有合法完整输入时：input-png/ 位于 --inputs 目录下
+# 有合法完整输入时：input-png/ 位于 --inputs 目录下（同时算 v3 + 鸟眼 AP）
 python scripts/tools/forest_bird_benchmark_1000.py verify-inputs --inputs ../fb1000
-python scripts/tools/forest_bird_benchmark_1000.py score --inputs ../fb1000 --predictions ../model.jsonl --output ../comparison-1000.json
+python scripts/tools/forest_bird_benchmark_1000.py score --metric-protocol eye-ap-v1 --inputs ../fb1000 --predictions ../model.jsonl --output ../comparison-1000.json
 
 # 仅用公开难例，不需要常规图
-python scripts/tools/forest_bird_benchmark_1000.py score --subset hard --inputs ../fb500 --predictions ../hard-model.jsonl
+python scripts/tools/forest_bird_benchmark_1000.py score --metric-protocol eye-ap-v1 --subset hard --inputs ../fb500 --predictions ../hard-model.jsonl
 ```
 
 `manifest` 生成同一子集的图号与哈希；`export-firmware` 导出原厂候选；`--subset ordinary` 单独评常规组；跨品牌模型可通过 `--eye-threshold / --head-threshold / --bird-threshold` 指定其原生工作阈值（原厂基线阈值始终锁定）。报告首先看分组，再看合计。

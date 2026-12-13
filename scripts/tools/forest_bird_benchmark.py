@@ -1,5 +1,6 @@
 """Score Forest Bird Benchmark 500 or a historical split (standard library only)."""
 import argparse
+import bisect
 from collections import Counter, defaultdict
 from contextlib import ExitStack
 import hashlib
@@ -39,6 +40,28 @@ COMPOSITE_V3_PROTOCOL = dict(
     bg_box_conf_penalty=0.06,
     bg_box_frame_cap=0.40,
     frame_score_floor=-0.55,
+)
+EYE_AP_V1_PROTOCOL = dict(
+    id='eye-ap-v1',
+    plane=[W, H],
+    ap_interpolation_points=101,
+    eye_radius_min_px=2.5,
+    eye_radius_max_px=6.0,
+    eye_radius_head_diag_ratio=0.15,
+    eye_radius_fallback_px=4.0,
+    note='Eye-only point AP (omits bird/head box AP to avoid cross-brand box-tightness convention bias).',
+)
+DETECTION_AP_IOU_THRESHOLDS = tuple(round(0.50 + 0.05 * i, 2) for i in range(10))
+DETECTION_AP_V1_PROTOCOL = dict(
+    id='detection-ap-v1',
+    plane=[W, H],
+    iou_thresholds=list(DETECTION_AP_IOU_THRESHOLDS),
+    ap_interpolation_points=101,
+    eye_radius_min_px=2.5,
+    eye_radius_max_px=6.0,
+    eye_radius_head_diag_ratio=0.15,
+    eye_radius_fallback_px=4.0,
+    map_components=['bird_ap50', 'head_ap50', 'eye_ap'],
 )
 
 
@@ -191,7 +214,8 @@ def iou(a, b):
     a, b = clip(a), clip(b)
     intersection = max(0., min(a[2], b[2]) - max(a[0], b[0])) * max(0., min(a[3], b[3]) - max(a[1], b[1]))
     area = lambda r: (r[2] - r[0]) * (r[3] - r[1])
-    return intersection / (area(a) + area(b) - intersection)
+    denom = area(a) + area(b) - intersection
+    return intersection / denom if denom > 0.0 else 0.0
 
 
 def box_match(prediction, reference, tolerant=False):
@@ -489,6 +513,221 @@ def score_composite_v3(refs, rows, thresholds=None):
     )
 
 
+def adaptive_eye_radius(eye_pt, head_boxes):
+    """Adaptive eye tolerance matching classify_guidance_point (2.5-6.0px, 0.15*head diag, 4px fallback)."""
+    p = DETECTION_AP_V1_PROTOCOL
+    if not head_boxes:
+        return p['eye_radius_fallback_px']
+    enclosing = [b for b in head_boxes if b[0] <= eye_pt[0] <= b[2] and b[1] <= eye_pt[1] <= b[3]]
+    ref_head = (min(enclosing, key=lambda b: (b[2] - b[0]) * (b[3] - b[1])) if enclosing
+                else min(head_boxes, key=lambda b: math.dist(eye_pt, ((b[0] + b[2]) / 2, (b[1] + b[3]) / 2))))
+    diag = math.hypot(ref_head[2] - ref_head[0], ref_head[3] - ref_head[1])
+    return max(p['eye_radius_min_px'], min(p['eye_radius_max_px'], p['eye_radius_head_diag_ratio'] * diag))
+
+
+def coco_ap_101(cum_tps, total_gt):
+    """Compute COCO 101-point interpolated AP in [0, 1] and the 101-point precision envelope."""
+    if total_gt == 0:
+        return None, []
+    if not cum_tps:
+        return 0.0, [0.0] * 101
+    mpre = [tp / (i + 1) for i, tp in enumerate(cum_tps)]
+    for i in range(len(mpre) - 2, -1, -1):
+        if mpre[i] < mpre[i + 1]:
+            mpre[i] = mpre[i + 1]
+    cum_x100 = [tp * 100 for tp in cum_tps]
+    pr_101 = []
+    ap_sum = 0.0
+    for k in range(101):
+        idx = bisect.bisect_left(cum_x100, k * total_gt)
+        val = mpre[idx] if idx < len(mpre) else 0.0
+        pr_101.append(val)
+        ap_sum += val
+    return ap_sum / 101.0, pr_101
+
+
+def _sample_pr_curve(scores, cum_tps, total_gt, op_index, max_points=200):
+    n = len(cum_tps)
+    if n == 0 or total_gt == 0:
+        return []
+    indices = {0, n - 1}
+    if op_index is not None and 0 <= op_index < n:
+        indices.add(op_index)
+    if n <= max_points:
+        indices.update(range(n))
+    else:
+        half = max(max_points // 2, 2)
+        for k in range(half):
+            indices.add(int(round(k * (n - 1) / (half - 1))))
+        cum_x = [tp * 100 for tp in cum_tps]
+        for k in range(101):
+            idx = bisect.bisect_left(cum_x, k * total_gt)
+            if idx < n:
+                indices.add(idx)
+    return [dict(recall=cum_tps[i] / total_gt, precision=cum_tps[i] / (i + 1), score=scores[i])
+            for i in sorted(indices)]
+
+
+def _operating_point_ap_stats(scores, cum_tps, total_gt, threshold):
+    n_op = 0
+    for s in scores:
+        if s >= threshold:
+            n_op += 1
+        else:
+            break
+    tp_op = cum_tps[n_op - 1] if n_op > 0 else 0
+    fp_op = n_op - tp_op
+    fn_op = total_gt - tp_op
+    stats = dict(threshold=threshold, predictions=n_op, tp=tp_op, fp=fp_op, fn=fn_op,
+                 precision=ratio(tp_op, n_op), recall=ratio(tp_op, total_gt),
+                 f1=ratio(2 * tp_op, 2 * tp_op + fp_op + fn_op))
+    return stats, (n_op - 1) if n_op > 0 else None
+
+
+def _evaluate_eye_ap_entry(refs, rows, image_ids, eye_threshold, *, include_pr_curve=True, max_curve_points=200):
+    gt_eyes_by_img = {}
+    total_eye_gt = 0
+    for iid in image_ids:
+        items = refs[iid]['items']
+        heads = [i['box_xyxy'] for i in items if i['kind'] == 'head']
+        eyes = []
+        for i in items:
+            if i['kind'] == 'eye':
+                pt = center(i)
+                eyes.append((pt, adaptive_eye_radius(pt, heads)))
+        gt_eyes_by_img[iid] = eyes
+        total_eye_gt += len(eyes)
+
+    eye_preds = []
+    for iid in image_ids:
+        for orig_idx, c in enumerate(rows[iid]['candidates']):
+            if c['kind'] == 'eye':
+                eye_preds.append((float(c['score']), iid, orig_idx, center(c)))
+    eye_preds.sort(key=lambda x: (-x[0], x[1], x[2]))
+    eye_scores = [x[0] for x in eye_preds]
+
+    matched_e = {iid: [False] * len(gt_eyes_by_img[iid]) for iid in image_ids}
+    eye_cum_tps = []
+    cum_tp = 0
+    for _, iid, _, pt in eye_preds:
+        gts = gt_eyes_by_img[iid]
+        best_j, best_d = -1, float('inf')
+        if gts:
+            flags = matched_e[iid]
+            for j, (gpt, rad) in enumerate(gts):
+                if flags[j]:
+                    continue
+                d = math.dist(pt, gpt)
+                if d <= rad and d < best_d:
+                    best_d, best_j = d, j
+        if best_j >= 0:
+            matched_e[iid][best_j] = True
+            cum_tp += 1
+        eye_cum_tps.append(cum_tp)
+
+    eye_ap, eye_pr_101 = coco_ap_101(eye_cum_tps, total_eye_gt)
+    eye_op_stats, eye_op_idx = _operating_point_ap_stats(eye_scores, eye_cum_tps, total_eye_gt, float(eye_threshold))
+    eye_entry = dict(gt_count=total_eye_gt, pred_count=len(eye_preds), ap=eye_ap,
+                     max_recall=ratio(eye_cum_tps[-1], total_eye_gt) if eye_cum_tps else (0.0 if total_eye_gt else None),
+                     operating_point=eye_op_stats)
+    if include_pr_curve:
+        eye_entry['pr_101'] = eye_pr_101
+        eye_entry['pr_curve'] = _sample_pr_curve(eye_scores, eye_cum_tps, total_eye_gt, eye_op_idx, max_points=max_curve_points)
+    return eye_entry
+
+
+def score_eye_ap_v1(refs, rows, thresholds=None, *, include_pr_curve=True, max_curve_points=200):
+    """Compute eye-ap-v1: COCO 101-point adaptive-radius point AP for bird eyes only (box-convention agnostic)."""
+    thr = FIRMWARE_THRESHOLDS if thresholds is None else thresholds
+    image_ids = sorted(refs)
+    eye_entry = _evaluate_eye_ap_entry(refs, rows, image_ids, thr['eye'],
+                                       include_pr_curve=include_pr_curve, max_curve_points=max_curve_points)
+    return dict(
+        protocol=EYE_AP_V1_PROTOCOL['id'],
+        images=len(image_ids),
+        present_images=sum(1 for iid in image_ids if refs[iid]['presence'] == 'present'),
+        absent_images=sum(1 for iid in image_ids if refs[iid]['presence'] != 'present'),
+        eye_threshold=float(thr['eye']),
+        eye_ap=eye_entry['ap'],
+        eye=eye_entry,
+    )
+
+
+def score_detection_ap_v1(refs, rows, thresholds=None, *, include_pr_curve=True, max_curve_points=200):
+    """Compute detection-ap-v1: COCO 101-point AP50/AP50:95 for bird/head boxes, adaptive-radius point AP for eyes."""
+    thr = FIRMWARE_THRESHOLDS if thresholds is None else thresholds
+    image_ids = sorted(refs)
+    per_class = {}
+
+    for kind in ('bird', 'head'):
+        gt_by_img = {iid: [i['box_xyxy'] for i in refs[iid]['items'] if i['kind'] == kind] for iid in image_ids}
+        total_gt = sum(len(v) for v in gt_by_img.values())
+        preds = []
+        for iid in image_ids:
+            for orig_idx, c in enumerate(rows[iid]['candidates']):
+                if c['kind'] == kind:
+                    preds.append((float(c['score']), iid, orig_idx, c['box_xyxy']))
+        preds.sort(key=lambda x: (-x[0], x[1], x[2]))
+        scores = [x[0] for x in preds]
+
+        aps_by_iou = {}
+        cum_tps_50 = []
+        pr_101_50 = []
+        for iou_thr in DETECTION_AP_IOU_THRESHOLDS:
+            matched = {iid: [False] * len(gt_by_img[iid]) for iid in image_ids}
+            cum_tps = []
+            cum_tp = 0
+            for _, iid, _, pbox in preds:
+                gts = gt_by_img[iid]
+                best_j, best_ov = -1, -1.0
+                if gts:
+                    flags = matched[iid]
+                    for j, gbox in enumerate(gts):
+                        if flags[j]:
+                            continue
+                        ov = iou(pbox, gbox)
+                        if ov >= iou_thr and ov > best_ov:
+                            best_ov, best_j = ov, j
+                if best_j >= 0:
+                    matched[iid][best_j] = True
+                    cum_tp += 1
+                cum_tps.append(cum_tp)
+            ap_val, pr_101 = coco_ap_101(cum_tps, total_gt)
+            aps_by_iou[f'{iou_thr:.2f}'] = ap_val
+            if abs(iou_thr - 0.50) < 1e-9:
+                cum_tps_50, pr_101_50 = cum_tps, pr_101
+
+        ap50 = aps_by_iou['0.50']
+        valid = [v for v in aps_by_iou.values() if v is not None]
+        ap50_95 = sum(valid) / len(valid) if len(valid) == len(DETECTION_AP_IOU_THRESHOLDS) else None
+        op_stats, op_idx = _operating_point_ap_stats(scores, cum_tps_50, total_gt, float(thr[kind]))
+        entry = dict(gt_count=total_gt, pred_count=len(preds), ap50=ap50, ap50_95=ap50_95,
+                     ap_by_iou=aps_by_iou,
+                     max_recall_50=ratio(cum_tps_50[-1], total_gt) if cum_tps_50 else (0.0 if total_gt else None),
+                     operating_point=op_stats)
+        if include_pr_curve:
+            entry['pr_101'] = pr_101_50
+            entry['pr_curve'] = _sample_pr_curve(scores, cum_tps_50, total_gt, op_idx, max_points=max_curve_points)
+        per_class[kind] = entry
+
+    per_class['eye'] = _evaluate_eye_ap_entry(refs, rows, image_ids, thr['eye'],
+                                              include_pr_curve=include_pr_curve, max_curve_points=max_curve_points)
+
+    comps = [per_class['bird']['ap50'], per_class['head']['ap50'], per_class['eye']['ap']]
+    m_ap = sum(comps) / 3.0 if all(v is not None for v in comps) else None
+    return dict(
+        protocol=DETECTION_AP_V1_PROTOCOL['id'],
+        images=len(image_ids),
+        present_images=sum(1 for iid in image_ids if refs[iid]['presence'] == 'present'),
+        absent_images=sum(1 for iid in image_ids if refs[iid]['presence'] != 'present'),
+        thresholds={k: float(thr[k]) for k in ('bird', 'head', 'eye')},
+        mAP=m_ap,
+        bird=per_class['bird'],
+        head=per_class['head'],
+        eye=per_class['eye'],
+    )
+
+
 def comparison(firmware, other):
     old, new = (indexed(rows) for rows in (firmware, other))
     gain, loss = [], []
@@ -541,8 +780,8 @@ def main():
     p.add_argument('--inputs', type=Path, help='Directory containing input-png/')
     p.add_argument('--predictions', type=Path, help='New model JSONL; omitted to score Nikon firmware baseline')
     p.add_argument('--output', type=Path, help='New output file; omitted to print to stdout')
-    p.add_argument('--metric-protocol', choices=('box-tolerant-v1','strict-v1'), default='box-tolerant-v1',
-                   help='Default adds the tolerant primary metric; strict-v1 replays legacy reports')
+    p.add_argument('--metric-protocol', choices=('box-tolerant-v1', 'strict-v1', 'eye-ap-v1', 'detection-ap-v1'), default='box-tolerant-v1',
+                   help='Default adds box-tolerant F1; eye-ap-v1 adds box-agnostic Eye AP/PR; detection-ap-v1 adds 3-class AP/PR; strict-v1 replays legacy reports')
     p.add_argument('--details', action='store_true', help='Include per-image assignments and guidance')
     for kind, threshold in FIRMWARE_THRESHOLDS.items():
         p.add_argument(f'--{kind}-threshold', type=float, default=threshold, help='Guidance only; choose on val')
@@ -572,17 +811,27 @@ def main():
                 p.error('Firmware baseline thresholds are locked')
             verified = verify_inputs(manifest, a.inputs) if a.inputs else None
             validate_predictions(baseline, manifest)
-            tolerant = a.metric_protocol == 'box-tolerant-v1'
+            tolerant = a.metric_protocol in ('box-tolerant-v1', 'eye-ap-v1')
+            include_eye_ap = a.metric_protocol == 'eye-ap-v1'
+            include_ap = a.metric_protocol == 'detection-ap-v1'
             factory, factory_detail = measure(refs, baseline, FIRMWARE_THRESHOLDS, include_tolerant=tolerant)
+            if include_eye_ap:
+                factory['eye_ap_v1'] = score_eye_ap_v1(refs, baseline, FIRMWARE_THRESHOLDS)
+            if include_ap:
+                factory['detection_ap_v1'] = score_detection_ap_v1(refs, baseline, FIRMWARE_THRESHOLDS)
             report = dict(benchmark=manifest['benchmark'], split=a.split,
                           firmware=dict(model='Nikon Z8 C3.11 resource744', body_sha256=FIRMWARE_BODY,
                                         provenance='archived original model + original firmware IPU postprocess on frozen inputs; not in-camera AF',
                                         **factory), verified_inputs=verified)
-            if tolerant:
+            if a.metric_protocol == 'box-tolerant-v1':
                 report['metric_protocol'] = dict(id=a.metric_protocol, primary='box_tolerant_macro_f1',
                                                  strict_box_iou=STRICT_BOX_IOU, tolerant_box_iou=TOLERANT_BOX_IOU,
                                                  extra_match_requires_prediction_center_in_reference=True,
                                                  eye_distance_px=4)
+            elif include_eye_ap:
+                report['metric_protocol'] = EYE_AP_V1_PROTOCOL
+            elif include_ap:
+                report['metric_protocol'] = DETECTION_AP_V1_PROTOCOL
             if 'cohort_sha256' in manifest:
                 report['cohort_sha256'] = manifest['cohort_sha256']
                 report['branch_false_locks'] = dict(rate=None, status='not_annotated',
@@ -593,6 +842,10 @@ def main():
                 predicted = jsonl(a.predictions)
                 validate_predictions(predicted, manifest)
                 result, detail = measure(refs, predicted, thresholds, include_tolerant=tolerant)
+                if include_eye_ap:
+                    result['eye_ap_v1'] = score_eye_ap_v1(refs, predicted, thresholds)
+                if include_ap:
+                    result['detection_ap_v1'] = score_detection_ap_v1(refs, predicted, thresholds)
                 report['candidate'] = dict(predictions_sha256=sha_file(a.predictions), **result)
                 report['paired_guidance_vs_firmware'] = comparison(factory_detail, detail)
                 if a.details:

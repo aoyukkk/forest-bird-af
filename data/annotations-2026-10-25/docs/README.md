@@ -40,7 +40,6 @@ used once and is not a fresh test for continued development.
 
 The labels are Z8-assisted human review, not independent blind annotation,
 original-photo visibility or lens autofocus success. Multi-bird part association
-is not established. See [training evidence](../../../docs/training/z8-native-head-finetune.md)
-and [publication limits](../../../docs/releases/not-published.md).
+is not established. See [publication limits](../../../docs/releases/not-published.md).
 
 Check offline with `python scripts/tools/verify_annotations.py`.

@@ -13,8 +13,7 @@
 | `z8models` 执行器全部源码 | 本地模型包 | 与权重包绑定的厂商结构描述 |
 
 仓库内外只发布对这些资产的**分析结论和哈希**，例如
-[模型与验证](../../README.zh-CN.md#模型与验证)、[解包说明](../reference/UNPACK-GUIDE.md)、
-[原生检测头微调](../training/z8-native-head-finetune.zh-CN.md)。
+[E7 对比与 CUDA 校验](../reports/05-e7-comparison-and-cuda.zh-CN.md) 与 [解包说明](../reference/UNPACK-GUIDE.md)。
 
 ## 2. 候选微调权重
 
@@ -62,5 +61,5 @@
 ## 复核方式
 
 - 标签与划分：`python scripts/tools/verify_annotations.py`，以及 `python -m unittest tests.test_published_exports -v`。
-- 训练方法：按[复现](../training/z8-native-head-finetune.zh-CN.md#复现)步骤，用自备原厂包和 CUDA 运行。
+- 基准评分：`python scripts/tools/forest_bird_benchmark_1000.py score --metric-protocol eye-ap-v1`。
 - 资产入库：`python scripts/tools/verify_repo.py`。
