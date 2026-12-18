@@ -1,0 +1,29 @@
+{
+  "benchmark": "forest-bird-af-1500-v1",
+  "base_lock_sha256": "bd4c900da27a3da9787793a4ad15bd34889b4b7eabc052e126dac0807d0d9052",
+  "firmware_body_sha256": "e8d371e77efc3035d0c633c8c90aa4851f1675e5abcf7999edb23adc6439722b",
+  "thresholds": {
+    "eye": 0.6,
+    "head": 0.5,
+    "bird": 0.4
+  },
+  "scene_counts": {
+    "branches": 170,
+    "foliage": 130,
+    "reeds": 80,
+    "water": 70,
+    "rocks": 50
+  },
+  "sha256": {
+    "negative-firmware.jsonl": "32e6931366273b2287c9a2bcc360d7b0131c1cabc9eed3a1ce341d6fd20d9a18",
+    "negative-labels.jsonl": "246de3746bfb50149f4fc7b732384a0f9c8e5db13b7245a99b49813670bb69c6",
+    "negative-manifest.jsonl": "4f08e5872262514c3ba948eb08eb36bfa91a8dd12f615ef2a08ad3138c5514e2",
+    "predictions/z8_stock_birdnp_hr_full.jsonl": "cf027a4e99bf8b5cc67dba3a03d020bd309ebbf41e24a9a21353d099f735337e",
+    "predictions/z8_v2.jsonl": "decd15fb5c8c0d0cd654d86c84fb6bb595a34610d52bf8328c009ae22e9b7ca0",
+    "predictions/z8_v2_birdnp_hr_full.jsonl": "b7f76379e1a79a51abc41b104299399eead63ad683b0f51e4afb5eb4bc864c75",
+    "predictions/z8_v3.jsonl": "b59583199d6530321312589684d60e78ef42f8473d1a156004c8647220e970dc",
+    "predictions/z8_v3_birdnp_hr_full.jsonl": "94520b0e0d4a871b8295cd968bc19ded2fc418246ca009a010806582245d5e9a",
+    "predictions/z8_v4.jsonl": "154f458de3e02c32ea93530f1052e29d2808bbd3098a43b1af63fd4a75b927cd",
+    "predictions/z8_v4_birdnp_hr_full.jsonl": "f0f7cd20d6afae041030f19b1ce10d0e453acb07dfd8b6e6a1a9371917df217d"
+  }
+}

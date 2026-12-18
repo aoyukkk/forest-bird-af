@@ -1,0 +1,788 @@
+{
+  "benchmark": "forest-bird-af-1500-v1",
+  "protocol": {
+    "id": "composite-af-v3",
+    "scale": 100.0,
+    "eye_hit": 1.0,
+    "head_when_eye_labelled": 0.8,
+    "body_when_finer_labelled": 0.55,
+    "abstain": 0.0,
+    "correctable_outside_with_eye_or_head": 0.0,
+    "correctable_outside_with_body": -0.1,
+    "pure_outside": -0.4,
+    "explicit_empty_selected": -0.4,
+    "eye_radius_min_px": 2.5,
+    "eye_radius_max_px": 6.0,
+    "eye_radius_head_diag_ratio": 0.15,
+    "eye_radius_fallback_px": 4.0,
+    "bg_box_grace_count": 1,
+    "bg_box_base_penalty": 0.03,
+    "bg_box_conf_penalty": 0.06,
+    "bg_box_frame_cap": 0.4,
+    "frame_score_floor": -0.55
+  },
+  "ranking": [
+    "z8_v4",
+    "z8_v4_birdnp_hr_full",
+    "z8_v2",
+    "z8_v2_birdnp_hr_full",
+    "z8_v3",
+    "z8_v3_birdnp_hr_full",
+    "z8_stock",
+    "z8_stock_birdnp_hr_full"
+  ],
+  "scores": {
+    "z8_stock": {
+      "score_1500": 61.39386172344708,
+      "score_1000": 66.62320440881759,
+      "negative_penalty": 5.229342685370504,
+      "hard": 37.370281124497936,
+      "ordinary": 95.75911600000006,
+      "tiny_lt40px": 5.239015151515151,
+      "eye_ap_1000": 0.594005058261885,
+      "eye_ap_1500": 0.5926273449221919,
+      "negative": {
+        "images": 500,
+        "fp_frames": 118,
+        "eye_fp_frames": 6,
+        "candidates": 203,
+        "fp_rate": 0.236,
+        "eye_fp_rate": 0.012,
+        "candidates_per_100": 40.6,
+        "by_scene": {
+          "branches": {
+            "images": 170,
+            "fp_frames": 58,
+            "eye_fp_frames": 4,
+            "candidates": 103,
+            "fp_rate": 0.3411764705882353,
+            "eye_fp_rate": 0.023529411764705882,
+            "candidates_per_100": 60.588235294117645
+          },
+          "foliage": {
+            "images": 130,
+            "fp_frames": 16,
+            "eye_fp_frames": 0,
+            "candidates": 23,
+            "fp_rate": 0.12307692307692308,
+            "eye_fp_rate": 0.0,
+            "candidates_per_100": 17.692307692307693
+          },
+          "reeds": {
+            "images": 80,
+            "fp_frames": 16,
+            "eye_fp_frames": 0,
+            "candidates": 22,
+            "fp_rate": 0.2,
+            "eye_fp_rate": 0.0,
+            "candidates_per_100": 27.5
+          },
+          "water": {
+            "images": 70,
+            "fp_frames": 18,
+            "eye_fp_frames": 1,
+            "candidates": 28,
+            "fp_rate": 0.2571428571428571,
+            "eye_fp_rate": 0.014285714285714285,
+            "candidates_per_100": 40.0
+          },
+          "rocks": {
+            "images": 50,
+            "fp_frames": 10,
+            "eye_fp_frames": 1,
+            "candidates": 27,
+            "fp_rate": 0.2,
+            "eye_fp_rate": 0.02,
+            "candidates_per_100": 54.0
+          }
+        }
+      },
+      "composite_af_v3": {
+        "protocol": "composite-af-v3",
+        "thresholds": {
+          "eye": 0.6,
+          "head": 0.5,
+          "bird": 0.4
+        },
+        "present_frames": 998,
+        "explicit_empty_frames": 502,
+        "explicit_empty_selected": 118,
+        "score_v3": 61.39386172344708,
+        "score_v2": 62.42985971943909,
+        "background_box_penalty": -1.035997995991984,
+        "support_rate": 0.7284569138276553,
+        "eye_hit_rate_adaptive": 0.7275590551181103,
+        "head_only_rate": 0.1963927855711423,
+        "body_only_rate": 0.06913827655310621,
+        "abstain_rate": 0.1843687374749499,
+        "outside_primary_count": 87,
+        "outside_primary_rate": 0.0871743486973948,
+        "pure_outside_count": 65,
+        "pure_outside_rate": 0.06513026052104208,
+        "correctable_outside_count": 22,
+        "correctable_outside_rate": 0.022044088176352707,
+        "avg_admitted_boxes": 2.153306613226453,
+        "avg_background_boxes": 0.24549098196392785,
+        "high_conf_background_boxes_080": 77
+      }
+    },
+    "z8_stock_birdnp_hr_full": {
+      "score_1500": 61.00107819671052,
+      "score_1000": 65.73883606077408,
+      "negative_penalty": 4.737757864063553,
+      "hard": 39.34839608692678,
+      "ordinary": 92.02371427472633,
+      "tiny_lt40px": 6.089466528934287,
+      "eye_ap_1000": 0.49193437056608363,
+      "eye_ap_1500": 0.4898471367029254,
+      "negative": {
+        "images": 500,
+        "fp_frames": 105,
+        "eye_fp_frames": 24,
+        "candidates": 197,
+        "fp_rate": 0.21,
+        "eye_fp_rate": 0.048,
+        "candidates_per_100": 39.4,
+        "by_scene": {
+          "branches": {
+            "images": 170,
+            "fp_frames": 53,
+            "eye_fp_frames": 14,
+            "candidates": 107,
+            "fp_rate": 0.31176470588235294,
+            "eye_fp_rate": 0.08235294117647059,
+            "candidates_per_100": 62.94117647058823
+          },
+          "foliage": {
+            "images": 130,
+            "fp_frames": 16,
+            "eye_fp_frames": 2,
+            "candidates": 23,
+            "fp_rate": 0.12307692307692308,
+            "eye_fp_rate": 0.015384615384615385,
+            "candidates_per_100": 17.692307692307693
+          },
+          "reeds": {
+            "images": 80,
+            "fp_frames": 12,
+            "eye_fp_frames": 3,
+            "candidates": 18,
+            "fp_rate": 0.15,
+            "eye_fp_rate": 0.0375,
+            "candidates_per_100": 22.5
+          },
+          "water": {
+            "images": 70,
+            "fp_frames": 16,
+            "eye_fp_frames": 2,
+            "candidates": 25,
+            "fp_rate": 0.22857142857142856,
+            "eye_fp_rate": 0.02857142857142857,
+            "candidates_per_100": 35.714285714285715
+          },
+          "rocks": {
+            "images": 50,
+            "fp_frames": 8,
+            "eye_fp_frames": 3,
+            "candidates": 24,
+            "fp_rate": 0.16,
+            "eye_fp_rate": 0.06,
+            "candidates_per_100": 48.0
+          }
+        }
+      },
+      "composite_af_v3": {
+        "protocol": "composite-af-v3",
+        "thresholds": {
+          "eye": 0.6,
+          "head": 0.5,
+          "bird": 0.4
+        },
+        "present_frames": 998,
+        "explicit_empty_frames": 502,
+        "explicit_empty_selected": 105,
+        "score_v3": 61.00107819671052,
+        "score_v2": 62.13426853707426,
+        "background_box_penalty": -1.133190340363714,
+        "support_rate": 0.7324649298597194,
+        "eye_hit_rate_adaptive": 0.6440944881889764,
+        "head_only_rate": 0.24448897795591182,
+        "body_only_rate": 0.0781563126252505,
+        "abstain_rate": 0.1903807615230461,
+        "outside_primary_count": 77,
+        "outside_primary_rate": 0.07715430861723446,
+        "pure_outside_count": 60,
+        "pure_outside_rate": 0.06012024048096192,
+        "correctable_outside_count": 17,
+        "correctable_outside_rate": 0.017034068136272545,
+        "avg_admitted_boxes": 2.655310621242485,
+        "avg_background_boxes": 0.24649298597194388,
+        "high_conf_background_boxes_080": 94
+      }
+    },
+    "z8_v2": {
+      "score_1500": 63.410271543086374,
+      "score_1000": 69.36575050100198,
+      "negative_penalty": 5.955478957915609,
+      "hard": 41.52200602409638,
+      "ordinary": 97.09812000000004,
+      "tiny_lt40px": 10.856863636363636,
+      "eye_ap_1000": 0.7284133146668605,
+      "eye_ap_1500": 0.7250431406767256,
+      "negative": {
+        "images": 500,
+        "fp_frames": 133,
+        "eye_fp_frames": 50,
+        "candidates": 288,
+        "fp_rate": 0.266,
+        "eye_fp_rate": 0.1,
+        "candidates_per_100": 57.6,
+        "by_scene": {
+          "branches": {
+            "images": 170,
+            "fp_frames": 64,
+            "eye_fp_frames": 24,
+            "candidates": 149,
+            "fp_rate": 0.3764705882352941,
+            "eye_fp_rate": 0.1411764705882353,
+            "candidates_per_100": 87.6470588235294
+          },
+          "foliage": {
+            "images": 130,
+            "fp_frames": 15,
+            "eye_fp_frames": 2,
+            "candidates": 17,
+            "fp_rate": 0.11538461538461539,
+            "eye_fp_rate": 0.015384615384615385,
+            "candidates_per_100": 13.076923076923077
+          },
+          "reeds": {
+            "images": 80,
+            "fp_frames": 24,
+            "eye_fp_frames": 10,
+            "candidates": 51,
+            "fp_rate": 0.3,
+            "eye_fp_rate": 0.125,
+            "candidates_per_100": 63.75
+          },
+          "water": {
+            "images": 70,
+            "fp_frames": 15,
+            "eye_fp_frames": 7,
+            "candidates": 32,
+            "fp_rate": 0.21428571428571427,
+            "eye_fp_rate": 0.1,
+            "candidates_per_100": 45.714285714285715
+          },
+          "rocks": {
+            "images": 50,
+            "fp_frames": 15,
+            "eye_fp_frames": 7,
+            "candidates": 39,
+            "fp_rate": 0.3,
+            "eye_fp_rate": 0.14,
+            "candidates_per_100": 78.0
+          }
+        }
+      },
+      "composite_af_v3": {
+        "protocol": "composite-af-v3",
+        "thresholds": {
+          "eye": 0.6,
+          "head": 0.5,
+          "bird": 0.4
+        },
+        "present_frames": 998,
+        "explicit_empty_frames": 502,
+        "explicit_empty_selected": 133,
+        "score_v3": 63.410271543086374,
+        "score_v2": 64.85971943887803,
+        "background_box_penalty": -1.4494478957915835,
+        "support_rate": 0.7675350701402806,
+        "eye_hit_rate_adaptive": 0.7779527559055118,
+        "head_only_rate": 0.1843687374749499,
+        "body_only_rate": 0.08817635270541083,
+        "abstain_rate": 0.11723446893787576,
+        "outside_primary_count": 115,
+        "outside_primary_rate": 0.11523046092184369,
+        "pure_outside_count": 77,
+        "pure_outside_rate": 0.07715430861723446,
+        "correctable_outside_count": 38,
+        "correctable_outside_rate": 0.03807615230460922,
+        "avg_admitted_boxes": 2.655310621242485,
+        "avg_background_boxes": 0.3627254509018036,
+        "high_conf_background_boxes_080": 65
+      }
+    },
+    "z8_v2_birdnp_hr_full": {
+      "score_1500": 63.24719082109324,
+      "score_1000": 68.7582675602636,
+      "negative_penalty": 5.511076739170363,
+      "hard": 43.381544460117645,
+      "ordinary": 94.0334837680093,
+      "tiny_lt40px": 13.740998523333381,
+      "eye_ap_1000": 0.5386649341575059,
+      "eye_ap_1500": 0.5359385562235393,
+      "negative": {
+        "images": 500,
+        "fp_frames": 121,
+        "eye_fp_frames": 58,
+        "candidates": 281,
+        "fp_rate": 0.242,
+        "eye_fp_rate": 0.116,
+        "candidates_per_100": 56.2,
+        "by_scene": {
+          "branches": {
+            "images": 170,
+            "fp_frames": 57,
+            "eye_fp_frames": 27,
+            "candidates": 146,
+            "fp_rate": 0.3352941176470588,
+            "eye_fp_rate": 0.1588235294117647,
+            "candidates_per_100": 85.88235294117646
+          },
+          "foliage": {
+            "images": 130,
+            "fp_frames": 14,
+            "eye_fp_frames": 6,
+            "candidates": 20,
+            "fp_rate": 0.1076923076923077,
+            "eye_fp_rate": 0.046153846153846156,
+            "candidates_per_100": 15.384615384615385
+          },
+          "reeds": {
+            "images": 80,
+            "fp_frames": 23,
+            "eye_fp_frames": 10,
+            "candidates": 49,
+            "fp_rate": 0.2875,
+            "eye_fp_rate": 0.125,
+            "candidates_per_100": 61.25
+          },
+          "water": {
+            "images": 70,
+            "fp_frames": 13,
+            "eye_fp_frames": 7,
+            "candidates": 28,
+            "fp_rate": 0.18571428571428572,
+            "eye_fp_rate": 0.1,
+            "candidates_per_100": 40.0
+          },
+          "rocks": {
+            "images": 50,
+            "fp_frames": 14,
+            "eye_fp_frames": 8,
+            "candidates": 38,
+            "fp_rate": 0.28,
+            "eye_fp_rate": 0.16,
+            "candidates_per_100": 76.0
+          }
+        }
+      },
+      "composite_af_v3": {
+        "protocol": "composite-af-v3",
+        "thresholds": {
+          "eye": 0.6,
+          "head": 0.5,
+          "bird": 0.4
+        },
+        "present_frames": 998,
+        "explicit_empty_frames": 502,
+        "explicit_empty_selected": 121,
+        "score_v3": 63.24719082109324,
+        "score_v2": 65.01002004008035,
+        "background_box_penalty": -1.7628292189870534,
+        "support_rate": 0.7785571142284569,
+        "eye_hit_rate_adaptive": 0.6992125984251969,
+        "head_only_rate": 0.23046092184368738,
+        "body_only_rate": 0.10320641282565131,
+        "abstain_rate": 0.11823647294589178,
+        "outside_primary_count": 103,
+        "outside_primary_rate": 0.10320641282565131,
+        "pure_outside_count": 71,
+        "pure_outside_rate": 0.07114228456913828,
+        "correctable_outside_count": 32,
+        "correctable_outside_rate": 0.03206412825651302,
+        "avg_admitted_boxes": 2.987975951903808,
+        "avg_background_boxes": 0.40480961923847697,
+        "high_conf_background_boxes_080": 136
+      }
+    },
+    "z8_v3": {
+      "score_1500": 62.37705110220449,
+      "score_1000": 64.08228657314629,
+      "negative_penalty": 1.7052354709418012,
+      "hard": 33.43800602409637,
+      "ordinary": 94.60399000000004,
+      "tiny_lt40px": 4.648242424242424,
+      "eye_ap_1000": 0.7039805091226389,
+      "eye_ap_1500": 0.7019570058545461,
+      "negative": {
+        "images": 500,
+        "fp_frames": 38,
+        "eye_fp_frames": 18,
+        "candidates": 74,
+        "fp_rate": 0.076,
+        "eye_fp_rate": 0.036,
+        "candidates_per_100": 14.8,
+        "by_scene": {
+          "branches": {
+            "images": 170,
+            "fp_frames": 23,
+            "eye_fp_frames": 12,
+            "candidates": 48,
+            "fp_rate": 0.13529411764705881,
+            "eye_fp_rate": 0.07058823529411765,
+            "candidates_per_100": 28.235294117647058
+          },
+          "foliage": {
+            "images": 130,
+            "fp_frames": 2,
+            "eye_fp_frames": 0,
+            "candidates": 2,
+            "fp_rate": 0.015384615384615385,
+            "eye_fp_rate": 0.0,
+            "candidates_per_100": 1.5384615384615385
+          },
+          "reeds": {
+            "images": 80,
+            "fp_frames": 6,
+            "eye_fp_frames": 1,
+            "candidates": 12,
+            "fp_rate": 0.075,
+            "eye_fp_rate": 0.0125,
+            "candidates_per_100": 15.0
+          },
+          "water": {
+            "images": 70,
+            "fp_frames": 2,
+            "eye_fp_frames": 1,
+            "candidates": 3,
+            "fp_rate": 0.02857142857142857,
+            "eye_fp_rate": 0.014285714285714285,
+            "candidates_per_100": 4.285714285714286
+          },
+          "rocks": {
+            "images": 50,
+            "fp_frames": 5,
+            "eye_fp_frames": 4,
+            "candidates": 9,
+            "fp_rate": 0.1,
+            "eye_fp_rate": 0.08,
+            "candidates_per_100": 18.0
+          }
+        }
+      },
+      "composite_af_v3": {
+        "protocol": "composite-af-v3",
+        "thresholds": {
+          "eye": 0.6,
+          "head": 0.5,
+          "bird": 0.4
+        },
+        "present_frames": 998,
+        "explicit_empty_frames": 502,
+        "explicit_empty_selected": 38,
+        "score_v3": 62.37705110220449,
+        "score_v2": 62.870741482966025,
+        "background_box_penalty": -0.49369038076152316,
+        "support_rate": 0.6903807615230461,
+        "eye_hit_rate_adaptive": 0.752755905511811,
+        "head_only_rate": 0.1533066132264529,
+        "body_only_rate": 0.05811623246492986,
+        "abstain_rate": 0.25250501002004005,
+        "outside_primary_count": 57,
+        "outside_primary_rate": 0.05711422845691383,
+        "pure_outside_count": 41,
+        "pure_outside_rate": 0.041082164328657314,
+        "correctable_outside_count": 16,
+        "correctable_outside_rate": 0.01603206412825651,
+        "avg_admitted_boxes": 2.1442885771543088,
+        "avg_background_boxes": 0.15430861723446893,
+        "high_conf_background_boxes_080": 27
+      }
+    },
+    "z8_v3_birdnp_hr_full": {
+      "score_1500": 61.76001615970718,
+      "score_1000": 63.402314184438154,
+      "negative_penalty": 1.6422980247309766,
+      "hard": 34.69314118864054,
+      "ordinary": 91.99665048825271,
+      "tiny_lt40px": 6.489943404112209,
+      "eye_ap_1000": 0.5430436710614386,
+      "eye_ap_1500": 0.5418254962868082,
+      "negative": {
+        "images": 500,
+        "fp_frames": 36,
+        "eye_fp_frames": 20,
+        "candidates": 75,
+        "fp_rate": 0.072,
+        "eye_fp_rate": 0.04,
+        "candidates_per_100": 15.0,
+        "by_scene": {
+          "branches": {
+            "images": 170,
+            "fp_frames": 21,
+            "eye_fp_frames": 13,
+            "candidates": 47,
+            "fp_rate": 0.12352941176470589,
+            "eye_fp_rate": 0.07647058823529412,
+            "candidates_per_100": 27.647058823529413
+          },
+          "foliage": {
+            "images": 130,
+            "fp_frames": 2,
+            "eye_fp_frames": 1,
+            "candidates": 3,
+            "fp_rate": 0.015384615384615385,
+            "eye_fp_rate": 0.007692307692307693,
+            "candidates_per_100": 2.3076923076923075
+          },
+          "reeds": {
+            "images": 80,
+            "fp_frames": 6,
+            "eye_fp_frames": 1,
+            "candidates": 13,
+            "fp_rate": 0.075,
+            "eye_fp_rate": 0.0125,
+            "candidates_per_100": 16.25
+          },
+          "water": {
+            "images": 70,
+            "fp_frames": 2,
+            "eye_fp_frames": 1,
+            "candidates": 3,
+            "fp_rate": 0.02857142857142857,
+            "eye_fp_rate": 0.014285714285714285,
+            "candidates_per_100": 4.285714285714286
+          },
+          "rocks": {
+            "images": 50,
+            "fp_frames": 5,
+            "eye_fp_frames": 4,
+            "candidates": 9,
+            "fp_rate": 0.1,
+            "eye_fp_rate": 0.08,
+            "candidates_per_100": 18.0
+          }
+        }
+      },
+      "composite_af_v3": {
+        "protocol": "composite-af-v3",
+        "thresholds": {
+          "eye": 0.6,
+          "head": 0.5,
+          "bird": 0.4
+        },
+        "present_frames": 998,
+        "explicit_empty_frames": 502,
+        "explicit_empty_selected": 36,
+        "score_v3": 61.76001615970718,
+        "score_v2": 62.31462925851712,
+        "background_box_penalty": -0.5546130988099216,
+        "support_rate": 0.6973947895791583,
+        "eye_hit_rate_adaptive": 0.6740157480314961,
+        "head_only_rate": 0.1963927855711423,
+        "body_only_rate": 0.07214428857715431,
+        "abstain_rate": 0.2545090180360721,
+        "outside_primary_count": 48,
+        "outside_primary_rate": 0.04809619238476954,
+        "pure_outside_count": 37,
+        "pure_outside_rate": 0.03707414829659319,
+        "correctable_outside_count": 11,
+        "correctable_outside_rate": 0.011022044088176353,
+        "avg_admitted_boxes": 2.408817635270541,
+        "avg_background_boxes": 0.1653306613226453,
+        "high_conf_background_boxes_080": 51
+      }
+    },
+    "z8_v4": {
+      "score_1500": 63.93106813627266,
+      "score_1000": 66.77864328657316,
+      "negative_penalty": 2.8475751503005,
+      "hard": 37.20545983935741,
+      "ordinary": 96.23353400000005,
+      "tiny_lt40px": 10.00009090909091,
+      "eye_ap_1000": 0.7257316896277226,
+      "eye_ap_1500": 0.7233554761282972,
+      "negative": {
+        "images": 500,
+        "fp_frames": 64,
+        "eye_fp_frames": 24,
+        "candidates": 133,
+        "fp_rate": 0.128,
+        "eye_fp_rate": 0.048,
+        "candidates_per_100": 26.6,
+        "by_scene": {
+          "branches": {
+            "images": 170,
+            "fp_frames": 34,
+            "eye_fp_frames": 16,
+            "candidates": 82,
+            "fp_rate": 0.2,
+            "eye_fp_rate": 0.09411764705882353,
+            "candidates_per_100": 48.23529411764706
+          },
+          "foliage": {
+            "images": 130,
+            "fp_frames": 5,
+            "eye_fp_frames": 0,
+            "candidates": 5,
+            "fp_rate": 0.038461538461538464,
+            "eye_fp_rate": 0.0,
+            "candidates_per_100": 3.8461538461538463
+          },
+          "reeds": {
+            "images": 80,
+            "fp_frames": 9,
+            "eye_fp_frames": 1,
+            "candidates": 17,
+            "fp_rate": 0.1125,
+            "eye_fp_rate": 0.0125,
+            "candidates_per_100": 21.25
+          },
+          "water": {
+            "images": 70,
+            "fp_frames": 8,
+            "eye_fp_frames": 2,
+            "candidates": 12,
+            "fp_rate": 0.11428571428571428,
+            "eye_fp_rate": 0.02857142857142857,
+            "candidates_per_100": 17.142857142857142
+          },
+          "rocks": {
+            "images": 50,
+            "fp_frames": 8,
+            "eye_fp_frames": 5,
+            "candidates": 17,
+            "fp_rate": 0.16,
+            "eye_fp_rate": 0.1,
+            "candidates_per_100": 34.0
+          }
+        }
+      },
+      "composite_af_v3": {
+        "protocol": "composite-af-v3",
+        "thresholds": {
+          "eye": 0.6,
+          "head": 0.5,
+          "bird": 0.4
+        },
+        "present_frames": 998,
+        "explicit_empty_frames": 502,
+        "explicit_empty_selected": 64,
+        "score_v3": 63.93106813627266,
+        "score_v2": 64.71943887775564,
+        "background_box_penalty": -0.7883707414829662,
+        "support_rate": 0.7324649298597194,
+        "eye_hit_rate_adaptive": 0.7748031496062993,
+        "head_only_rate": 0.16332665330661322,
+        "body_only_rate": 0.07615230460921844,
+        "abstain_rate": 0.18336673346693386,
+        "outside_primary_count": 84,
+        "outside_primary_rate": 0.0841683366733467,
+        "pure_outside_count": 63,
+        "pure_outside_rate": 0.06312625250501001,
+        "correctable_outside_count": 21,
+        "correctable_outside_rate": 0.021042084168336674,
+        "avg_admitted_boxes": 2.432865731462926,
+        "avg_background_boxes": 0.24849699398797595,
+        "high_conf_background_boxes_080": 45
+      }
+    },
+    "z8_v4_birdnp_hr_full": {
+      "score_1500": 63.68829841374895,
+      "score_1000": 66.2962177750671,
+      "negative_penalty": 2.607919361318153,
+      "hard": 39.58070351977949,
+      "ordinary": 92.90486997333383,
+      "tiny_lt40px": 11.640111128086074,
+      "eye_ap_1000": 0.5376165556921216,
+      "eye_ap_1500": 0.5361361123704673,
+      "negative": {
+        "images": 500,
+        "fp_frames": 58,
+        "eye_fp_frames": 27,
+        "candidates": 127,
+        "fp_rate": 0.116,
+        "eye_fp_rate": 0.054,
+        "candidates_per_100": 25.4,
+        "by_scene": {
+          "branches": {
+            "images": 170,
+            "fp_frames": 33,
+            "eye_fp_frames": 17,
+            "candidates": 80,
+            "fp_rate": 0.19411764705882353,
+            "eye_fp_rate": 0.1,
+            "candidates_per_100": 47.05882352941177
+          },
+          "foliage": {
+            "images": 130,
+            "fp_frames": 5,
+            "eye_fp_frames": 1,
+            "candidates": 6,
+            "fp_rate": 0.038461538461538464,
+            "eye_fp_rate": 0.007692307692307693,
+            "candidates_per_100": 4.615384615384615
+          },
+          "reeds": {
+            "images": 80,
+            "fp_frames": 7,
+            "eye_fp_frames": 1,
+            "candidates": 14,
+            "fp_rate": 0.0875,
+            "eye_fp_rate": 0.0125,
+            "candidates_per_100": 17.5
+          },
+          "water": {
+            "images": 70,
+            "fp_frames": 7,
+            "eye_fp_frames": 3,
+            "candidates": 12,
+            "fp_rate": 0.1,
+            "eye_fp_rate": 0.04285714285714286,
+            "candidates_per_100": 17.142857142857142
+          },
+          "rocks": {
+            "images": 50,
+            "fp_frames": 6,
+            "eye_fp_frames": 5,
+            "candidates": 15,
+            "fp_rate": 0.12,
+            "eye_fp_rate": 0.1,
+            "candidates_per_100": 30.0
+          }
+        }
+      },
+      "composite_af_v3": {
+        "protocol": "composite-af-v3",
+        "thresholds": {
+          "eye": 0.6,
+          "head": 0.5,
+          "bird": 0.4
+        },
+        "present_frames": 998,
+        "explicit_empty_frames": 502,
+        "explicit_empty_selected": 58,
+        "score_v3": 63.68829841374895,
+        "score_v2": 64.59418837675358,
+        "background_box_penalty": -0.9058899630046225,
+        "support_rate": 0.7414829659318637,
+        "eye_hit_rate_adaptive": 0.6850393700787402,
+        "head_only_rate": 0.2154308617234469,
+        "body_only_rate": 0.09018036072144289,
+        "abstain_rate": 0.18637274549098196,
+        "outside_primary_count": 72,
+        "outside_primary_rate": 0.07214428857715431,
+        "pure_outside_count": 56,
+        "pure_outside_rate": 0.056112224448897796,
+        "correctable_outside_count": 16,
+        "correctable_outside_rate": 0.01603206412825651,
+        "avg_admitted_boxes": 2.6693386773547094,
+        "avg_background_boxes": 0.2655310621242485,
+        "high_conf_background_boxes_080": 81
+      }
+    }
+  }
+}

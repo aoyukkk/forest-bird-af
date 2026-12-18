@@ -2,18 +2,21 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-**Forest Bird Benchmark 1000 is annotated and frozen, now scored with `composite-af-v3` and box-agnostic `eye-ap-v1` (bird-eye AP).** It combines **Benchmark 500 Hard** (the original public 500 images) with **Benchmark 500 Ordinary** (500 newly annotated images). Alongside bird/head/eye F1 and offline geometric guidance, `composite-af-v3` adds a hierarchical single-frame AF score (`+1.00 / +0.80 / +0.55`, co-occurrence-aware outside penalties) plus a confidence-weighted background false-box penalty (`grace=1`, `-0.03` to `-0.09`, frame floor `-0.55`), while **`eye-ap-v1`** adds threshold-free COCO 101-point bird-eye AP and PR curves (omitting bird/head box AP so cross-brand box-tightness differences do not skew rankings).
+**[Forest Bird Benchmark 1500](benchmark/1500/README.md) is available.** The same `composite-af-v3` protocol now covers 500 Hard, 500 Ordinary and 500 reviewed empty scenes. False detections on negatives lose points; silence earns none. Stock moves from 66.62 to **61.39**, and V4 scores **63.93**. This measures offline single-frame recognition, not camera focus success.
+
+[8-way comparison and instructions](benchmark/1500/README.md) · [Stock baseline](benchmark/1500/firmware-composite-af-v3.json) · [Leaderboard JSON](benchmark/1500/leaderboard.json) · [Negative sources and input hashes](benchmark/1500/negative-manifest.jsonl)
 
 [Benchmark 1000 protocol, Eye AP & scoring](benchmark/1000/README.md) · [Nikon v3 + Eye AP baseline](benchmark/1000/firmware-eye-ap-v1.json) · [Nikon v3 baseline](benchmark/1000/firmware-composite-af-v3.json) · [Legacy v1 baseline](benchmark/1000/firmware-box-tolerant-v1.json) · [Download the 500 public hard inputs](https://github.com/aoyukkk/forest-bird-af/releases/download/benchmark-500-v1/forest-bird-benchmark-500-v1-inputs.zip)
 
-The ordinary cohort publishes annotations, input hashes and Nikon predictions, not images or model inputs without redistribution clearance. Historical dataset splits and scores are unchanged. Early exploratory training and pilot logs were archived out of the repository to keep this tree focused on the dataset and benchmark.
+The ordinary and negative cohorts publish annotations, input hashes and Nikon predictions, not images or model inputs without redistribution clearance. Historical dataset splits and scores are unchanged. Early exploratory training and pilot logs were archived out of the repository to keep this tree focused on the dataset and benchmark.
 
-Updated: **2026-12-13**.
+Updated: **2026-12-18**.
 
 ## Start here
 
 | I want to… | Open |
 |---|---|
+| Score a model on Benchmark 1500 including background penalties | [Protocol, leaderboard and CLI](benchmark/1500/README.md) |
 | Compare a new model on Benchmark 1000 (`composite-af-v3` + `eye-ap-v1`) | [Benchmark 1000](benchmark/1000/README.md) · [Benchmark 500 Hard](benchmark/500/README.md) |
 | Reuse the historical test split and metrics | [Historical protocol](benchmark/v1/README.md) · [80-image Nikon test scores](benchmark/v1/firmware-test.json) |
 | Download photographs or exact 384×256 inputs | [Image downloads](data/README.md#image-downloads) |
@@ -25,6 +28,7 @@ Updated: **2026-12-13**.
 
 | Artifact | Current state |
 |---|---|
+| Benchmark 1500 | 1,500 frozen inputs, negative FP and eye FP rates, 8 replayable results |
 | Benchmark 1000 | 1,000 frozen images (500 Hard + 500 Ordinary), scored via `composite-af-v3` and `eye-ap-v1` (bird-eye AP / PR) |
 | Public Images | Five published Releases: 568 JPG, 7 PNG, 119 NEF; image files stay outside Git |
 | Model inputs | 694 frozen RGB PNGs plus exact CHW buffers and hashes |
@@ -62,6 +66,7 @@ cd forest-bird-af
 python scripts/tools/verify_annotations.py
 python scripts/tools/verify_links.py
 python scripts/tools/verify_repo.py
+python scripts/tools/forest_bird_benchmark_1500.py leaderboard
 python scripts/tools/forest_bird_benchmark_1000.py score --metric-protocol eye-ap-v1
 ```
 
@@ -73,7 +78,7 @@ Firmware, original/modified vendor weights, feature caches and the production da
 
 | Directory | Purpose |
 |---|---|
-| [benchmark/](benchmark/1000/README.md) | Benchmark 1000 / 500 / v1 frozen cohorts, protocols and baselines |
+| [benchmark/](benchmark/1500/README.md) | Benchmark 1500 / 1000 / 500 / v1 frozen cohorts, protocols and baselines |
 | [data/](data/README.md) | Downloads, stable IDs, labels, curation and splits |
 | [scripts/](scripts/README.md) | Benchmark scoring, dataset pipeline, annotator, publishing and checks |
 | [src/forest_bird_annotator/](src/forest_bird_annotator/README.md) | Annotation service and browser UI |

@@ -58,6 +58,7 @@ The independent YOLO26 parts scripts (`prepare_public_community.py`,
 
 | Script | Purpose |
 |---|---|
+| [`forest_bird_benchmark_1500.py`](../benchmark/1500/README.md) | Composite AF, negative FP rates, Eye AP and 8-way leaderboard replay |
 | `forest_bird_benchmark_1000.py` | Score Benchmark 1000 (`composite-af-v3`, `eye-ap-v1`, `box-tolerant-v1`) |
 | `forest_bird_benchmark.py` | Score Benchmark 500 and historical v1 splits (includes `eye-ap-v1` / `detection-ap-v1`) |
 | `verify_repo.py` | Scan the tree for vendor assets or photos |

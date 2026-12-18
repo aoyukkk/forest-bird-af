@@ -2,18 +2,21 @@
 
 [English](README.md) | **简体中文**
 
-**林鸟 Benchmark 1000 已完成标注并冻结，现同步支持 `composite-af-v3` 综合评分与去框偏置的 `eye-ap-v1`（鸟眼 AP）协议**：由 **Benchmark 500 难例**（原有公开 500 张）和 **Benchmark 500 常规**（新标注 500 张）组成。在保留三部位 F1 与离线几何支持的同时，`composite-af-v3` 提供分级引导得分（`+1.00 / +0.80 / +0.55`、区分可矫正干扰与纯乱锁）与置信度加权背景废框扣分（`grace=1`、`-0.03 ~ -0.09`、单帧封底 `-0.55`）；新增 **`eye-ap-v1`** 计算自适应半径（`2.5–6.0 px`）的 COCO 101 点鸟眼 AP 与 PR 曲线，刻意剔除鸟身/鸟头框 AP，避免各厂家画框松紧规范差异干扰跨品牌对比。
+**[Forest Bird Benchmark 1500](benchmark/1500/README.zh-CN.md) 已发布。** 500 张难例、500 张常规图和 500 张人工复核的无鸟空景，沿用 `composite-af-v3`。空景不报不加分，误报扣分。原厂从 66.62 降至 **61.39**，V4 为 **63.93**。这是离线单帧识别评测，不是实机合焦率。
+
+[8 组对照与使用说明](benchmark/1500/README.zh-CN.md) · [原厂基线](benchmark/1500/firmware-composite-af-v3.json) · [榜单 JSON](benchmark/1500/leaderboard.json) · [空景来源与输入哈希](benchmark/1500/negative-manifest.jsonl)
 
 [Benchmark 1000 协议、鸟眼 AP 与评分](benchmark/1000/README.zh-CN.md) · [原厂 v3 + 鸟眼 AP 基线](benchmark/1000/firmware-eye-ap-v1.json) · [原厂 v3 基线](benchmark/1000/firmware-composite-af-v3.json) · [旧版 v1 基线](benchmark/1000/firmware-box-tolerant-v1.json) · [下载 500 张公开难例](https://github.com/aoyukkk/forest-bird-af/releases/download/benchmark-500-v1/forest-bird-benchmark-500-v1-inputs.zip)
 
-常规组公开标注、输入哈希和原厂候选，不分发未获再分发许可的照片或输入。历史数据集划分与成绩保持不变；早期探索性训练与试跑日志已清理，仓库聚焦于数据集构建与评测基准。
+常规组和空景组公开标注、输入哈希和原厂候选，不分发未获再分发许可的照片或输入。历史数据集划分与成绩保持不变；早期探索性训练与试跑日志已清理，仓库聚焦于数据集构建与评测基准。
 
-更新于 **2026-12-13**。
+更新于 **2026-12-18**。
 
 ## 从这里开始
 
 | 你想做什么 | 入口 |
 |---|---|
+| 在 Benchmark 1500 上评测模型（含空景扣分） | [评分规则、排行榜与命令](benchmark/1500/README.zh-CN.md) |
 | 在 Benchmark 1000 上评测模型（`composite-af-v3` + `eye-ap-v1`） | [Benchmark 1000](benchmark/1000/README.zh-CN.md) · [Benchmark 500 难例](benchmark/500/README.zh-CN.md) |
 | 复跑历史测试集及指标 | [历史协议](benchmark/v1/README.zh-CN.md) · [80 张原厂测试成绩](benchmark/v1/firmware-test.json) |
 | 下载照片或精确的 384×256 输入 | [图片下载](data/README.zh-CN.md#图片下载) |
@@ -25,6 +28,7 @@
 
 | 产物 | 状态 |
 |---|---|
+| Benchmark 1500 | 1,500 张冻结输入、空景误报与眼误报、8 组可复算结果 |
 | Benchmark 1000 | 1,000 张冻结评测集（500 难例 + 500 常规），支持 `composite-af-v3` 与 `eye-ap-v1`（鸟眼 AP / PR） |
 | 公开图片 | 五批 Release 已公开：568 JPG、7 PNG、119 NEF；图片本体不放 Git |
 | 模型输入 | 694 张冻结 RGB PNG、对应 CHW 输入和哈希 |
@@ -59,6 +63,7 @@ cd forest-bird-af
 python scripts/tools/verify_annotations.py
 python scripts/tools/verify_links.py
 python scripts/tools/verify_repo.py
+python scripts/tools/forest_bird_benchmark_1500.py leaderboard
 python scripts/tools/forest_bird_benchmark_1000.py score --metric-protocol eye-ap-v1
 ```
 
@@ -69,7 +74,7 @@ python scripts/tools/forest_bird_benchmark_1000.py score --metric-protocol eye-a
 
 | 目录 | 内容 |
 |---|---|
-| [benchmark/](benchmark/1000/README.zh-CN.md) | Benchmark 1000 / 500 / v1 冻结评测队列、协议与基线 |
+| [benchmark/](benchmark/1500/README.zh-CN.md) | Benchmark 1500 / 1000 / 500 / v1 冻结评测队列、协议与基线 |
 | [data/](data/README.zh-CN.md) | 图片下载、编号、标注、去重和划分 |
 | [scripts/](scripts/README.zh-CN.md) | 基准评分、数据流水线、标注工具、导出和检查 |
 | [src/forest_bird_annotator/](src/forest_bird_annotator/README.zh-CN.md) | 标注服务与浏览器前端 |
