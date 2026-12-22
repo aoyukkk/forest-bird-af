@@ -2,21 +2,24 @@
 
 [English](README.md) | **简体中文**
 
-**[Forest Bird Benchmark 1500](benchmark/1500/README.zh-CN.md) 已发布。** 500 张难例、500 张常规图和 500 张人工复核的无鸟空景，沿用 `composite-af-v3`。空景不报不加分，误报扣分。原厂从 66.62 降至 **61.39**，V4 为 **63.93**。这是离线单帧识别评测，不是实机合焦率。
+**[Forest Bird Benchmark 1500 v2-HQ](benchmark/1500-v2-hq/README.zh-CN.md) 已发布（品牌中立高精度重标 + 零超参三级 AF AP）。** 在完全冻结旧版输入与历史成绩的基础上，采用 `Qwen3-VL-32B` + `SAM 2.1` 像素级全鸟 RLE 掩码 + `Molmo3-8B` 眼点交叉核验 + **415 次人工复核**，彻底消除旧 `v1` 的 Z8 原厂框主场偏差（`1,027` 鸟身 / `1,024` 像素掩码 / `1,002` 鸟头 / `813` 鸟眼），并新增零超参 **`hierarchical-af-ap-v1`** 三级相机 AF AP（`Eye AP / Head+ AP / Mask Bird+ AP`）。
 
-[8 组对照与使用说明](benchmark/1500/README.zh-CN.md) · [原厂基线](benchmark/1500/firmware-composite-af-v3.json) · [榜单 JSON](benchmark/1500/leaderboard.json) · [空景来源与输入哈希](benchmark/1500/negative-manifest.jsonl)
+[v2-HQ 协议、跨品牌总榜与命令](benchmark/1500-v2-hq/README.zh-CN.md) · [v2-HQ 8 组复算榜单](benchmark/1500-v2-hq/leaderboard-v2-hq.json) · [跨品牌汇总 JSON](benchmark/1500-v2-hq/cross-brand-summary-v2-hq.json) · [三级层级 AF AP 算法](scripts/tools/hierarchical_af_ap_v1.py)
+
+[冻结旧版 Benchmark 1500 v1](benchmark/1500/README.zh-CN.md) · [v1 原厂基线](benchmark/1500/firmware-composite-af-v4.json) · [v1 榜单 JSON](benchmark/1500/leaderboard-v4.json) · [空景来源与输入哈希](benchmark/1500/negative-manifest.jsonl)
 
 [Benchmark 1000 协议、鸟眼 AP 与评分](benchmark/1000/README.zh-CN.md) · [原厂 v3 + 鸟眼 AP 基线](benchmark/1000/firmware-eye-ap-v1.json) · [原厂 v3 基线](benchmark/1000/firmware-composite-af-v3.json) · [旧版 v1 基线](benchmark/1000/firmware-box-tolerant-v1.json) · [下载 500 张公开难例](https://github.com/aoyukkk/forest-bird-af/releases/download/benchmark-500-v1/forest-bird-benchmark-500-v1-inputs.zip)
 
 常规组和空景组公开标注、输入哈希和原厂候选，不分发未获再分发许可的照片或输入。历史数据集划分与成绩保持不变；早期探索性训练与试跑日志已清理，仓库聚焦于数据集构建与评测基准。
 
-更新于 **2026-12-18**。
+更新于 **2026-12-23**。
 
 ## 从这里开始
 
 | 你想做什么 | 入口 |
 |---|---|
-| 在 Benchmark 1500 上评测模型（含空景扣分） | [评分规则、排行榜与命令](benchmark/1500/README.zh-CN.md) |
+| 在品牌中立版 Benchmark 1500 v2-HQ 上评测（`composite-af-v4` + 零超参三级 AF AP） | [Benchmark 1500 v2-HQ](benchmark/1500-v2-hq/README.zh-CN.md) |
+| 在冻结旧版 Benchmark 1500 v1 上评测模型（含空景扣分） | [评分规则、排行榜与命令](benchmark/1500/README.zh-CN.md) |
 | 在 Benchmark 1000 上评测模型（`composite-af-v3` + `eye-ap-v1`） | [Benchmark 1000](benchmark/1000/README.zh-CN.md) · [Benchmark 500 难例](benchmark/500/README.zh-CN.md) |
 | 复跑历史测试集及指标 | [历史协议](benchmark/v1/README.zh-CN.md) · [80 张原厂测试成绩](benchmark/v1/firmware-test.json) |
 | 下载照片或精确的 384×256 输入 | [图片下载](data/README.zh-CN.md#图片下载) |
@@ -28,7 +31,8 @@
 
 | 产物 | 状态 |
 |---|---|
-| Benchmark 1500 | 1,500 张冻结输入、空景误报与眼误报、8 组可复算结果 |
+| Benchmark 1500 v2-HQ | 品牌中立高精度标注（`1,027` 鸟、`1,024` SAM 2.1 RLE 掩码、`1,002` 头、`813` 眼）+ 零超参 `hierarchical-af-ap-v1` + `composite-af-v4` |
+| Benchmark 1500 v1 | 1,500 张冻结输入、空景误报与眼误报、8 组可复算结果 |
 | Benchmark 1000 | 1,000 张冻结评测集（500 难例 + 500 常规），支持 `composite-af-v3` 与 `eye-ap-v1`（鸟眼 AP / PR） |
 | 公开图片 | 五批 Release 已公开：568 JPG、7 PNG、119 NEF；图片本体不放 Git |
 | 模型输入 | 694 张冻结 RGB PNG、对应 CHW 输入和哈希 |
@@ -51,7 +55,7 @@
 - COCO/YOLO 是**部分框视图**，不能直接当作完整 BHE 检测训练真值；
   缺少眼框不代表该处是背景。
 - 本轮是在显示 Z8 候选后人工复核，不是独立盲标；多鸟部位的实例关联尚未建立。
-- 由于不同品牌与模型的鸟身/鸟头画框松紧规范不统一，跨模型无门槛 AP 对比请使用 **`eye-ap-v1`**（仅评鸟眼点 AP，建议导出下限放宽至 `≥ 0.01`）。
+- 由于不同品牌与模型的鸟身/鸟头画框松紧规范不统一，跨品牌无门槛 AP 对比请优先使用 [Benchmark 1500 v2-HQ](benchmark/1500-v2-hq/README.zh-CN.md) 的 **`hierarchical-af-ap-v1`**（零超参三级相机 AF AP：`Eye AP / Head+ AP / Mask Bird+ AP`），或使用 **`eye-ap-v1`** 单独评测鸟眼点 AP。
 
 ## 下载后先检查
 
@@ -63,6 +67,8 @@ cd forest-bird-af
 python scripts/tools/verify_annotations.py
 python scripts/tools/verify_links.py
 python scripts/tools/verify_repo.py
+python scripts/tools/forest_bird_benchmark_1500_v2_hq.py verify
+python scripts/tools/forest_bird_benchmark_1500_v2_hq.py leaderboard
 python scripts/tools/forest_bird_benchmark_1500.py leaderboard
 python scripts/tools/forest_bird_benchmark_1000.py score --metric-protocol eye-ap-v1
 ```

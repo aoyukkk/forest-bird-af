@@ -58,6 +58,8 @@ The independent YOLO26 parts scripts (`prepare_public_community.py`,
 
 | Script | Purpose |
 |---|---|
+| [`forest_bird_benchmark_1500_v2_hq.py`](../benchmark/1500-v2-hq/README.md) | Brand-neutral Benchmark 1500 v2-HQ verifier, dual-protocol scorer (`composite-af-v4` + `hierarchical-af-ap-v1`) & 8-way replay |
+| `hierarchical_af_ap_v1.py` | Pure-stdlib zero-hyperparameter 3-Tier Hierarchical Camera-AF AP (`Eye AP`, `Head+ AP`, `Mask Bird+ AP`) & RLE mask codec |
 | [`forest_bird_benchmark_1500.py`](../benchmark/1500/README.md) | Composite AF, negative FP rates, Eye AP and 8-way leaderboard replay |
 | `forest_bird_benchmark_1000.py` | Score Benchmark 1000 (`composite-af-v3`, `eye-ap-v1`, `box-tolerant-v1`) |
 | `forest_bird_benchmark.py` | Score Benchmark 500 and historical v1 splits (includes `eye-ap-v1` / `detection-ap-v1`) |

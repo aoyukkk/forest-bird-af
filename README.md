@@ -2,21 +2,24 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-**[Forest Bird Benchmark 1500](benchmark/1500/README.md) is available.** The same `composite-af-v3` protocol now covers 500 Hard, 500 Ordinary and 500 reviewed empty scenes. False detections on negatives lose points; silence earns none. Stock moves from 66.62 to **61.39**, and V4 scores **63.93**. This measures offline single-frame recognition, not camera focus success.
+**[Forest Bird Benchmark 1500 v2-HQ](benchmark/1500-v2-hq/README.md) is available (Brand-Neutral Re-Annotation + Zero-Hyperparameter 3-Tier AF AP).** Replaces Z8-biased bird/head boxes with `Qwen3-VL-32B` + `SAM 2.1` pixel-exact RLE bird masks + `Molmo3-8B` eye cross-checks + **415 human verifications** (`1,027` birds / `1,024` masks / `1,002` heads / `813` eyes) and introduces **`hierarchical-af-ap-v1`** (`Eye AP` / `Head+ AP` / `Mask Bird+ AP`). Frozen [Benchmark 1500 v1](benchmark/1500/README.md) inputs, locks and scores remain unchanged.
 
-[8-way comparison and instructions](benchmark/1500/README.md) · [Stock baseline](benchmark/1500/firmware-composite-af-v3.json) · [Leaderboard JSON](benchmark/1500/leaderboard.json) · [Negative sources and input hashes](benchmark/1500/negative-manifest.jsonl)
+[v2-HQ Protocol, Cross-Brand Results & CLI](benchmark/1500-v2-hq/README.md) · [v2-HQ Replay Leaderboard](benchmark/1500-v2-hq/leaderboard-v2-hq.json) · [Cross-Brand Summary](benchmark/1500-v2-hq/cross-brand-summary-v2-hq.json) · [Hierarchical AF AP Code](scripts/tools/hierarchical_af_ap_v1.py)
+
+[Frozen Benchmark 1500 v1](benchmark/1500/README.md) · [v1 Stock baseline](benchmark/1500/firmware-composite-af-v4.json) · [v1 Leaderboard JSON](benchmark/1500/leaderboard-v4.json) · [Negative sources and input hashes](benchmark/1500/negative-manifest.jsonl)
 
 [Benchmark 1000 protocol, Eye AP & scoring](benchmark/1000/README.md) · [Nikon v3 + Eye AP baseline](benchmark/1000/firmware-eye-ap-v1.json) · [Nikon v3 baseline](benchmark/1000/firmware-composite-af-v3.json) · [Legacy v1 baseline](benchmark/1000/firmware-box-tolerant-v1.json) · [Download the 500 public hard inputs](https://github.com/aoyukkk/forest-bird-af/releases/download/benchmark-500-v1/forest-bird-benchmark-500-v1-inputs.zip)
 
 The ordinary and negative cohorts publish annotations, input hashes and Nikon predictions, not images or model inputs without redistribution clearance. Historical dataset splits and scores are unchanged. Early exploratory training and pilot logs were archived out of the repository to keep this tree focused on the dataset and benchmark.
 
-Updated: **2026-12-18**.
+Updated: **2026-12-23**.
 
 ## Start here
 
 | I want to… | Open |
 |---|---|
-| Score a model on Benchmark 1500 including background penalties | [Protocol, leaderboard and CLI](benchmark/1500/README.md) |
+| Score a model on brand-neutral Benchmark 1500 v2-HQ (`composite-af-v4` + `hierarchical-af-ap-v1`) | [Benchmark 1500 v2-HQ](benchmark/1500-v2-hq/README.md) |
+| Score a model on frozen Benchmark 1500 v1 including background penalties | [Protocol, leaderboard and CLI](benchmark/1500/README.md) |
 | Compare a new model on Benchmark 1000 (`composite-af-v3` + `eye-ap-v1`) | [Benchmark 1000](benchmark/1000/README.md) · [Benchmark 500 Hard](benchmark/500/README.md) |
 | Reuse the historical test split and metrics | [Historical protocol](benchmark/v1/README.md) · [80-image Nikon test scores](benchmark/v1/firmware-test.json) |
 | Download photographs or exact 384×256 inputs | [Image downloads](data/README.md#image-downloads) |
@@ -28,7 +31,8 @@ Updated: **2026-12-18**.
 
 | Artifact | Current state |
 |---|---|
-| Benchmark 1500 | 1,500 frozen inputs, negative FP and eye FP rates, 8 replayable results |
+| Benchmark 1500 v2-HQ | Brand-neutral re-annotated labels (`1,027` birds, `1,024` SAM 2.1 RLE masks, `1,002` heads, `813` eyes) + zero-hyperparam `hierarchical-af-ap-v1` + `composite-af-v4` |
+| Benchmark 1500 v1 | 1,500 frozen inputs, negative FP and eye FP rates, 8 replayable results |
 | Benchmark 1000 | 1,000 frozen images (500 Hard + 500 Ordinary), scored via `composite-af-v3` and `eye-ap-v1` (bird-eye AP / PR) |
 | Public Images | Five published Releases: 568 JPG, 7 PNG, 119 NEF; image files stay outside Git |
 | Model inputs | 694 frozen RGB PNGs plus exact CHW buffers and hashes |
@@ -53,7 +57,7 @@ is a browsing aid, not the complete label set or a test set.
   targets. A missing eye box is unknown, not background.
 - Review was assisted by visible Z8 proposals, not independently blinded.
   Multi-bird part association is not established.
-- Because different camera brands and models follow different bird/head box tightness conventions, cross-brand AP comparisons should use **`eye-ap-v1`** (bird-eye point AP with low-threshold `≥ 0.01` exports) rather than box IoU mAP.
+- Because different camera brands and models follow different bird/head box tightness conventions, cross-brand AP comparisons should use **`hierarchical-af-ap-v1`** on [Benchmark 1500 v2-HQ](benchmark/1500-v2-hq/README.md) (`Eye AP` / `Head+ AP` / `Mask Bird+ AP`, or **`eye-ap-v1`** for eye-only comparisons) rather than naive box IoU mAP.
 
 ## Check a checkout
 
@@ -66,6 +70,8 @@ cd forest-bird-af
 python scripts/tools/verify_annotations.py
 python scripts/tools/verify_links.py
 python scripts/tools/verify_repo.py
+python scripts/tools/forest_bird_benchmark_1500_v2_hq.py verify
+python scripts/tools/forest_bird_benchmark_1500_v2_hq.py leaderboard
 python scripts/tools/forest_bird_benchmark_1500.py leaderboard
 python scripts/tools/forest_bird_benchmark_1000.py score --metric-protocol eye-ap-v1
 ```

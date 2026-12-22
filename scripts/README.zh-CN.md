@@ -54,6 +54,8 @@
 
 | 脚本 | 作用 |
 |---|---|
+| [`forest_bird_benchmark_1500_v2_hq.py`](../benchmark/1500-v2-hq/README.zh-CN.md) | 品牌中立 Benchmark 1500 v2-HQ 校验、双协议评分（`composite-af-v4` + `hierarchical-af-ap-v1`）与 8 组复算 |
+| `hierarchical_af_ap_v1.py` | 纯标准库零超参三级层级相机 AF AP（`Eye AP / Head+ AP / Mask Bird+ AP`）与 RLE 掩码编解码 |
 | [`forest_bird_benchmark_1500.py`](../benchmark/1500/README.zh-CN.md) | 综合评分、空景误报、鸟眼 AP 与 8 组离线榜单复算 |
 | `forest_bird_benchmark_1000.py` | Benchmark 1000 评分（`composite-af-v3`、`eye-ap-v1`、`box-tolerant-v1`） |
 | `forest_bird_benchmark.py` | Benchmark 500 及历史 v1 划分评分（支持 `eye-ap-v1` / `detection-ap-v1`） |

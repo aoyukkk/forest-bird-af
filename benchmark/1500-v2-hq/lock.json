@@ -1,0 +1,17 @@
+{
+  "benchmark": "forest-bird-af-1500-v2-hq",
+  "base_1500_lock_sha256": "f39d29bbe8fc972c1b3b1be4031dce844cc439096a61d7a641d6aea2e887c229",
+  "provenance": "Brand-neutral re-annotation: Qwen3-VL-32B-Instruct + SAM 2.1 Hiera Large + Molmo3-8B + 415 human verifications (344 eye v2 + 71 box/eye v2-HQ)",
+  "inventory": {
+    "birds_with_sam_mask": 1024,
+    "present_frames": 999,
+    "total_birds": 1027,
+    "total_eyes": 813,
+    "total_heads": 1002
+  },
+  "sha256": {
+    "hard-labels-v2-hq.jsonl": "d3c0c6c3f60287e477aac8f2556df610b94ec924dce1055cbcf5b0cf6ee79214",
+    "ordinary-labels-v2-hq.jsonl": "3fd0151945b4435ff7db87e4efd6aeb7b5a99ffc7f09ef7b7e0c2e4c614ffe27",
+    "bird-masks-v2-hq.jsonl": "d5f0a4b7490a771278133854c4173fceec86146611f05675700a5c9250376f34"
+  }
+}
