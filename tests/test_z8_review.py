@@ -121,6 +121,18 @@ class Z8HTTPTests(unittest.TestCase):
     setUp=helpers.HTTPTests.setUp
     tearDown=helpers.HTTPTests.tearDown
     request=helpers.HTTPTests.request
+    def test_standby_config_does_not_remove_images_from_api(self):
+        (self.store.root/'simple-queue.json').write_text(json.dumps({
+            'standby_image_ids': ['fb_0001', 'fb_9999', 'fb_0001'],
+        }), encoding='utf-8')
+        with self.request('/api/z8-review/dataset') as r:
+            all_images = json.load(r)
+        with self.request('/api/z8-review/dataset?view=simple') as r:
+            simple = json.load(r)
+        self.assertNotIn('standby_image_ids', all_images)
+        self.assertEqual(simple['images'], all_images['images'])
+        self.assertEqual(simple['standby_image_ids'], ['fb_0001'])
+
     def test_new_default_ui_and_review_api_are_separate(self):
         with self.request('/') as r:self.assertIn('z8-review.js',r.read().decode())
         with self.request('/annotate') as r:self.assertIn('app.js',r.read().decode())

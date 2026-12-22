@@ -5,6 +5,7 @@ import json
 from pathlib import Path
 import re
 
+import composite_af_v4 as v4
 import forest_bird_benchmark as bm
 import forest_bird_benchmark_1000 as base
 
@@ -73,7 +74,9 @@ def negative_stats(images, rows):
                 candidates_per_100=100 * counts['candidates'] / n)
 
 
-def measure(manifest, refs, rows):
+def measure(manifest, refs, rows, *, protocol='v3'):
+    scorer = {'v3': bm.score_composite_v3, 'v4': v4.score}[protocol]
+    key = 'score_' + protocol
     bm.validate_predictions(rows, manifest)
     groups = {group: [r for r in manifest['images'] if r['cohort'] == group]
               for group in ('hard', 'ordinary', 'negative')}
@@ -81,30 +84,30 @@ def measure(manifest, refs, rows):
                       for k in ('hard', 'ordinary'))
     original = hard | ordinary
     # The two original empty frames stay in the old score, not the new penalty.
-    previous = bm.score_composite_v3(original, rows)
-    pooled = bm.score_composite_v3(refs, rows)
+    previous = scorer(original, rows)
+    pooled = scorer(refs, rows)
     negative = groups['negative']
     stats = negative_stats(negative, rows)
     stats['by_scene'] = {k: negative_stats([r for r in negative if r['scene'] == k], rows)
                          for k in SCENES}
     if pooled['explicit_empty_selected'] != previous['explicit_empty_selected'] + stats['fp_frames']:
         raise ValueError('Inconsistent empty selection count')
-    return dict(score_1500=pooled['score_v3'], score_1000=previous['score_v3'],
-                negative_penalty=previous['score_v3'] - pooled['score_v3'],
-                hard=bm.score_composite_v3(hard, rows)['score_v3'],
-                ordinary=bm.score_composite_v3(ordinary, rows)['score_v3'],
-                tiny_lt40px=bm.score_composite_v3(base.tiny_bird_refs(original), rows)['score_v3'],
+    return dict(score_1500=pooled[key], score_1000=previous[key],
+                negative_penalty=previous[key] - pooled[key],
+                hard=scorer(hard, rows)[key],
+                ordinary=scorer(ordinary, rows)[key],
+                tiny_lt40px=scorer(base.tiny_bird_refs(original), rows)[key],
                 eye_ap_1000=bm.score_eye_ap_v1(original, rows, include_pr_curve=False)['eye_ap'],
                 eye_ap_1500=bm.score_eye_ap_v1(refs, rows, include_pr_curve=False)['eye_ap'],
-                negative=stats, composite_af_v3=pooled)
+                negative=stats, **{'composite_af_' + protocol: pooled})
 
 
-def leaderboard(manifest, refs, stock):
+def leaderboard(manifest, refs, stock, *, protocol='v3'):
     scores = {}
     for name in MODELS:
         rows = stock if name == 'z8_stock' else bm.jsonl(DATA / 'predictions' / f'{name}.jsonl')
-        scores[name] = measure(manifest, refs, rows)
-    return dict(benchmark=ID, protocol=bm.COMPOSITE_V3_PROTOCOL,
+        scores[name] = measure(manifest, refs, rows, protocol=protocol)
+    return dict(benchmark=ID, protocol=v4.PROTOCOL if protocol == "v4" else bm.COMPOSITE_V3_PROTOCOL,
                 ranking=sorted(scores, key=lambda k: -scores[k]['score_1500']), scores=scores)
 
 
@@ -115,6 +118,8 @@ def main():
     p.add_argument('--negative-inputs', type=Path, help='Separate root for Negative500 (optional)')
     p.add_argument('--predictions', type=Path, help='All 1500 predictions, one JSONL record per image')
     p.add_argument('--output', type=Path, help='Create a new file; never overwrite')
+    p.add_argument('--protocol', choices=('v3', 'v4'), default='v4',
+                   help='CLI default v4; use v3 for the archived leaderboard')
     args = p.parse_args()
     if args.predictions and (args.action != 'score' or not args.inputs):
         p.error('--predictions requires score and --inputs')
@@ -132,13 +137,14 @@ def main():
         elif args.action == 'verify-inputs':
             report = verified
         elif args.action == 'leaderboard':
-            report = leaderboard(manifest, refs, stock)
+            report = leaderboard(manifest, refs, stock, protocol=args.protocol)
         else:
             report = dict(benchmark=ID, images=len(refs), verified_inputs=verified,
-                          firmware_body_sha256=bm.FIRMWARE_BODY, protocol=bm.COMPOSITE_V3_PROTOCOL,
-                          firmware=measure(manifest, refs, stock))
+                          firmware_body_sha256=bm.FIRMWARE_BODY,
+                          protocol=v4.PROTOCOL if args.protocol == "v4" else bm.COMPOSITE_V3_PROTOCOL,
+                          firmware=measure(manifest, refs, stock, protocol=args.protocol))
             if args.predictions:
-                report['candidate'] = measure(manifest, refs, bm.jsonl(args.predictions))
+                report['candidate'] = measure(manifest, refs, bm.jsonl(args.predictions), protocol=args.protocol)
                 report['predictions_sha256'] = bm.sha_file(args.predictions)
         if report is None:
             text = ''.join(json.dumps(r, allow_nan=False, separators=(',', ':')) + '\n'

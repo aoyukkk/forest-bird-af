@@ -2,34 +2,36 @@
 
 **English** · [简体中文](README.zh-CN.md)
 
-**Does a bird detector stay quiet when there is no bird?** This benchmark adds 500 reviewed negatives to the frozen 500 Hard and 500 Ordinary images, keeping [Benchmark 1000's composite-af-v3](../1000/README.md) unchanged. Replay the table with Python 3.11+ and its standard library, without images or models.
+**Default: composite-af-v4.** Same frozen 500 Hard, 500 Ordinary and 500 Negative inputs and submission format. New costs distinguish false bodies, heads and eyes, and penalize outside selections more. Replay with Python 3.11+ and its standard library; no models or photos needed.
 
-[Scorer](../../scripts/tools/forest_bird_benchmark_1500.py) · [Stock baseline](firmware-composite-af-v3.json) · [Leaderboard JSON](leaderboard.json) · [Inputs and sources](negative-manifest.jsonl) · [Labels](negative-labels.jsonl) · [Checksums](lock.json)
+[Scorer](../../scripts/tools/forest_bird_benchmark_1500.py) · [Stock baseline](firmware-composite-af-v4.json) · [Leaderboard JSON](leaderboard-v4.json) · [Inputs and sources](negative-manifest.jsonl) · [Labels](negative-labels.jsonl) · [Checksums](lock.json)
 
-## Single-frame offline results
+## Single-frame offline results · composite-af-v4
 
-| Detector | AF 1500 ↑ | AF 1000 | Penalty ↓ | FP images ↓ | Eye FP images ↓ | Ordinary | Hard | Tiny | Eye AP 1000 / 1500 (%) |
+| Detector | AF 1500 ↑ | v4 / 1000 | Penalty ↓ | FP images ↓ | Eye FP images ↓ | Ordinary | Hard | Tiny | Eye AP 1000 / 1500 (%) |
 |---|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| V4 | **63.93** | 66.78 | 2.85 | 64 (12.8%) | 24 (4.8%) | 96.23 | 37.21 | 10.00 | 72.57 / 72.34 |
-| V4 + NP | **63.69** | 66.30 | 2.61 | 58 (11.6%) | 27 (5.4%) | 92.90 | 39.58 | 11.64 | 53.76 / 53.61 |
-| V2 | **63.41** | 69.37 | 5.96 | 133 (26.6%) | 50 (10.0%) | 97.10 | 41.52 | 10.86 | 72.84 / 72.50 |
-| V2 + NP | **63.25** | 68.76 | 5.51 | 121 (24.2%) | 58 (11.6%) | 94.03 | 43.38 | 13.74 | 53.87 / 53.59 |
-| V3 | **62.38** | 64.08 | 1.71 | 38 (7.6%) | 18 (3.6%) | 94.60 | 33.44 | 4.65 | 70.40 / 70.20 |
-| V3 + NP | **61.76** | 63.40 | 1.64 | 36 (7.2%) | 20 (4.0%) | 92.00 | 34.69 | 6.49 | 54.30 / 54.18 |
-| Stock | **61.39** | 66.62 | 5.23 | 118 (23.6%) | 6 (1.2%) | 95.76 | 37.37 | 5.24 | 59.40 / 59.26 |
-| Stock + NP | **61.00** | 65.74 | 4.74 | 105 (21.0%) | 24 (4.8%) | 92.02 | 39.35 | 6.09 | 49.19 / 48.98 |
+| V3 | **58.95** | 62.33 | 3.38 | 38 (7.6%) | 18 (3.6%) | 94.67 | 29.85 | 1.52 | 70.40 / 70.20 |
+| V4 + NP | **58.88** | 64.12 | 5.24 | 58 (11.6%) | 27 (5.4%) | 93.00 | 35.13 | 6.52 | 53.76 / 53.61 |
+| V3 + NP | **58.68** | 61.98 | 3.29 | 36 (7.2%) | 20 (4.0%) | 92.04 | 31.79 | 4.24 | 54.30 / 54.18 |
+| V4 | **58.51** | 64.13 | 5.62 | 64 (12.8%) | 24 (4.8%) | 96.31 | 31.82 | 4.33 | 72.57 / 72.34 |
+| V2 + NP | **54.99** | 65.94 | 10.95 | 121 (24.2%) | 58 (11.6%) | 93.96 | 37.81 | 6.33 | 53.87 / 53.59 |
+| V2 | **54.29** | 65.96 | 11.66 | 133 (26.6%) | 50 (10.0%) | 97.09 | 34.70 | 2.06 | 72.84 / 72.50 |
+| Stock + NP | **54.22** | 63.21 | 9.00 | 105 (21.0%) | 24 (4.8%) | 91.90 | 34.41 | -1.41 | 49.19 / 48.98 |
+| Stock | **54.05** | 63.75 | 9.70 | 118 (23.6%) | 6 (1.2%) | 95.79 | 31.58 | -2.96 | 59.40 / 59.26 |
 
 - Ranked by unrounded AF 1500. Both FP columns count images out of the **500 new negatives**, not boxes. Eye FP is a subset of FP. See `negative.by_scene` for scene breakdowns. Tiny uses the original <40 px maximum-extent subset.
 - Stock is Nikon Z8 C3.11 resource744. V2, V3 and V4 are [YCX81's 744 detectors](https://github.com/YCX81/expeed7-models). + NP means public BIRDNP V1 (96×64), with 1.65× expanded high-resolution candidate crops, verification and eye refinement. V2 labels the detector, **not** BIRDNP V2. This is not a dual-engine, tracking or in-camera test.
-- Stock loses 5.23 points on 118 FP images; V4 loses 2.85 on 64. Adding NP to V4 reduces overall FP images to 58 but raises eye FP images from 24 to 27. These outputs are not proof of branch locks or missed focus. Small score gaps do not establish significant advantages.
+- Stock loses 9.70 points on 118 FP images; YCX81 V4 loses 5.62 on 64. The detector name V4 is unrelated to scoring version v4. Static false positives do not prove sustained locks. Small gaps do not establish significant advantages.
 - Eye AP is diagnostic only. Both columns use `eye-ap-v1`, separately on 1000 and 1500; eyes predicted on negatives count as false positives. AP is limited by candidate truncation and the refinement score mapping, not a full low-threshold PR ceiling.
 
 ## Scoring
 
-1. Fixed gates: bird ≥ 0.40, head ≥ 0.50, eye ≥ 0.60. Select eye > head > bird, highest score within a class. Existing hit, abstention, outside and background rules are unchanged.
-2. An empty scene with no admitted candidate earns zero, not a reward. Otherwise deduct 0.40 once, with no special eye surcharge. Sort candidates by normalized excess confidence `w = (score − threshold) / (1 − threshold)`. Exempt only the lowest w from the **extra** charge. Deduct `0.03 + 0.06 × w` per remaining candidate, capped at 0.40 extra; the frame floor is −0.55.
-3. **AF 1500 = 100 × sum of all 1500 frame scores / 998 = AF 1000 − Negative500 penalty.** Two empty Hard images are already in AF 1000. There are 998 present and 502 explicitly absent images. Silence everywhere scores zero, perfect predictions score 100, and severe errors can score below zero. Do not average the three cohorts or subtract the FP rate again.
-4. A single admitted false box costs about 0.0401 leaderboard points. A bird at 0.70 plus a head at 0.90 yields w values 0.5 and 0.8, a frame cost of 0.478 and a leaderboard loss of about 0.0479. Only displayed values are rounded.
+1. Gates: bird ≥ 0.40, head ≥ 0.50, eye ≥ 0.60. Select eye > head > bird, highest score within class. Keep [v3 hit geometry](../1000/README.md). Score the selected center: eye 1, head 0.80 if an eye is labeled else 1, body 0.55 if a finer part is labeled else 1. Abstention 0. Outside with a valid alternative −0.30; all outside −0.80.
+2. On explicit negatives, silence scores zero. Charge only the selected kind once: body 0.70, head 0.85 or eye 1.00.
+3. Group outside candidates on all frames using spatial proxies. Process body, head, eye in that order, descending confidence within each. Match same-kind representatives by box IoU ≥ 0.50 or eye distance ≤ 4 px. A new part may attach by center containment in a head (body if no head). Prefer same kind, then head, then body, nearest center for ties. Keep maximum normalized excess confidence w = (score − threshold) / (1 − threshold) per group. Exempt the lowest group from extras, charge 0.03 + 0.06 × w for each other group, cap extras at 0.40, floor frame at −1.25. One nested false body/head/eye group costs 1.00.
+4. **AF 1500 = 100 × sum of frame scores / 998 = v4 on 1000 − Negative500 penalty**. Two empty Hard images count only once in the original 1000. Scores can be negative. Subsets use v4; never subtract from historical v3 scores. Eye AP is unchanged.
+
+[Archived v3 leaderboard](leaderboard.json) · [v3 stock](firmware-composite-af-v3.json) · [v4 implementation](../../scripts/tools/composite_af_v4.py). CLI score and leaderboard default to v4; append --protocol v3 for historical results. The Python measure and leaderboard APIs retain their v3 default for compatibility; pass protocol='v4' explicitly.
 
 ## Reproduce and evaluate
 

@@ -1,0 +1,772 @@
+{
+  "benchmark": "forest-bird-af-1500-v1",
+  "protocol": {
+    "id": "composite-af-v4",
+    "scale": 100.0,
+    "eye_hit": 1.0,
+    "head_when_eye_labelled": 0.8,
+    "body_when_finer_labelled": 0.55,
+    "abstain": 0.0,
+    "correctable_outside_with_eye_or_head": -0.3,
+    "correctable_outside_with_body": -0.3,
+    "pure_outside": -0.8,
+    "explicit_empty_selected": {
+      "bird": -0.7,
+      "head": -0.85,
+      "eye": -1.0
+    },
+    "eye_radius_min_px": 2.5,
+    "eye_radius_max_px": 6.0,
+    "eye_radius_head_diag_ratio": 0.15,
+    "eye_radius_fallback_px": 4.0,
+    "bg_box_grace_count": 1,
+    "bg_box_base_penalty": 0.03,
+    "bg_box_conf_penalty": 0.06,
+    "bg_box_frame_cap": 0.4,
+    "frame_score_floor": -1.25,
+    "duplicate_iou": 0.5,
+    "duplicate_eye_px": 4.0,
+    "background_unit": "spatial-target",
+    "grouping": "body-head-eye-v1"
+  },
+  "ranking": [
+    "z8_v3",
+    "z8_v4_birdnp_hr_full",
+    "z8_v3_birdnp_hr_full",
+    "z8_v4",
+    "z8_v2_birdnp_hr_full",
+    "z8_v2",
+    "z8_stock_birdnp_hr_full",
+    "z8_stock"
+  ],
+  "scores": {
+    "z8_stock": {
+      "score_1500": 54.04909018036039,
+      "score_1000": 63.74741282565129,
+      "negative_penalty": 9.6983226452909,
+      "hard": 31.576261044176704,
+      "ordinary": 95.78988000000005,
+      "tiny_lt40px": -2.9569696969696966,
+      "eye_ap_1000": 0.594005058261885,
+      "eye_ap_1500": 0.5926273449221919,
+      "negative": {
+        "images": 500,
+        "fp_frames": 118,
+        "eye_fp_frames": 6,
+        "candidates": 203,
+        "fp_rate": 0.236,
+        "eye_fp_rate": 0.012,
+        "candidates_per_100": 40.6,
+        "by_scene": {
+          "branches": {
+            "images": 170,
+            "fp_frames": 58,
+            "eye_fp_frames": 4,
+            "candidates": 103,
+            "fp_rate": 0.3411764705882353,
+            "eye_fp_rate": 0.023529411764705882,
+            "candidates_per_100": 60.588235294117645
+          },
+          "foliage": {
+            "images": 130,
+            "fp_frames": 16,
+            "eye_fp_frames": 0,
+            "candidates": 23,
+            "fp_rate": 0.12307692307692308,
+            "eye_fp_rate": 0.0,
+            "candidates_per_100": 17.692307692307693
+          },
+          "reeds": {
+            "images": 80,
+            "fp_frames": 16,
+            "eye_fp_frames": 0,
+            "candidates": 22,
+            "fp_rate": 0.2,
+            "eye_fp_rate": 0.0,
+            "candidates_per_100": 27.5
+          },
+          "water": {
+            "images": 70,
+            "fp_frames": 18,
+            "eye_fp_frames": 1,
+            "candidates": 28,
+            "fp_rate": 0.2571428571428571,
+            "eye_fp_rate": 0.014285714285714285,
+            "candidates_per_100": 40.0
+          },
+          "rocks": {
+            "images": 50,
+            "fp_frames": 10,
+            "eye_fp_frames": 1,
+            "candidates": 27,
+            "fp_rate": 0.2,
+            "eye_fp_rate": 0.02,
+            "candidates_per_100": 54.0
+          }
+        }
+      },
+      "composite_af_v4": {
+        "protocol": "composite-af-v4",
+        "thresholds": {
+          "eye": 0.6,
+          "head": 0.5,
+          "bird": 0.4
+        },
+        "present_frames": 998,
+        "explicit_empty_frames": 502,
+        "explicit_empty_selected": 118,
+        "outcomes": {
+          "abstain": 184,
+          "eye": 462,
+          "head": 196,
+          "pure_outside": 65,
+          "correctable_outside": 22,
+          "bird": 69,
+          "quiet": 384,
+          "false_bird": 46,
+          "false_head": 66,
+          "false_eye": 6
+        },
+        "score_v4": 54.04909018036039,
+        "extra_penalty": 0.5150380761523046
+      }
+    },
+    "z8_stock_birdnp_hr_full": {
+      "score_1500": 54.21780261546098,
+      "score_1000": 63.21349563587423,
+      "negative_penalty": 8.995693020413249,
+      "hard": 34.41438011228972,
+      "ordinary": 91.89741469736474,
+      "tiny_lt40px": -1.4054609056395895,
+      "eye_ap_1000": 0.49193437056608363,
+      "eye_ap_1500": 0.4898471367029254,
+      "negative": {
+        "images": 500,
+        "fp_frames": 105,
+        "eye_fp_frames": 24,
+        "candidates": 197,
+        "fp_rate": 0.21,
+        "eye_fp_rate": 0.048,
+        "candidates_per_100": 39.4,
+        "by_scene": {
+          "branches": {
+            "images": 170,
+            "fp_frames": 53,
+            "eye_fp_frames": 14,
+            "candidates": 107,
+            "fp_rate": 0.31176470588235294,
+            "eye_fp_rate": 0.08235294117647059,
+            "candidates_per_100": 62.94117647058823
+          },
+          "foliage": {
+            "images": 130,
+            "fp_frames": 16,
+            "eye_fp_frames": 2,
+            "candidates": 23,
+            "fp_rate": 0.12307692307692308,
+            "eye_fp_rate": 0.015384615384615385,
+            "candidates_per_100": 17.692307692307693
+          },
+          "reeds": {
+            "images": 80,
+            "fp_frames": 12,
+            "eye_fp_frames": 3,
+            "candidates": 18,
+            "fp_rate": 0.15,
+            "eye_fp_rate": 0.0375,
+            "candidates_per_100": 22.5
+          },
+          "water": {
+            "images": 70,
+            "fp_frames": 16,
+            "eye_fp_frames": 2,
+            "candidates": 25,
+            "fp_rate": 0.22857142857142856,
+            "eye_fp_rate": 0.02857142857142857,
+            "candidates_per_100": 35.714285714285715
+          },
+          "rocks": {
+            "images": 50,
+            "fp_frames": 8,
+            "eye_fp_frames": 3,
+            "candidates": 24,
+            "fp_rate": 0.16,
+            "eye_fp_rate": 0.06,
+            "candidates_per_100": 48.0
+          }
+        }
+      },
+      "composite_af_v4": {
+        "protocol": "composite-af-v4",
+        "thresholds": {
+          "eye": 0.6,
+          "head": 0.5,
+          "bird": 0.4
+        },
+        "present_frames": 998,
+        "explicit_empty_frames": 502,
+        "explicit_empty_selected": 105,
+        "outcomes": {
+          "abstain": 190,
+          "head": 244,
+          "eye": 409,
+          "pure_outside": 60,
+          "correctable_outside": 17,
+          "bird": 78,
+          "quiet": 397,
+          "false_bird": 35,
+          "false_head": 46,
+          "false_eye": 24
+        },
+        "score_v4": 54.21780261546098,
+        "extra_penalty": 0.5016362622942128
+      }
+    },
+    "z8_v2": {
+      "score_1500": 54.29304809619205,
+      "score_1000": 65.95710621242482,
+      "negative_penalty": 11.664058116232766,
+      "hard": 34.698839357429684,
+      "ordinary": 97.09034000000005,
+      "tiny_lt40px": 2.060613636363636,
+      "eye_ap_1000": 0.7284133146668605,
+      "eye_ap_1500": 0.7250431406767256,
+      "negative": {
+        "images": 500,
+        "fp_frames": 133,
+        "eye_fp_frames": 50,
+        "candidates": 288,
+        "fp_rate": 0.266,
+        "eye_fp_rate": 0.1,
+        "candidates_per_100": 57.6,
+        "by_scene": {
+          "branches": {
+            "images": 170,
+            "fp_frames": 64,
+            "eye_fp_frames": 24,
+            "candidates": 149,
+            "fp_rate": 0.3764705882352941,
+            "eye_fp_rate": 0.1411764705882353,
+            "candidates_per_100": 87.6470588235294
+          },
+          "foliage": {
+            "images": 130,
+            "fp_frames": 15,
+            "eye_fp_frames": 2,
+            "candidates": 17,
+            "fp_rate": 0.11538461538461539,
+            "eye_fp_rate": 0.015384615384615385,
+            "candidates_per_100": 13.076923076923077
+          },
+          "reeds": {
+            "images": 80,
+            "fp_frames": 24,
+            "eye_fp_frames": 10,
+            "candidates": 51,
+            "fp_rate": 0.3,
+            "eye_fp_rate": 0.125,
+            "candidates_per_100": 63.75
+          },
+          "water": {
+            "images": 70,
+            "fp_frames": 15,
+            "eye_fp_frames": 7,
+            "candidates": 32,
+            "fp_rate": 0.21428571428571427,
+            "eye_fp_rate": 0.1,
+            "candidates_per_100": 45.714285714285715
+          },
+          "rocks": {
+            "images": 50,
+            "fp_frames": 15,
+            "eye_fp_frames": 7,
+            "candidates": 39,
+            "fp_rate": 0.3,
+            "eye_fp_rate": 0.14,
+            "candidates_per_100": 78.0
+          }
+        }
+      },
+      "composite_af_v4": {
+        "protocol": "composite-af-v4",
+        "thresholds": {
+          "eye": 0.6,
+          "head": 0.5,
+          "bird": 0.4
+        },
+        "present_frames": 998,
+        "explicit_empty_frames": 502,
+        "explicit_empty_selected": 133,
+        "outcomes": {
+          "pure_outside": 77,
+          "head": 184,
+          "eye": 494,
+          "bird": 88,
+          "correctable_outside": 38,
+          "abstain": 117,
+          "quiet": 369,
+          "false_eye": 50,
+          "false_bird": 46,
+          "false_head": 37
+        },
+        "score_v4": 54.29304809619205,
+        "extra_penalty": 0.511561122244489
+      }
+    },
+    "z8_v2_birdnp_hr_full": {
+      "score_1500": 54.99297717653298,
+      "score_1000": 65.93834108808967,
+      "negative_penalty": 10.94536391155669,
+      "hard": 37.80657117567892,
+      "ordinary": 93.95758392085096,
+      "tiny_lt40px": 6.334048695419711,
+      "eye_ap_1000": 0.5386649341575059,
+      "eye_ap_1500": 0.5359385562235393,
+      "negative": {
+        "images": 500,
+        "fp_frames": 121,
+        "eye_fp_frames": 58,
+        "candidates": 281,
+        "fp_rate": 0.242,
+        "eye_fp_rate": 0.116,
+        "candidates_per_100": 56.2,
+        "by_scene": {
+          "branches": {
+            "images": 170,
+            "fp_frames": 57,
+            "eye_fp_frames": 27,
+            "candidates": 146,
+            "fp_rate": 0.3352941176470588,
+            "eye_fp_rate": 0.1588235294117647,
+            "candidates_per_100": 85.88235294117646
+          },
+          "foliage": {
+            "images": 130,
+            "fp_frames": 14,
+            "eye_fp_frames": 6,
+            "candidates": 20,
+            "fp_rate": 0.1076923076923077,
+            "eye_fp_rate": 0.046153846153846156,
+            "candidates_per_100": 15.384615384615385
+          },
+          "reeds": {
+            "images": 80,
+            "fp_frames": 23,
+            "eye_fp_frames": 10,
+            "candidates": 49,
+            "fp_rate": 0.2875,
+            "eye_fp_rate": 0.125,
+            "candidates_per_100": 61.25
+          },
+          "water": {
+            "images": 70,
+            "fp_frames": 13,
+            "eye_fp_frames": 7,
+            "candidates": 28,
+            "fp_rate": 0.18571428571428572,
+            "eye_fp_rate": 0.1,
+            "candidates_per_100": 40.0
+          },
+          "rocks": {
+            "images": 50,
+            "fp_frames": 14,
+            "eye_fp_frames": 8,
+            "candidates": 38,
+            "fp_rate": 0.28,
+            "eye_fp_rate": 0.16,
+            "candidates_per_100": 76.0
+          }
+        }
+      },
+      "composite_af_v4": {
+        "protocol": "composite-af-v4",
+        "thresholds": {
+          "eye": 0.6,
+          "head": 0.5,
+          "bird": 0.4
+        },
+        "present_frames": 998,
+        "explicit_empty_frames": 502,
+        "explicit_empty_selected": 121,
+        "outcomes": {
+          "pure_outside": 71,
+          "head": 230,
+          "eye": 444,
+          "bird": 103,
+          "correctable_outside": 32,
+          "abstain": 118,
+          "quiet": 381,
+          "false_eye": 58,
+          "false_bird": 36,
+          "false_head": 27
+        },
+        "score_v4": 54.99297717653298,
+        "extra_penalty": 0.6432953685569284
+      }
+    },
+    "z8_v3": {
+      "score_1500": 58.948223446893756,
+      "score_1000": 62.32558517034071,
+      "negative_penalty": 3.3773617234469526,
+      "hard": 29.851273092369482,
+      "ordinary": 94.67000000000004,
+      "tiny_lt40px": 1.5164393939393936,
+      "eye_ap_1000": 0.7039805091226389,
+      "eye_ap_1500": 0.7019570058545461,
+      "negative": {
+        "images": 500,
+        "fp_frames": 38,
+        "eye_fp_frames": 18,
+        "candidates": 74,
+        "fp_rate": 0.076,
+        "eye_fp_rate": 0.036,
+        "candidates_per_100": 14.8,
+        "by_scene": {
+          "branches": {
+            "images": 170,
+            "fp_frames": 23,
+            "eye_fp_frames": 12,
+            "candidates": 48,
+            "fp_rate": 0.13529411764705881,
+            "eye_fp_rate": 0.07058823529411765,
+            "candidates_per_100": 28.235294117647058
+          },
+          "foliage": {
+            "images": 130,
+            "fp_frames": 2,
+            "eye_fp_frames": 0,
+            "candidates": 2,
+            "fp_rate": 0.015384615384615385,
+            "eye_fp_rate": 0.0,
+            "candidates_per_100": 1.5384615384615385
+          },
+          "reeds": {
+            "images": 80,
+            "fp_frames": 6,
+            "eye_fp_frames": 1,
+            "candidates": 12,
+            "fp_rate": 0.075,
+            "eye_fp_rate": 0.0125,
+            "candidates_per_100": 15.0
+          },
+          "water": {
+            "images": 70,
+            "fp_frames": 2,
+            "eye_fp_frames": 1,
+            "candidates": 3,
+            "fp_rate": 0.02857142857142857,
+            "eye_fp_rate": 0.014285714285714285,
+            "candidates_per_100": 4.285714285714286
+          },
+          "rocks": {
+            "images": 50,
+            "fp_frames": 5,
+            "eye_fp_frames": 4,
+            "candidates": 9,
+            "fp_rate": 0.1,
+            "eye_fp_rate": 0.08,
+            "candidates_per_100": 18.0
+          }
+        }
+      },
+      "composite_af_v4": {
+        "protocol": "composite-af-v4",
+        "thresholds": {
+          "eye": 0.6,
+          "head": 0.5,
+          "bird": 0.4
+        },
+        "present_frames": 998,
+        "explicit_empty_frames": 502,
+        "explicit_empty_selected": 38,
+        "outcomes": {
+          "abstain": 252,
+          "pure_outside": 41,
+          "bird": 58,
+          "head": 153,
+          "eye": 478,
+          "correctable_outside": 16,
+          "quiet": 464,
+          "false_eye": 18,
+          "false_bird": 12,
+          "false_head": 8
+        },
+        "score_v4": 58.948223446893756,
+        "extra_penalty": 0.07482264529058118
+      }
+    },
+    "z8_v3_birdnp_hr_full": {
+      "score_1500": 58.684856750828416,
+      "score_1000": 61.97633178177499,
+      "negative_penalty": 3.2914750309465717,
+      "hard": 31.791925940183553,
+      "ordinary": 92.04000000000015,
+      "tiny_lt40px": 4.243712121212121,
+      "eye_ap_1000": 0.5430436710614386,
+      "eye_ap_1500": 0.5418254962868082,
+      "negative": {
+        "images": 500,
+        "fp_frames": 36,
+        "eye_fp_frames": 20,
+        "candidates": 75,
+        "fp_rate": 0.072,
+        "eye_fp_rate": 0.04,
+        "candidates_per_100": 15.0,
+        "by_scene": {
+          "branches": {
+            "images": 170,
+            "fp_frames": 21,
+            "eye_fp_frames": 13,
+            "candidates": 47,
+            "fp_rate": 0.12352941176470589,
+            "eye_fp_rate": 0.07647058823529412,
+            "candidates_per_100": 27.647058823529413
+          },
+          "foliage": {
+            "images": 130,
+            "fp_frames": 2,
+            "eye_fp_frames": 1,
+            "candidates": 3,
+            "fp_rate": 0.015384615384615385,
+            "eye_fp_rate": 0.007692307692307693,
+            "candidates_per_100": 2.3076923076923075
+          },
+          "reeds": {
+            "images": 80,
+            "fp_frames": 6,
+            "eye_fp_frames": 1,
+            "candidates": 13,
+            "fp_rate": 0.075,
+            "eye_fp_rate": 0.0125,
+            "candidates_per_100": 16.25
+          },
+          "water": {
+            "images": 70,
+            "fp_frames": 2,
+            "eye_fp_frames": 1,
+            "candidates": 3,
+            "fp_rate": 0.02857142857142857,
+            "eye_fp_rate": 0.014285714285714285,
+            "candidates_per_100": 4.285714285714286
+          },
+          "rocks": {
+            "images": 50,
+            "fp_frames": 5,
+            "eye_fp_frames": 4,
+            "candidates": 9,
+            "fp_rate": 0.1,
+            "eye_fp_rate": 0.08,
+            "candidates_per_100": 18.0
+          }
+        }
+      },
+      "composite_af_v4": {
+        "protocol": "composite-af-v4",
+        "thresholds": {
+          "eye": 0.6,
+          "head": 0.5,
+          "bird": 0.4
+        },
+        "present_frames": 998,
+        "explicit_empty_frames": 502,
+        "explicit_empty_selected": 36,
+        "outcomes": {
+          "abstain": 254,
+          "pure_outside": 37,
+          "bird": 72,
+          "eye": 428,
+          "head": 196,
+          "correctable_outside": 11,
+          "quiet": 466,
+          "false_eye": 20,
+          "false_bird": 9,
+          "false_head": 7
+        },
+        "score_v4": 58.684856750828416,
+        "extra_penalty": 0.10772841951222346
+      }
+    },
+    "z8_v4": {
+      "score_1500": 58.51323947895778,
+      "score_1000": 64.13079458917835,
+      "negative_penalty": 5.617555110220572,
+      "hard": 31.82235542168673,
+      "ordinary": 96.31000000000004,
+      "tiny_lt40px": 4.330984848484848,
+      "eye_ap_1000": 0.7257316896277226,
+      "eye_ap_1500": 0.7233554761282972,
+      "negative": {
+        "images": 500,
+        "fp_frames": 64,
+        "eye_fp_frames": 24,
+        "candidates": 133,
+        "fp_rate": 0.128,
+        "eye_fp_rate": 0.048,
+        "candidates_per_100": 26.6,
+        "by_scene": {
+          "branches": {
+            "images": 170,
+            "fp_frames": 34,
+            "eye_fp_frames": 16,
+            "candidates": 82,
+            "fp_rate": 0.2,
+            "eye_fp_rate": 0.09411764705882353,
+            "candidates_per_100": 48.23529411764706
+          },
+          "foliage": {
+            "images": 130,
+            "fp_frames": 5,
+            "eye_fp_frames": 0,
+            "candidates": 5,
+            "fp_rate": 0.038461538461538464,
+            "eye_fp_rate": 0.0,
+            "candidates_per_100": 3.8461538461538463
+          },
+          "reeds": {
+            "images": 80,
+            "fp_frames": 9,
+            "eye_fp_frames": 1,
+            "candidates": 17,
+            "fp_rate": 0.1125,
+            "eye_fp_rate": 0.0125,
+            "candidates_per_100": 21.25
+          },
+          "water": {
+            "images": 70,
+            "fp_frames": 8,
+            "eye_fp_frames": 2,
+            "candidates": 12,
+            "fp_rate": 0.11428571428571428,
+            "eye_fp_rate": 0.02857142857142857,
+            "candidates_per_100": 17.142857142857142
+          },
+          "rocks": {
+            "images": 50,
+            "fp_frames": 8,
+            "eye_fp_frames": 5,
+            "candidates": 17,
+            "fp_rate": 0.16,
+            "eye_fp_rate": 0.1,
+            "candidates_per_100": 34.0
+          }
+        }
+      },
+      "composite_af_v4": {
+        "protocol": "composite-af-v4",
+        "thresholds": {
+          "eye": 0.6,
+          "head": 0.5,
+          "bird": 0.4
+        },
+        "present_frames": 998,
+        "explicit_empty_frames": 502,
+        "explicit_empty_selected": 64,
+        "outcomes": {
+          "pure_outside": 63,
+          "abstain": 183,
+          "head": 163,
+          "eye": 492,
+          "bird": 76,
+          "correctable_outside": 21,
+          "quiet": 438,
+          "false_eye": 24,
+          "false_head": 19,
+          "false_bird": 21
+        },
+        "score_v4": 58.51323947895778,
+        "extra_penalty": 0.22924549098196395
+      }
+    },
+    "z8_v4_birdnp_hr_full": {
+      "score_1500": 58.88064678484439,
+      "score_1000": 64.12392744704911,
+      "negative_penalty": 5.243280662204725,
+      "hard": 35.13188673123497,
+      "ordinary": 93.00000000000017,
+      "tiny_lt40px": 6.523769959118337,
+      "eye_ap_1000": 0.5376165556921216,
+      "eye_ap_1500": 0.5361361123704673,
+      "negative": {
+        "images": 500,
+        "fp_frames": 58,
+        "eye_fp_frames": 27,
+        "candidates": 127,
+        "fp_rate": 0.116,
+        "eye_fp_rate": 0.054,
+        "candidates_per_100": 25.4,
+        "by_scene": {
+          "branches": {
+            "images": 170,
+            "fp_frames": 33,
+            "eye_fp_frames": 17,
+            "candidates": 80,
+            "fp_rate": 0.19411764705882353,
+            "eye_fp_rate": 0.1,
+            "candidates_per_100": 47.05882352941177
+          },
+          "foliage": {
+            "images": 130,
+            "fp_frames": 5,
+            "eye_fp_frames": 1,
+            "candidates": 6,
+            "fp_rate": 0.038461538461538464,
+            "eye_fp_rate": 0.007692307692307693,
+            "candidates_per_100": 4.615384615384615
+          },
+          "reeds": {
+            "images": 80,
+            "fp_frames": 7,
+            "eye_fp_frames": 1,
+            "candidates": 14,
+            "fp_rate": 0.0875,
+            "eye_fp_rate": 0.0125,
+            "candidates_per_100": 17.5
+          },
+          "water": {
+            "images": 70,
+            "fp_frames": 7,
+            "eye_fp_frames": 3,
+            "candidates": 12,
+            "fp_rate": 0.1,
+            "eye_fp_rate": 0.04285714285714286,
+            "candidates_per_100": 17.142857142857142
+          },
+          "rocks": {
+            "images": 50,
+            "fp_frames": 6,
+            "eye_fp_frames": 5,
+            "candidates": 15,
+            "fp_rate": 0.12,
+            "eye_fp_rate": 0.1,
+            "candidates_per_100": 30.0
+          }
+        }
+      },
+      "composite_af_v4": {
+        "protocol": "composite-af-v4",
+        "thresholds": {
+          "eye": 0.6,
+          "head": 0.5,
+          "bird": 0.4
+        },
+        "present_frames": 998,
+        "explicit_empty_frames": 502,
+        "explicit_empty_selected": 58,
+        "outcomes": {
+          "pure_outside": 56,
+          "abstain": 186,
+          "eye": 435,
+          "head": 215,
+          "bird": 90,
+          "correctable_outside": 16,
+          "quiet": 444,
+          "false_eye": 27,
+          "false_head": 16,
+          "false_bird": 15
+        },
+        "score_v4": 58.88064678484439,
+        "extra_penalty": 0.28267986846213083
+      }
+    }
+  }
+}

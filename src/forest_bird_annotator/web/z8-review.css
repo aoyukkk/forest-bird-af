@@ -5,3 +5,29 @@
 
 .reference-viewer{max-height:52dvh;overflow:auto;background:#090e13;border:1px solid var(--line);border-radius:6px}.reference-viewer img{display:block;max-width:100%;height:auto;margin:auto}.reference-consulted{display:flex;gap:8px;align-items:center;margin-top:14px;min-height:44px}#saveState{max-width:260px}#queue .muted{padding:8px}
 .dedupe-groups{margin-top:16px}.dedupe-groups details{border-top:1px solid var(--line);padding:8px 0}.dedupe-groups summary{cursor:pointer;overflow-wrap:anywhere}.dedupe-thumbnails{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:8px;margin:10px 0}.dedupe-thumbnails img{width:100%;image-rendering:pixelated}.dedupe-thumbnails button{width:100%;white-space:normal;font-size:12px}#duplicateRepresentative{width:190px}
+
+/* Keep advanced controls available at the normal URL, without cluttering the quick editor. */
+body.simple main{grid-template-columns:155px minmax(0,1fr);min-height:0}
+body.simple header{min-height:55px;padding:8px 14px;gap:10px}
+body.simple .brand small,body.simple header .actor,body.simple #language,body.simple #help,
+body.simple #dedupeManage,body.simple #dedupe,body.simple #dedupeUndo,
+body.simple #dedupeQuick,body.simple #dedupeUndoQuick,body.simple #filter,
+body.simple .properties,body.simple #mobileNav [data-panel=properties],
+body.simple #imageMeta,body.simple #decisionPreview,body.simple #coordinates,
+body.simple .viewbar label:has(#continuous),body.simple .viewbar label:has(#showBaseline),
+body.simple [data-tool=pan],body.simple [data-tool=eye_box],body.simple [data-tool=uncertain],
+body.simple #redo{display:none}
+body.simple .work{padding:10px 14px}
+body.simple .title-row{margin-bottom:6px}
+body.simple .toolbar,body.simple .viewbar{padding:5px 0}
+body.simple #stage{height:clamp(240px,calc(100dvh - 250px),1050px)}
+body.simple .bottom{margin-top:5px;padding:6px;background:var(--bg)}
+body.simple .bottom .actions{margin-top:0}
+body.simple #moreTools,body.simple #standbyQueue,body.simple #qaQueue{color:var(--muted);font-size:12px;white-space:nowrap}
+body.simple #qaNote{padding:6px 10px;margin-bottom:5px}
+body.simple.qa #stage{height:clamp(215px,calc(100dvh - 288px),1050px)}
+@media(max-width:700px){
+  body.simple #stage{height:clamp(210px,42dvh,480px)}
+  body.simple .work{padding:7px 10px}
+  body.simple .bottom .actions{margin:0}
+}

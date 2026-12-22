@@ -79,7 +79,29 @@ def create_server(workspace, port=8765):
                         else:dedupe.decide(store,body)
                         return self.send(dedupe.view(store))
                 if method=='GET' and path=='/api/z8-review/dataset':
-                    return self.send({'images':z8_review.dataset(store)})
+                    rows = z8_review.dataset(store)
+                    result = {'images': rows}
+                    if query.get('view') == ['simple']:
+                        path = store.root / 'simple-queue.json'
+                        if path.is_file():
+                            config = json.loads(path.read_text(encoding='utf-8'))
+                            ids = config['standby_image_ids']
+                            if not isinstance(ids, list) or any(not isinstance(i, str) for i in ids):
+                                raise Problem('Invalid simple queue configuration', 500)
+                            standby = set(ids)
+                            result['standby_image_ids'] = [row['image_id'] for row in rows if row['image_id'] in standby]
+                            qa = config.get('qa_reviews', {})
+                            if not isinstance(qa, dict) or any(
+                                not isinstance(item, dict) or type(item.get('revision')) is not int
+                                or item['revision'] < 0 or item.get('kind') not in ('fix', 'check')
+                                or not isinstance(item.get('note'), str)
+                                for item in qa.values()
+                            ):
+                                raise Problem('Invalid QA queue configuration', 500)
+                            if qa:
+                                result['qa_reviews'] = {row['image_id']: qa[row['image_id']] for row in rows
+                                                        if row['image_id'] in qa and row['image_id'] not in standby}
+                    return self.send(result)
                 if method=='GET' and path=='/api/z8-review/schema':
                     return self.send(z8_review.describe())
                 if method=='GET' and path=='/api/z8-review/export':
