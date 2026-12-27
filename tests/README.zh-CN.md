@@ -17,6 +17,8 @@ python -m unittest discover -s tests -p "test_*.py"
 | `test_confirmed_export.py` | 人工确认标注导出的契约 |
 | `test_remote_annotator.py` | 远程访问与口令网关 |
 | `test_z8_probe_labels.py` | 原生查表与候选适配 |
+| `test_benchmark_1500_v2_hq.py` | 品牌中立 Benchmark 1500 v2-HQ 校验锁与 `hierarchical-af-ap-v1` |
+| `test_video_af_v1_2.py` | Video-AF v1.2 18 项防刷分测试、Open 248 校验锁与 80/20 综合总分一致性 |
 
 发布相关测试只依赖标准库，不需要原厂包或 CUDA。
 

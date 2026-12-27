@@ -55,7 +55,14 @@ The public substitute is the slimmed label file described in
 [reviewed labels](../../data/annotations-2026-10-25/docs/README.md); its `removed_fields` list
 states exactly what was dropped.
 
-## 5. Conclusions that are not made
+## 5. Video-AF Private Holdout Split & Cross-Brand Video Predictions
+
+| Artifact | Why it is withheld |
+|---|---|
+| `FlowBird-Expand-v3` `Private` holdout split | Preserved unaccessed for blind future validation; only the `Open 248` split and its audited GT are published via Release `video-af-v1.2-open248` |
+| Cross-brand vendor firmware video runners & compiled DLLs | Bound to vendor binaries/firmware assets; only published metrics, hashes, and Nikon stock coordinate predictions (`z8_stock_frame24.jsonl`) are distributed |
+
+## 6. Conclusions that are not made
 
 These paths have code or partial evidence but no publishable conclusion, so they
 appear in no performance claim:

@@ -1,0 +1,78 @@
+{
+  "benchmark": "video-af-v1.2-open248",
+  "protocol_id": "video-af-v1.2",
+  "composite_formula": "0.80 * BM1500_v2_HQ_v4 + 0.20 * Video_AF_v1_2_VGU_Standard",
+  "release_tag": "video-af-v1.2-open248",
+  "release_url": "https://github.com/aoyukkk/forest-bird-af/releases/tag/video-af-v1.2-open248",
+  "private_set_accessed": false,
+  "inventory": {
+    "clips": 248,
+    "total_frames": 47616,
+    "fps": 24,
+    "scenarios": 16,
+    "score_plane": [
+      384,
+      256
+    ],
+    "human_reviewed_clips": 38,
+    "ai_curated_clips": 210,
+    "defocus_clips_audited": 17,
+    "defocus_frames_E_to_H_unknown": 1454,
+    "headturn_boundary_H_marked_unknown": 97
+  },
+  "open248_gt_sha256": {
+    "clips": "ae4d2381313a5f1a197061613679b23ad74ce6241dc16e3ea943f7a9d55ef6e5",
+    "frames": "4160874f00ee58bebda7268b0a2ac5d0784449632be51451bef8dba5aa3e9709",
+    "events": "171240bf72e6d1a22132eef9de5f83a37219acbe5e0394fbd64f3f6941eea28a",
+    "z8_stock_frame24_pred": "35fb54938da7302bb521ea4dec2230910f5a1d5e43ad42003eab2e962527aced"
+  },
+  "git_files_sha256": {
+    "scripts/tools/video_af_v1_2.py": "5a5d7c6223ba92991ae3e02ffe49b1bdbb21580fa37a77e55baa4f45f7231f54",
+    "benchmark/video-af-v1.2/protocol-v1.2.json": "fbf746a51af7df606091202ada7cb47cc78d06b589c426329b3578fd068611ed",
+    "benchmark/video-af-v1.2/open248-clips.jsonl": "ae4d2381313a5f1a197061613679b23ad74ce6241dc16e3ea943f7a9d55ef6e5",
+    "benchmark/video-af-v1.2/open248-events.jsonl": "171240bf72e6d1a22132eef9de5f83a37219acbe5e0394fbd64f3f6941eea28a",
+    "benchmark/video-af-v1.2/open248-audit-manifest.json": "01216dcc4ad7ac9945ca6c579e1ab05874bd76baff5df90a6a7d8c077df3f854",
+    "benchmark/video-af-v1.2/open248-leaderboard-v1.2.json": "a5c4580e9c7740e1164e898b5a8a7f33f8ffb626a3bfa21781a525094becae3f",
+    "benchmark/video-af-v1.2/static-video-composite-80-20.json": "63cb9e09c629f64c307a2331331e59a2944ff7556d024c6c3b4fbba5da9369e2",
+    "docs/figures/figure-video-af-v1.2-split-tracks.png": "a4c1d7bb5076de2ce5a4333c4a566e5c89bbc6a39f0a8e97a16246ba407bc6a9",
+    "docs/figures/figure-static-video-composite-80-20.png": "a53df344f0e0b25f67dcf696a22661f987bcc9e3448434b4a89feda8eb93f7b6"
+  },
+  "release_assets": [
+    {
+      "file": "video-af-v1.2-open248-gt.zip",
+      "bytes": 4557260,
+      "sha256": "4c54f9aaf7e8859204c8734e65164dc4bdd4e0d985d2e87ffb5d95f7f66227b4",
+      "url": "https://github.com/aoyukkk/forest-bird-af/releases/download/video-af-v1.2-open248/video-af-v1.2-open248-gt.zip"
+    },
+    {
+      "file": "video-af-v1.2-open248-videos-part01-of02.zip",
+      "bytes": 664969223,
+      "sha256": "e68ac781e6e7a3eefe1da3c6ac97e99a39197c86d489b327283cee4bc12c12d4",
+      "url": "https://github.com/aoyukkk/forest-bird-af/releases/download/video-af-v1.2-open248/video-af-v1.2-open248-videos-part01-of02.zip"
+    },
+    {
+      "file": "video-af-v1.2-open248-videos-part02-of02.zip",
+      "bytes": 668060262,
+      "sha256": "aad5dd16775f37db1170d6152bbd65920c0fd6bd055359a3a2e9de441e639f9d",
+      "url": "https://github.com/aoyukkk/forest-bird-af/releases/download/video-af-v1.2-open248/video-af-v1.2-open248-videos-part02-of02.zip"
+    },
+    {
+      "file": "video-af-v1.2-open248-contact-sheets.zip",
+      "bytes": 141843433,
+      "sha256": "1599f555ecf75191fac02477958993469412e462832356c8b47a138327462740",
+      "url": "https://github.com/aoyukkk/forest-bird-af/releases/download/video-af-v1.2-open248/video-af-v1.2-open248-contact-sheets.zip"
+    },
+    {
+      "file": "video-af-v1.2-open248-z8-stock-baseline.zip",
+      "bytes": 851867,
+      "sha256": "50e8edf78ae84fed66309d86d1b6c2052c54388daca2d43708fb082de6e640f0",
+      "url": "https://github.com/aoyukkk/forest-bird-af/releases/download/video-af-v1.2-open248/video-af-v1.2-open248-z8-stock-baseline.zip"
+    },
+    {
+      "file": "SHA256SUMS.txt",
+      "bytes": 539,
+      "sha256": "81b85e4e9397d2c70ed2a6c97d7d1503c6143ffdf454a6051f085fa744f7f44e",
+      "url": "https://github.com/aoyukkk/forest-bird-af/releases/download/video-af-v1.2-open248/SHA256SUMS.txt"
+    }
+  ]
+}

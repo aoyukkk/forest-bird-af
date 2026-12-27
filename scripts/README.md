@@ -58,6 +58,8 @@ The independent YOLO26 parts scripts (`prepare_public_community.py`,
 
 | Script | Purpose |
 |---|---|
+| [`forest_bird_video_af_v1_2.py`](../benchmark/video-af-v1.2/README.md) | Video-AF v1.2 (Open 248) verifier, scorer, split-track leaderboard & 80/20 Static+Video composite CLI |
+| `video_af_v1_2.py` | Pure-stdlib Video-AF v1.2 reference scoring engine (`VGU-Std`, `VGU-Prec`, `Eye-VGU`, continuity, jitter, events, bootstrap) |
 | [`forest_bird_benchmark_1500_v2_hq.py`](../benchmark/1500-v2-hq/README.md) | Brand-neutral Benchmark 1500 v2-HQ verifier, dual-protocol scorer (`composite-af-v4` + `hierarchical-af-ap-v1`) & 8-way replay |
 | `hierarchical_af_ap_v1.py` | Pure-stdlib zero-hyperparameter 3-Tier Hierarchical Camera-AF AP (`Eye AP`, `Head+ AP`, `Mask Bird+ AP`) & RLE mask codec |
 | [`forest_bird_benchmark_1500.py`](../benchmark/1500/README.md) | Composite AF, negative FP rates, Eye AP and 8-way leaderboard replay |

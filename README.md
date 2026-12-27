@@ -2,7 +2,11 @@
 
 **English** | [简体中文](README.zh-CN.md)
 
-**[Forest Bird Benchmark 1500 v2-HQ](benchmark/1500-v2-hq/README.md) is available (Brand-Neutral Re-Annotation + Zero-Hyperparameter 3-Tier AF AP).** Replaces Z8-biased bird/head boxes with `Qwen3-VL-32B` + `SAM 2.1` pixel-exact RLE bird masks + `Molmo3-8B` eye cross-checks + **415 human verifications** (`1,027` birds / `1,024` masks / `1,002` heads / `813` eyes) and introduces **`hierarchical-af-ap-v1`** (`Eye AP` / `Head+ AP` / `Mask Bird+ AP`). Frozen [Benchmark 1500 v1](benchmark/1500/README.md) inputs, locks and scores remain unchanged.
+**[Video-AF v1.2 (Open 248) & 80/20 Static+Video Composite](benchmark/video-af-v1.2/README.md) is available.** Adds 248 continuous 24 fps synthetic test videos (`47,616` frames · `16` scenarios · model-blind audited GT), the pure-stdlib **`video-af-v1.2`** scoring engine (strict `Frame-24` vs `Online-24` split tracks, `VGU-Standard` / `VGU-Precision` / `Eye-VGU`, exact decomposition, continuity & motion-compensated jitter), and the **`80%` Static (`BM1500 v2-HQ`) + `20%` Video (`Video-AF v1.2`)** cross-brand composite total score.
+
+[Video-AF v1.2 Overview & Release Downloads](benchmark/video-af-v1.2/README.md) · [80/20 Composite JSON](benchmark/video-af-v1.2/static-video-composite-80-20.json) · [Open 248 Leaderboard JSON](benchmark/video-af-v1.2/open248-leaderboard-v1.2.json) · [Video-AF v1.2 Engine](scripts/tools/video_af_v1_2.py)
+
+**[Forest Bird Benchmark 1500 v2-HQ](benchmark/1500-v2-hq/README.md)** (Static Brand-Neutral Re-Annotation + Zero-Hyperparameter 3-Tier AF AP) replaces Z8-biased bird/head boxes with `Qwen3-VL-32B` + `SAM 2.1` pixel-exact RLE bird masks + `Molmo3-8B` eye cross-checks + **415 human verifications** (`1,027` birds / `1,024` masks / `1,002` heads / `813` eyes) and **`hierarchical-af-ap-v1`** (`Eye AP` / `Head+ AP` / `Mask Bird+ AP`). Frozen [Benchmark 1500 v1](benchmark/1500/README.md) inputs, locks and scores remain unchanged.
 
 [v2-HQ Protocol, Cross-Brand Results & CLI](benchmark/1500-v2-hq/README.md) · [v2-HQ Replay Leaderboard](benchmark/1500-v2-hq/leaderboard-v2-hq.json) · [Cross-Brand Summary](benchmark/1500-v2-hq/cross-brand-summary-v2-hq.json) · [Hierarchical AF AP Code](scripts/tools/hierarchical_af_ap_v1.py)
 
@@ -12,12 +16,13 @@
 
 The ordinary and negative cohorts publish annotations, input hashes and Nikon predictions, not images or model inputs without redistribution clearance. Historical dataset splits and scores are unchanged. Early exploratory training and pilot logs were archived out of the repository to keep this tree focused on the dataset and benchmark.
 
-Updated: **2026-12-23**.
+Updated: **2026-12-27**.
 
 ## Start here
 
 | I want to… | Open |
 |---|---|
+| Score a model on continuous video (`Video-AF v1.2` Open 248) or compute the 80/20 Static+Video total | [Video-AF v1.2 & 80/20 Composite](benchmark/video-af-v1.2/README.md) |
 | Score a model on brand-neutral Benchmark 1500 v2-HQ (`composite-af-v4` + `hierarchical-af-ap-v1`) | [Benchmark 1500 v2-HQ](benchmark/1500-v2-hq/README.md) |
 | Score a model on frozen Benchmark 1500 v1 including background penalties | [Protocol, leaderboard and CLI](benchmark/1500/README.md) |
 | Compare a new model on Benchmark 1000 (`composite-af-v3` + `eye-ap-v1`) | [Benchmark 1000](benchmark/1000/README.md) · [Benchmark 500 Hard](benchmark/500/README.md) |
@@ -31,6 +36,7 @@ Updated: **2026-12-23**.
 
 | Artifact | Current state |
 |---|---|
+| Video-AF v1.2 (Open 248) & 80/20 Composite | `248` 720p 24 fps clips (`47,616` frames, `16` scenarios, blind-audited GT) via Release [`video-af-v1.2-open248`](https://github.com/aoyukkk/forest-bird-af/releases/tag/video-af-v1.2-open248) + pure-stdlib `video-af-v1.2` scorer + 80/20 cross-brand total (`Private` split withheld) |
 | Benchmark 1500 v2-HQ | Brand-neutral re-annotated labels (`1,027` birds, `1,024` SAM 2.1 RLE masks, `1,002` heads, `813` eyes) + zero-hyperparam `hierarchical-af-ap-v1` + `composite-af-v4` |
 | Benchmark 1500 v1 | 1,500 frozen inputs, negative FP and eye FP rates, 8 replayable results |
 | Benchmark 1000 | 1,000 frozen images (500 Hard + 500 Ordinary), scored via `composite-af-v3` and `eye-ap-v1` (bird-eye AP / PR) |
@@ -70,6 +76,8 @@ cd forest-bird-af
 python scripts/tools/verify_annotations.py
 python scripts/tools/verify_links.py
 python scripts/tools/verify_repo.py
+python scripts/tools/forest_bird_video_af_v1_2.py verify
+python scripts/tools/forest_bird_video_af_v1_2.py leaderboard
 python scripts/tools/forest_bird_benchmark_1500_v2_hq.py verify
 python scripts/tools/forest_bird_benchmark_1500_v2_hq.py leaderboard
 python scripts/tools/forest_bird_benchmark_1500.py leaderboard
@@ -84,7 +92,7 @@ Firmware, original/modified vendor weights, feature caches and the production da
 
 | Directory | Purpose |
 |---|---|
-| [benchmark/](benchmark/1500/README.md) | Benchmark 1500 / 1000 / 500 / v1 frozen cohorts, protocols and baselines |
+| [benchmark/](benchmark/video-af-v1.2/README.md) | Video-AF v1.2 (Open 248) + 80/20 Composite and Benchmark 1500 v2-HQ / 1500 / 1000 / 500 / v1 |
 | [data/](data/README.md) | Downloads, stable IDs, labels, curation and splits |
 | [scripts/](scripts/README.md) | Benchmark scoring, dataset pipeline, annotator, publishing and checks |
 | [src/forest_bird_annotator/](src/forest_bird_annotator/README.md) | Annotation service and browser UI |

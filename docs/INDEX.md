@@ -10,6 +10,8 @@ the entry point.
 | I want to… | Entry |
 |---|---|
 | know what the project is and where it stands | [Root README](../README.md) |
+| score a model on continuous video (`Video-AF v1.2` Open 248) or 80/20 Static+Video total | [Video-AF v1.2](../benchmark/video-af-v1.2/README.md) |
+| score a model on brand-neutral Benchmark 1500 v2-HQ (`composite-af-v4` + `hierarchical-af-ap-v1`) | [Benchmark 1500 v2-HQ](../benchmark/1500-v2-hq/README.md) |
 | score a model on Benchmark 1000 (`composite-af-v3` + `eye-ap-v1`) | [Benchmark 1000](../benchmark/1000/README.md) |
 | use the human-confirmed labels | [Confirmed labels](../data/annotations-2026-10-25/confirmed/README.md) |
 | install and use the annotation tool | [Toolchain](../data/annotations-2026-10-25/docs/TOOLCHAIN.md) · [Tools](tools/README.md) |
@@ -34,7 +36,7 @@ the entry point.
 
 | Folder | Content | Index |
 |---|---|---|
-| `benchmark/` | Benchmark 1000 / 500 / v1 frozen cohorts, protocols and baselines | [benchmark](../benchmark/1000/README.md) |
+| `benchmark/` | Video-AF v1.2 (Open 248) + 80/20 Composite and Benchmark 1500 v2-HQ / 1500 / 1000 / 500 / v1 | [benchmark](../benchmark/video-af-v1.2/README.md) |
 | `data/` | Register, batch manifests, published labels | [data](../data/README.md) |
 | `src/forest_bird_annotator/` | Annotation service and front end | [src](../src/forest_bird_annotator/README.md) |
 | `scripts/` | Benchmark scoring, pipeline, annotator, publishing and checks | [scripts](../scripts/README.md) |
