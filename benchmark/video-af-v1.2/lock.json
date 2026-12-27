@@ -31,17 +31,17 @@
     "benchmark/video-af-v1.2/protocol-v1.2.json": "fbf746a51af7df606091202ada7cb47cc78d06b589c426329b3578fd068611ed",
     "benchmark/video-af-v1.2/open248-clips.jsonl": "ae4d2381313a5f1a197061613679b23ad74ce6241dc16e3ea943f7a9d55ef6e5",
     "benchmark/video-af-v1.2/open248-events.jsonl": "171240bf72e6d1a22132eef9de5f83a37219acbe5e0394fbd64f3f6941eea28a",
-    "benchmark/video-af-v1.2/open248-audit-manifest.json": "01216dcc4ad7ac9945ca6c579e1ab05874bd76baff5df90a6a7d8c077df3f854",
-    "benchmark/video-af-v1.2/open248-leaderboard-v1.2.json": "a5c4580e9c7740e1164e898b5a8a7f33f8ffb626a3bfa21781a525094becae3f",
-    "benchmark/video-af-v1.2/static-video-composite-80-20.json": "63cb9e09c629f64c307a2331331e59a2944ff7556d024c6c3b4fbba5da9369e2",
+    "benchmark/video-af-v1.2/open248-audit-manifest.json": "9c5fa2b8b12403fc5a2935190c79278d1483d51af383dccb5fb6861a454a5731",
+    "benchmark/video-af-v1.2/open248-leaderboard-v1.2.json": "605f00396c01b512dc51c4387c78bb9b22175d2cb9776123adca75bf31f33b97",
+    "benchmark/video-af-v1.2/static-video-composite-80-20.json": "1fa32a21ef7e3f7fdfc0c25989c8740d3a0441dc141904feeb7826697039afd8",
     "docs/figures/figure-video-af-v1.2-split-tracks.png": "a4c1d7bb5076de2ce5a4333c4a566e5c89bbc6a39f0a8e97a16246ba407bc6a9",
     "docs/figures/figure-static-video-composite-80-20.png": "a53df344f0e0b25f67dcf696a22661f987bcc9e3448434b4a89feda8eb93f7b6"
   },
   "release_assets": [
     {
       "file": "video-af-v1.2-open248-gt.zip",
-      "bytes": 4557260,
-      "sha256": "4c54f9aaf7e8859204c8734e65164dc4bdd4e0d985d2e87ffb5d95f7f66227b4",
+      "bytes": 4557255,
+      "sha256": "61303b00eeb9a9b345fe0457fc506e282231abde6651117fd050b025b9ee5225",
       "url": "https://github.com/aoyukkk/forest-bird-af/releases/download/video-af-v1.2-open248/video-af-v1.2-open248-gt.zip"
     },
     {
@@ -70,8 +70,8 @@
     },
     {
       "file": "SHA256SUMS.txt",
-      "bytes": 539,
-      "sha256": "81b85e4e9397d2c70ed2a6c97d7d1503c6143ffdf454a6051f085fa744f7f44e",
+      "bytes": 534,
+      "sha256": "8cf99951c36091041e6a7a6487108e3894506433c2b4c03cc01b48ac0a47d4d8",
       "url": "https://github.com/aoyukkk/forest-bird-af/releases/download/video-af-v1.2-open248/SHA256SUMS.txt"
     }
   ]
