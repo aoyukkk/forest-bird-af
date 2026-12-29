@@ -1,0 +1,13 @@
+# Optional dependencies for running the brand-neutral tri-model static & Video-AF v4.2
+# annotation pipelines and interactive SVG/Video review workbenches.
+# Core benchmark verification and scoring remain pure Python 3.11+ standard library.
+torch>=2.5.0
+transformers>=5.26.0
+accelerate>=1.0.0
+qwen-vl-utils>=0.0.10
+einops>=0.8.0
+bitsandbytes>=0.45.0; platform_system != "Darwin"
+pillow>=10.0.0
+numpy>=1.26.0
+opencv-python>=4.9.0
+scipy>=1.11.0

@@ -4,7 +4,7 @@
 
 **Benchmark 1500 v2-HQ** 在完全保留 [Benchmark 1500](../1500/README.zh-CN.md) 冻结的 1,500 张输入（500 难例 + 500 常规 + 500 空景）与所有历史 `v1` 标注/基线的前提下，对 1,000 张有鸟图像完成了**品牌中立高精度重标**（`SAM 2.1` 像素级全鸟掩码 + `Qwen3-VL-32B` 全鸟上下文紧凑头框 + `Molmo3-8B` 原生亚像素眼点交叉核验 + **415 次人工复核**），并引入零超参 **`hierarchical-af-ap-v1`** 三级层级相机 AF AP 指标。
 
-[评分脚本](../../scripts/tools/forest_bird_benchmark_1500_v2_hq.py) · [三级层级 AF AP 算法](../../scripts/tools/hierarchical_af_ap_v1.py) · [8 组复算榜单 JSON](leaderboard-v2-hq.json) · [跨品牌汇总 JSON](cross-brand-summary-v2-hq.json) · [SHA-256 锁定清单](lock.json)
+[评分脚本](../../scripts/tools/forest_bird_benchmark_1500_v2_hq.py) · [三级层级 AF AP 算法](../../scripts/tools/hierarchical_af_ap_v1.py) · [多模型标注源码](../../src/brand_neutral_annotator/README.zh-CN.md) · [8 组复算榜单 JSON](leaderboard-v2-hq.json) · [跨品牌汇总 JSON](cross-brand-summary-v2-hq.json) · [SHA-256 锁定清单](lock.json)
 
 ## 为什么要做 v2-HQ 与 `hierarchical-af-ap-v1`？
 

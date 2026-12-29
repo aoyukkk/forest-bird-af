@@ -4,7 +4,7 @@
 
 **Video-AF v1.2** evaluates continuous 24 fps bird-AF guidance utility, temporal continuity, re-acquisition latency, and empty-scene restraint on the **Open 248** synthetic video test set (`248` clips · `47,616` frames · `16` scenarios · model-blind audited GT), and pairs with [Benchmark 1500 v2-HQ](../1500-v2-hq/README.md) under the **`80%` Static + `20%` Video** cross-brand composite score.
 
-[Protocol Specification](SPEC.md) · [Protocol JSON](protocol-v1.2.json) · [Scoring Engine](../../scripts/tools/video_af_v1_2.py) · [CLI Tool](../../scripts/tools/forest_bird_video_af_v1_2.py) · [Open 248 Leaderboard JSON](open248-leaderboard-v1.2.json) · [80/20 Composite JSON](static-video-composite-80-20.json) · [Lock & Checksums](lock.json)
+[Protocol Specification](SPEC.md) · [Protocol JSON](protocol-v1.2.json) · [Scoring Engine](../../scripts/tools/video_af_v1_2.py) · [CLI Tool](../../scripts/tools/forest_bird_video_af_v1_2.py) · [Video-AF v4.2 Annotation Pipeline & Studio v2](../../src/brand_neutral_annotator/README.md) · [Open 248 Leaderboard JSON](open248-leaderboard-v1.2.json) · [80/20 Composite JSON](static-video-composite-80-20.json) · [Lock & Checksums](lock.json)
 
 > **Scope & Honesty Boundaries**:
 > 1. **Synthetic mid-to-large bird domain**: Open 248 (`FlowBird-Expand-v3`, 720p, 8 s @ 24 fps) consists of 95.0% bird-present frames with bird area `≥3%` and 81.0% with head diagonal `≥40 px`. It complements the real-photo small-bird/occlusion difficulty of Benchmark 1500 v2-HQ, and **must not** be interpreted as real-world distant small-bird or in-camera 30/60 Hz closed-loop AF hit rate.

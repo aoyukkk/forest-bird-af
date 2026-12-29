@@ -4,7 +4,7 @@
 
 **Benchmark 1500 v2-HQ** upgrades the 1,000 positive-cohort annotations of [Benchmark 1500](../1500/README.md) with **brand-neutral full-bird silhouettes (SAM 2.1 RLE masks), tight non-bloated full-bird-context head boxes, and tri-model + human-verified eyes**, while leaving all frozen `v1` inputs, negatives, locks and historical scores untouched.
 
-[Scoring CLI](../../scripts/tools/forest_bird_benchmark_1500_v2_hq.py) · [Hierarchical 3-Tier AF AP](../../scripts/tools/hierarchical_af_ap_v1.py) · [Replay Leaderboard JSON](leaderboard-v2-hq.json) · [Cross-Brand Summary JSON](cross-brand-summary-v2-hq.json) · [Lock & Checksums](lock.json)
+[Scoring CLI](../../scripts/tools/forest_bird_benchmark_1500_v2_hq.py) · [Hierarchical 3-Tier AF AP](../../scripts/tools/hierarchical_af_ap_v1.py) · [Annotation Pipeline Code](../../src/brand_neutral_annotator/README.md) · [Replay Leaderboard JSON](leaderboard-v2-hq.json) · [Cross-Brand Summary JSON](cross-brand-summary-v2-hq.json) · [Lock & Checksums](lock.json)
 
 ## Why v2-HQ & `hierarchical-af-ap-v1`?
 

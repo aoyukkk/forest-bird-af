@@ -4,7 +4,7 @@
 
 **Video-AF v1.2** 在 **Open 248** 合成视频测试集（`248` 条视频 · `47,616` 帧 · `16` 类挑战场景 · 模型盲审 GT）上评估连续 24 fps 视频鸟类 AF 引导净效用、时序连续性、重捕延迟与无鸟克制能力，并与 [Benchmark 1500 v2-HQ](../1500-v2-hq/README.zh-CN.md) 按 **`80%` 静态 + `20%` 视频** 构成跨品牌综合总分。
 
-[协议规范](SPEC.zh-CN.md) · [协议参数 JSON](protocol-v1.2.json) · [核心评分引擎](../../scripts/tools/video_af_v1_2.py) · [命令行工具](../../scripts/tools/forest_bird_video_af_v1_2.py) · [Open 248 榜单 JSON](open248-leaderboard-v1.2.json) · [80/20 综合总分 JSON](static-video-composite-80-20.json) · [校验锁与哈希](lock.json)
+[协议规范](SPEC.zh-CN.md) · [协议参数 JSON](protocol-v1.2.json) · [核心评分引擎](../../scripts/tools/video_af_v1_2.py) · [命令行工具](../../scripts/tools/forest_bird_video_af_v1_2.py) · [Video-AF v4.2 标注源码与复核台](../../src/brand_neutral_annotator/README.zh-CN.md) · [Open 248 榜单 JSON](open248-leaderboard-v1.2.json) · [80/20 综合总分 JSON](static-video-composite-80-20.json) · [校验锁与哈希](lock.json)
 
 > **适用范围与诚实边界**：
 > 1. **合成中大鸟域边界**：Open 248（`FlowBird-Expand-v3`，720p，8 秒 @ 24 fps）中 95.0% 目标帧鸟面积 `≥3%`、81.0% 鸟头对角线 `≥40 px`，与静态 Benchmark 1500 v2-HQ 的实拍远距小鸟/密集枝叶遮挡形成互补；**不得**等同于真实野外远距小鸟或真机 30/60 Hz 相位+镜头闭环实拍合焦成功率。

@@ -2,6 +2,7 @@
 
 [简体中文](README.zh-CN.md) | **English**
 
+- [Brand-neutral multi-model annotation architecture (Static + Video-AF v4.2)](brand-neutral-annotation-architecture.md)
 - [Local annotation tool: launch, draw, export](annotator.md)
 - [Z8-assisted human review: confirm or correct vendor boxes](z8-review.md)
 - [Remote collaborative access](remote-review.md)

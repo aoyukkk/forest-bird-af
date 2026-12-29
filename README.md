@@ -16,7 +16,9 @@
 
 The ordinary and negative cohorts publish annotations, input hashes and Nikon predictions, not images or model inputs without redistribution clearance. Historical dataset splits and scores are unchanged. Early exploratory training and pilot logs were archived out of the repository to keep this tree focused on the dataset and benchmark.
 
-Updated: **2026-12-27**.
+Updated: **2026-12-29**.
+
+**[Brand-Neutral Multi-Model Annotation Architecture (Static + Video-AF v4.2)](docs/tools/brand-neutral-annotation-architecture.md)** is now open-sourced in [`src/brand_neutral_annotator/`](src/brand_neutral_annotator/README.md): full tri-model static pipeline (`Qwen3-VL-32B/8B` + blind `2×2` tile recall + `1.65×` anti-decoy/head-occlusion refine + `SAM 2.1 Large` + `Molmo3-8B` eye cross-check + 3-panel visual audit & verdict fusion), Video-AF v4.2 temporal anti-drift engine (`SAM 2.1` + `CoTracker3` + local TTA recheck), and interactive SVG / Video-AF Studio v2 review workbenches.
 
 ## Start here
 
@@ -29,6 +31,7 @@ Updated: **2026-12-27**.
 | Reuse the historical test split and metrics | [Historical protocol](benchmark/v1/README.md) · [80-image Nikon test scores](benchmark/v1/firmware-test.json) |
 | Download photographs or exact 384×256 inputs | [Image downloads](data/README.md#image-downloads) |
 | Use the complete confirmed labels | [Labels and formats](data/annotations-2026-10-25/README.md) |
+| Run the brand-neutral tri-model annotation pipeline (static or Video-AF v4.2) | [Annotation Architecture](docs/tools/brand-neutral-annotation-architecture.md) · [`src/brand_neutral_annotator/`](src/brand_neutral_annotator/README.md) |
 | Review or correct annotations | [Local review tool](docs/tools/z8-review.md) |
 | Check dataset spec, validation or scripts | [Documentation](docs/INDEX.md) · [Scripts](scripts/README.md) |
 
@@ -95,6 +98,7 @@ Firmware, original/modified vendor weights, feature caches and the production da
 | [benchmark/](benchmark/video-af-v1.2/README.md) | Video-AF v1.2 (Open 248) + 80/20 Composite and Benchmark 1500 v2-HQ / 1500 / 1000 / 500 / v1 |
 | [data/](data/README.md) | Downloads, stable IDs, labels, curation and splits |
 | [scripts/](scripts/README.md) | Benchmark scoring, dataset pipeline, annotator, publishing and checks |
+| [src/brand_neutral_annotator/](src/brand_neutral_annotator/README.md) | Brand-neutral tri-model static pipeline, 3-panel audit/verdict tools, Video-AF v4.2 engine & Studio v2 |
 | [src/forest_bird_annotator/](src/forest_bird_annotator/README.md) | Annotation service and browser UI |
 | [docs/](docs/INDEX.md) | Dataset protocol, tools, workflow and validation notes |
 | [experiments/](experiments/README.md) | Prelabel batch validation and runtime locks |

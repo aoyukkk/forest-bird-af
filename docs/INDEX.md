@@ -14,6 +14,7 @@ the entry point.
 | score a model on brand-neutral Benchmark 1500 v2-HQ (`composite-af-v4` + `hierarchical-af-ap-v1`) | [Benchmark 1500 v2-HQ](../benchmark/1500-v2-hq/README.md) |
 | score a model on Benchmark 1000 (`composite-af-v3` + `eye-ap-v1`) | [Benchmark 1000](../benchmark/1000/README.md) |
 | use the human-confirmed labels | [Confirmed labels](../data/annotations-2026-10-25/confirmed/README.md) |
+| run the brand-neutral tri-model static & Video-AF v4.2 annotation pipelines | [Brand-Neutral Annotation Architecture](tools/brand-neutral-annotation-architecture.md) · [Package](../src/brand_neutral_annotator/README.md) |
 | install and use the annotation tool | [Toolchain](../data/annotations-2026-10-25/docs/TOOLCHAIN.md) · [Tools](tools/README.md) |
 | know the rules for data, IDs and fields | [Protocol](protocol/README.md) |
 | check prelabel model identity and GPU parity | [Reports](reports/README.md) |
@@ -38,6 +39,7 @@ the entry point.
 |---|---|---|
 | `benchmark/` | Video-AF v1.2 (Open 248) + 80/20 Composite and Benchmark 1500 v2-HQ / 1500 / 1000 / 500 / v1 | [benchmark](../benchmark/video-af-v1.2/README.md) |
 | `data/` | Register, batch manifests, published labels | [data](../data/README.md) |
+| `src/brand_neutral_annotator/` | Brand-neutral tri-model static & Video-AF v4.2 pipelines and review studios | [brand_neutral_annotator](../src/brand_neutral_annotator/README.md) |
 | `src/forest_bird_annotator/` | Annotation service and front end | [src](../src/forest_bird_annotator/README.md) |
 | `scripts/` | Benchmark scoring, pipeline, annotator, publishing and checks | [scripts](../scripts/README.md) |
 | `experiments/` | Validation records for prelabel runs | [experiments](../experiments/README.md) |

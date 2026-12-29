@@ -16,7 +16,9 @@
 
 常规组和空景组公开标注、输入哈希和原厂候选，不分发未获再分发许可的照片或输入。历史数据集划分与成绩保持不变；早期探索性训练与试跑日志已清理，仓库聚焦于数据集构建与评测基准。
 
-更新于 **2026-12-27**。
+更新于 **2026-12-29**。
+
+**[品牌中立多模型标注架构（静态图 + Video-AF v4.2）](docs/tools/brand-neutral-annotation-architecture.zh-CN.md)** 现已在 [`src/brand_neutral_annotator/`](src/brand_neutral_annotator/README.zh-CN.md) 完整开源：包含静态图三模型精标管线（`Qwen3-VL-32B/8B` + `2×2` 盲扫分块 + `1.65×` 防诱饵/遮头精修 + `SAM 2.1 Large` + `Molmo3-8B` 独立眼检 + 三联复核图与裁决校验）、Video-AF v4.2 时序防漂移引擎（`SAM 2.1` + `CoTracker3` + 局部 TTA 复检），以及静态 SVG / Video-AF Studio v2 交互式复核台。
 
 ## 从这里开始
 
@@ -29,6 +31,7 @@
 | 复跑历史测试集及指标 | [历史协议](benchmark/v1/README.zh-CN.md) · [80 张原厂测试成绩](benchmark/v1/firmware-test.json) |
 | 下载照片或精确的 384×256 输入 | [图片下载](data/README.zh-CN.md#图片下载) |
 | 使用完整人工确认标注 | [标注与格式](data/annotations-2026-10-25/README.zh-CN.md) |
+| 复现品牌中立多模型标注架构（静态图三模型与 Video-AF v4.2） | [品牌中立标注架构](docs/tools/brand-neutral-annotation-architecture.zh-CN.md) · [`src/brand_neutral_annotator/`](src/brand_neutral_annotator/README.zh-CN.md) |
 | 查看、修改标注 | [本地人工复核工具](docs/tools/z8-review.zh-CN.md) |
 | 查看数据规范、校验与脚本 | [文档索引](docs/INDEX.zh-CN.md) · [脚本索引](scripts/README.zh-CN.md) |
 
@@ -91,6 +94,7 @@ python scripts/tools/forest_bird_benchmark_1000.py score --metric-protocol eye-a
 | [benchmark/](benchmark/video-af-v1.2/README.zh-CN.md) | Video-AF v1.2（Open 248）+ 80/20 综合总分与 Benchmark 1500 v2-HQ / 1500 / 1000 / 500 / v1 |
 | [data/](data/README.zh-CN.md) | 图片下载、编号、标注、去重和划分 |
 | [scripts/](scripts/README.zh-CN.md) | 基准评分、数据流水线、标注工具、导出和检查 |
+| [src/brand_neutral_annotator/](src/brand_neutral_annotator/README.zh-CN.md) | 品牌中立三模型静态精标管线、三联核验工具、Video-AF v4.2 引擎与 Studio v2 复核台 |
 | [src/forest_bird_annotator/](src/forest_bird_annotator/README.zh-CN.md) | 标注服务与浏览器前端 |
 | [docs/](docs/INDEX.zh-CN.md) | 数据规范、标注工具、流程与校验说明 |
 | [experiments/](experiments/README.zh-CN.md) | 数据集预标注批次的校验与运行时锁 |

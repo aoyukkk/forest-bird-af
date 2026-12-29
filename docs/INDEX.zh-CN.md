@@ -13,6 +13,7 @@
 | 在品牌中立版 Benchmark 1500 v2-HQ 上评分（`composite-af-v4` + 三级 AF AP） | [Benchmark 1500 v2-HQ](../benchmark/1500-v2-hq/README.zh-CN.md) |
 | 在 Benchmark 1000 上评分（`composite-af-v3` + `eye-ap-v1`） | [Benchmark 1000](../benchmark/1000/README.zh-CN.md) |
 | 使用人工校准好的标注 | [人工校准标注](../data/annotations-2026-10-25/confirmed/README.zh-CN.md) |
+| 复现品牌中立多模型静图与 Video-AF v4.2 标注架构 | [品牌中立标注架构](tools/brand-neutral-annotation-architecture.zh-CN.md) · [源码包](../src/brand_neutral_annotator/README.zh-CN.md) |
 | 看标注工具怎么装、怎么用 | [标注工具链](../data/annotations-2026-10-25/docs/TOOLCHAIN.zh-CN.md) · [工具说明](tools/README.zh-CN.md) |
 | 知道数据、编号、标注字段的规矩 | [协议与规范](protocol/README.zh-CN.md) |
 | 看预标注模型身份与 GPU 校验 | [报告](reports/README.zh-CN.md) |
@@ -37,6 +38,7 @@
 |---|---|---|
 | `benchmark/` | Video-AF v1.2（Open 248）+ 80/20 总分与 Benchmark 1500 v2-HQ / 1500 / 1000 / 500 / v1 | [benchmark](../benchmark/video-af-v1.2/README.zh-CN.md) |
 | `data/` | 注册表、各批清单、已标注结果 | [data](../data/README.zh-CN.md) |
+| `src/brand_neutral_annotator/` | 品牌中立静图三模型、Video-AF v4.2 引擎与交互复核台 | [brand_neutral_annotator](../src/brand_neutral_annotator/README.zh-CN.md) |
 | `src/forest_bird_annotator/` | 标注服务与前端 | [src](../src/forest_bird_annotator/README.zh-CN.md) |
 | `scripts/` | 基准评分、数据流水线、标注工具、导出与校验 | [scripts](../scripts/README.zh-CN.md) |
 | `experiments/` | 预标注运行的校验记录 | [experiments](../experiments/README.zh-CN.md) |
