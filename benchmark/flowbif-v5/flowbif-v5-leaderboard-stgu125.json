@@ -1,0 +1,1269 @@
+{
+  "benchmark": "flowbif-v5-open40",
+  "protocol_id": "video-af-v1.3-stgu125",
+  "generated_at": "2027-01-01",
+  "private_set_accessed": false,
+  "forbid_cross_track_ranking": true,
+  "scenarios": [
+    "远距小飞鸟",
+    "高速横飞",
+    "俯冲急转",
+    "开阔起飞",
+    "双鸟空交",
+    "空水空天"
+  ],
+  "tracks": {
+    "Online-24": [
+      {
+        "id": "v3_fast_12s_shown",
+        "brand": "Nikon",
+        "model_en": "Nikon Z8 · Bird AF Boost V3 (Flight 12Hz Sync Shown)",
+        "model_zh": "Nikon Z8 · 拍鸟增强 V3 (飞板 12Hz Sync Shown)",
+        "track": "Online-24",
+        "role": "ablation",
+        "stgu_all6": {
+          "n_scenarios": 6,
+          "n_clips": 40,
+          "STGU_1": 78.556247,
+          "STGU_125": 71.98746,
+          "G_vis": 78.576002,
+          "C_N": 6.588542,
+          "Spatial_Eye_Hit": 78.344056,
+          "Strict_Eye_Hit": 78.265734
+        },
+        "stgu_by_scenario": {
+          "远距小飞鸟": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 90.527365,
+            "STGU_125": 84.212252,
+            "G_vis": 84.212252,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 100.0,
+            "Strict_Eye_Hit": 100.0
+          },
+          "高速横飞": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 96.116691,
+            "STGU_125": 93.512791,
+            "G_vis": 93.512791,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 94.080781,
+            "Strict_Eye_Hit": 93.941504
+          },
+          "俯冲急转": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 80.267156,
+            "STGU_125": 71.091313,
+            "G_vis": 71.091313,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 80.272118,
+            "Strict_Eye_Hit": 80.272118
+          },
+          "开阔起飞": {
+            "n_scenarios": 1,
+            "n_clips": 6,
+            "STGU_1": 94.892692,
+            "STGU_125": 92.008399,
+            "G_vis": 92.008399,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 87.935665,
+            "Strict_Eye_Hit": 87.935665
+          },
+          "双鸟空交": {
+            "n_scenarios": 1,
+            "n_clips": 6,
+            "STGU_1": 63.920046,
+            "STGU_125": 52.055256,
+            "G_vis": 52.055256,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 46.874985,
+            "Strict_Eye_Hit": 46.696414
+          },
+          "空水空天": {
+            "EmptyFAR_pct": 32.94,
+            "C_N_in_total": 6.59
+          }
+        },
+        "v12_diagnostics": {
+          "vgu_std": 33.22,
+          "vgu_std_exact": 33.22330403645837,
+          "vgu_prec": 33.19,
+          "vgu_prec_exact": 33.1944410416667,
+          "vgu_spatial": 57.34,
+          "eye_vgu": 48.86,
+          "g_vis": 38.67,
+          "c_empty": 5.44,
+          "empty_far_pct": 32.94,
+          "empty_zero_fp": "2/4",
+          "switch_125ms": 0.083,
+          "jitter_p95": 2.731,
+          "by_scenario_vgu": {
+            "俯冲急转": 39.45,
+            "双鸟空交": 20.73,
+            "开阔起飞": 82.29,
+            "空水空天": -27.22,
+            "远距小飞鸟": -30.97,
+            "高速横飞": 81.84
+          }
+        }
+      },
+      {
+        "id": "z8_bird_v3_w4",
+        "brand": "Nikon",
+        "model_en": "Nikon Z8 · Bird AF Boost V3 (04.71.w4)",
+        "model_zh": "Nikon Z8 · 拍鸟增强 V3 (04.71.w4)",
+        "track": "Online-24",
+        "role": "main",
+        "stgu_all6": {
+          "n_scenarios": 6,
+          "n_clips": 40,
+          "STGU_1": 75.53888,
+          "STGU_125": 67.823394,
+          "G_vis": 76.937976,
+          "C_N": 9.114582,
+          "Spatial_Eye_Hit": 78.903503,
+          "Strict_Eye_Hit": 78.461544
+        },
+        "stgu_by_scenario": {
+          "远距小飞鸟": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 83.02358,
+            "STGU_125": 73.647929,
+            "G_vis": 73.647929,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 94.736846,
+            "Strict_Eye_Hit": 94.736846
+          },
+          "高速横飞": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 96.663107,
+            "STGU_125": 94.178247,
+            "G_vis": 94.178247,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 91.364918,
+            "Strict_Eye_Hit": 91.156003
+          },
+          "俯冲急转": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 79.09286,
+            "STGU_125": 68.490742,
+            "G_vis": 68.490742,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 78.061236,
+            "Strict_Eye_Hit": 76.87076
+          },
+          "开阔起飞": {
+            "n_scenarios": 1,
+            "n_clips": 6,
+            "STGU_1": 94.13724,
+            "STGU_125": 90.448654,
+            "G_vis": 90.448654,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 84.718504,
+            "Strict_Eye_Hit": 84.718504
+          },
+          "双鸟空交": {
+            "n_scenarios": 1,
+            "n_clips": 6,
+            "STGU_1": 70.350521,
+            "STGU_125": 57.924309,
+            "G_vis": 57.924309,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 57.946423,
+            "Strict_Eye_Hit": 57.32142
+          },
+          "空水空天": {
+            "EmptyFAR_pct": 45.57,
+            "C_N_in_total": 9.11
+          }
+        },
+        "v12_diagnostics": {
+          "vgu_std": 33.73,
+          "vgu_std_exact": 33.72678483333336,
+          "vgu_prec": 33.66,
+          "vgu_prec_exact": 33.657557322916695,
+          "vgu_spatial": 56.6,
+          "eye_vgu": 51.74,
+          "g_vis": 40.98,
+          "c_empty": 7.26,
+          "empty_far_pct": 45.57,
+          "empty_zero_fp": "1/4",
+          "switch_125ms": 0.104,
+          "jitter_p95": 3.118,
+          "by_scenario_vgu": {
+            "俯冲急转": 38.19,
+            "双鸟空交": 39.92,
+            "开阔起飞": 78.82,
+            "空水空天": -36.28,
+            "远距小飞鸟": -31.62,
+            "高速横飞": 79.6
+          }
+        }
+      },
+      {
+        "id": "v3_fast_12s_full",
+        "brand": "Nikon",
+        "model_en": "Nikon Z8 · Bird AF Boost V3 (Flight 12Hz Sync Full)",
+        "model_zh": "Nikon Z8 · 拍鸟增强 V3 (飞板 12Hz Sync Full)",
+        "track": "Online-24",
+        "role": "ablation",
+        "stgu_all6": {
+          "n_scenarios": 6,
+          "n_clips": 40,
+          "STGU_1": 73.842707,
+          "STGU_125": 67.273919,
+          "G_vis": 78.576002,
+          "C_N": 11.302083,
+          "Spatial_Eye_Hit": 78.344056,
+          "Strict_Eye_Hit": 78.265734
+        },
+        "stgu_by_scenario": {
+          "远距小飞鸟": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 90.527365,
+            "STGU_125": 84.212252,
+            "G_vis": 84.212252,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 100.0,
+            "Strict_Eye_Hit": 100.0
+          },
+          "高速横飞": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 96.116691,
+            "STGU_125": 93.512791,
+            "G_vis": 93.512791,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 94.080781,
+            "Strict_Eye_Hit": 93.941504
+          },
+          "俯冲急转": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 80.267156,
+            "STGU_125": 71.091313,
+            "G_vis": 71.091313,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 80.272118,
+            "Strict_Eye_Hit": 80.272118
+          },
+          "开阔起飞": {
+            "n_scenarios": 1,
+            "n_clips": 6,
+            "STGU_1": 94.892692,
+            "STGU_125": 92.008399,
+            "G_vis": 92.008399,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 87.935665,
+            "Strict_Eye_Hit": 87.935665
+          },
+          "双鸟空交": {
+            "n_scenarios": 1,
+            "n_clips": 6,
+            "STGU_1": 63.920046,
+            "STGU_125": 52.055256,
+            "G_vis": 52.055256,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 46.874985,
+            "Strict_Eye_Hit": 46.696414
+          },
+          "空水空天": {
+            "EmptyFAR_pct": 56.51,
+            "C_N_in_total": 11.3
+          }
+        },
+        "v12_diagnostics": {
+          "vgu_std": 29.75,
+          "vgu_std_exact": 29.74804444270837,
+          "vgu_prec": 29.72,
+          "vgu_prec_exact": 29.719181447916696,
+          "vgu_spatial": 53.87,
+          "eye_vgu": 48.86,
+          "g_vis": 38.67,
+          "c_empty": 8.92,
+          "empty_far_pct": 56.51,
+          "empty_zero_fp": "1/4",
+          "switch_125ms": 0.083,
+          "jitter_p95": 2.731,
+          "by_scenario_vgu": {
+            "俯冲急转": 39.45,
+            "双鸟空交": 20.73,
+            "开阔起飞": 82.29,
+            "空水空天": -44.6,
+            "远距小飞鸟": -30.97,
+            "高速横飞": 81.84
+          }
+        }
+      },
+      {
+        "id": "v3_fast_24a_full",
+        "brand": "Nikon",
+        "model_en": "Nikon Z8 · Bird AF Boost V3 (Flight 24Hz Async Full)",
+        "model_zh": "Nikon Z8 · 拍鸟增强 V3 (飞板 24Hz Async Full)",
+        "track": "Online-24",
+        "role": "ablation",
+        "stgu_all6": {
+          "n_scenarios": 6,
+          "n_clips": 40,
+          "STGU_1": 70.843638,
+          "STGU_125": 63.061629,
+          "G_vis": 76.941837,
+          "C_N": 13.880208,
+          "Spatial_Eye_Hit": 78.948258,
+          "Strict_Eye_Hit": 78.506299
+        },
+        "stgu_by_scenario": {
+          "远距小飞鸟": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 83.02358,
+            "STGU_125": 73.647929,
+            "G_vis": 73.647929,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 94.736846,
+            "Strict_Eye_Hit": 94.736846
+          },
+          "高速横飞": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 96.663107,
+            "STGU_125": 94.178247,
+            "G_vis": 94.178247,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 91.364918,
+            "Strict_Eye_Hit": 91.156003
+          },
+          "俯冲急转": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 79.09286,
+            "STGU_125": 68.490742,
+            "G_vis": 68.490742,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 78.061236,
+            "Strict_Eye_Hit": 76.87076
+          },
+          "开阔起飞": {
+            "n_scenarios": 1,
+            "n_clips": 6,
+            "STGU_1": 94.13724,
+            "STGU_125": 90.448654,
+            "G_vis": 90.448654,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 84.718504,
+            "Strict_Eye_Hit": 84.718504
+          },
+          "双鸟空交": {
+            "n_scenarios": 1,
+            "n_clips": 6,
+            "STGU_1": 70.702441,
+            "STGU_125": 57.943614,
+            "G_vis": 57.943614,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 58.124994,
+            "Strict_Eye_Hit": 57.499991
+          },
+          "空水空天": {
+            "EmptyFAR_pct": 69.4,
+            "C_N_in_total": 13.88
+          }
+        },
+        "v12_diagnostics": {
+          "vgu_std": 30.29,
+          "vgu_std_exact": 30.290151781250017,
+          "vgu_prec": 30.22,
+          "vgu_prec_exact": 30.220924270833347,
+          "vgu_spatial": 53.2,
+          "eye_vgu": 51.73,
+          "g_vis": 40.98,
+          "c_empty": 10.68,
+          "empty_far_pct": 69.4,
+          "empty_zero_fp": "1/4",
+          "switch_125ms": 0.104,
+          "jitter_p95": 3.118,
+          "by_scenario_vgu": {
+            "俯冲急转": 38.19,
+            "双鸟空交": 39.89,
+            "开阔起飞": 78.82,
+            "空水空天": -53.42,
+            "远距小飞鸟": -31.62,
+            "高速横飞": 79.6
+          }
+        }
+      },
+      {
+        "id": "v3_perch_12s_shown",
+        "brand": "Nikon",
+        "model_en": "Nikon Z8 · Bird AF Boost V3 (Perched 12Hz Sync Shown)",
+        "model_zh": "Nikon Z8 · 拍鸟增强 V3 (栖息 12Hz Sync Shown)",
+        "track": "Online-24",
+        "role": "ablation",
+        "stgu_all6": {
+          "n_scenarios": 6,
+          "n_clips": 40,
+          "STGU_1": 69.107467,
+          "STGU_125": 57.223218,
+          "G_vis": 63.499261,
+          "C_N": 6.276043,
+          "Spatial_Eye_Hit": 73.174826,
+          "Strict_Eye_Hit": 71.283917
+        },
+        "stgu_by_scenario": {
+          "远距小飞鸟": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 68.247777,
+            "STGU_125": 51.83007,
+            "G_vis": 51.83007,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 88.36565,
+            "Strict_Eye_Hit": 88.36565
+          },
+          "高速横飞": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 85.974765,
+            "STGU_125": 76.790112,
+            "G_vis": 76.790112,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 85.306392,
+            "Strict_Eye_Hit": 84.958202
+          },
+          "俯冲急转": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 74.716812,
+            "STGU_125": 63.053359,
+            "G_vis": 63.053359,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 77.891171,
+            "Strict_Eye_Hit": 74.40477
+          },
+          "开阔起飞": {
+            "n_scenarios": 1,
+            "n_clips": 6,
+            "STGU_1": 84.785681,
+            "STGU_125": 75.912889,
+            "G_vis": 75.912889,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 79.177831,
+            "Strict_Eye_Hit": 78.641638
+          },
+          "双鸟空交": {
+            "n_scenarios": 1,
+            "n_clips": 6,
+            "STGU_1": 63.192515,
+            "STGU_125": 49.909872,
+            "G_vis": 49.909872,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 48.125014,
+            "Strict_Eye_Hit": 44.196449
+          },
+          "空水空天": {
+            "EmptyFAR_pct": 31.38,
+            "C_N_in_total": 6.28
+          }
+        },
+        "v12_diagnostics": {
+          "vgu_std": 34.38,
+          "vgu_std_exact": 34.38194034375001,
+          "vgu_prec": 34.05,
+          "vgu_prec_exact": 34.051211281250005,
+          "vgu_spatial": 52.74,
+          "eye_vgu": 46.87,
+          "g_vis": 39.6,
+          "c_empty": 5.22,
+          "empty_far_pct": 31.38,
+          "empty_zero_fp": "2/4",
+          "switch_125ms": 0.146,
+          "jitter_p95": 2.734,
+          "by_scenario_vgu": {
+            "俯冲急转": 44.9,
+            "双鸟空交": 35.07,
+            "开阔起飞": 71.35,
+            "空水空天": -26.09,
+            "远距小飞鸟": -24.72,
+            "高速横飞": 71.39
+          }
+        }
+      },
+      {
+        "id": "v3_perch_24a_shown",
+        "brand": "Nikon",
+        "model_en": "Nikon Z8 · Bird AF Boost V3 (Perched 24Hz Async Shown)",
+        "model_zh": "Nikon Z8 · 拍鸟增强 V3 (栖息 24Hz Async Shown)",
+        "track": "Online-24",
+        "role": "ablation",
+        "stgu_all6": {
+          "n_scenarios": 6,
+          "n_clips": 40,
+          "STGU_1": 62.761946,
+          "STGU_125": 49.251575,
+          "G_vis": 56.048449,
+          "C_N": 6.796874,
+          "Spatial_Eye_Hit": 69.78462,
+          "Strict_Eye_Hit": 67.89371
+        },
+        "stgu_by_scenario": {
+          "远距小飞鸟": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 55.031889,
+            "STGU_125": 35.283007,
+            "G_vis": 35.283007,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 85.595577,
+            "Strict_Eye_Hit": 85.318567
+          },
+          "高速横飞": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 79.639918,
+            "STGU_125": 68.062506,
+            "G_vis": 68.062506,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 77.576602,
+            "Strict_Eye_Hit": 77.158772
+          },
+          "俯冲急转": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 67.163349,
+            "STGU_125": 54.020449,
+            "G_vis": 54.020449,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 70.663266,
+            "Strict_Eye_Hit": 67.68708
+          },
+          "开阔起飞": {
+            "n_scenarios": 1,
+            "n_clips": 6,
+            "STGU_1": 83.354122,
+            "STGU_125": 73.900929,
+            "G_vis": 73.900929,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 76.943697,
+            "Strict_Eye_Hit": 75.781944
+          },
+          "双鸟空交": {
+            "n_scenarios": 1,
+            "n_clips": 6,
+            "STGU_1": 62.604821,
+            "STGU_125": 48.975354,
+            "G_vis": 48.975354,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 50.625017,
+            "Strict_Eye_Hit": 47.053585
+          },
+          "空水空天": {
+            "EmptyFAR_pct": 33.98,
+            "C_N_in_total": 6.8
+          }
+        },
+        "v12_diagnostics": {
+          "vgu_std": 31.35,
+          "vgu_std_exact": 31.35481613020834,
+          "vgu_prec": 30.99,
+          "vgu_prec_exact": 30.992619760416677,
+          "vgu_spatial": 48.49,
+          "eye_vgu": 43.11,
+          "g_vis": 36.91,
+          "c_empty": 5.55,
+          "empty_far_pct": 33.98,
+          "empty_zero_fp": "2/4",
+          "switch_125ms": 0.375,
+          "jitter_p95": 2.78,
+          "by_scenario_vgu": {
+            "俯冲急转": 37.07,
+            "双鸟空交": 37.17,
+            "开阔起飞": 69.65,
+            "空水空天": -27.75,
+            "远距小飞鸟": -21.9,
+            "高速横飞": 62.54
+          }
+        }
+      },
+      {
+        "id": "canon_m100",
+        "brand": "Canon",
+        "model_en": "Canon EOS R5 II · Stock 1.3.2",
+        "model_zh": "Canon EOS R5 II · 原厂 1.3.2",
+        "track": "Online-24",
+        "role": "main",
+        "stgu_all6": {
+          "n_scenarios": 6,
+          "n_clips": 40,
+          "STGU_1": 49.695182,
+          "STGU_125": 34.272853,
+          "G_vis": 35.887436,
+          "C_N": 1.614584,
+          "Spatial_Eye_Hit": 44.94546,
+          "Strict_Eye_Hit": 16.078321
+        },
+        "stgu_by_scenario": {
+          "远距小飞鸟": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 33.608607,
+            "STGU_125": 17.572767,
+            "G_vis": 17.572767,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 17.174542,
+            "Strict_Eye_Hit": 0.831018
+          },
+          "高速横飞": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 60.425447,
+            "STGU_125": 40.255021,
+            "G_vis": 40.255021,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 52.15878,
+            "Strict_Eye_Hit": 18.105846
+          },
+          "俯冲急转": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 43.523624,
+            "STGU_125": 30.779508,
+            "G_vis": 30.779508,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 27.806138,
+            "Strict_Eye_Hit": 16.581631
+          },
+          "开阔起飞": {
+            "n_scenarios": 1,
+            "n_clips": 6,
+            "STGU_1": 74.665226,
+            "STGU_125": 63.290125,
+            "G_vis": 63.290125,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 71.760499,
+            "Strict_Eye_Hit": 26.184091
+          },
+          "双鸟空交": {
+            "n_scenarios": 1,
+            "n_clips": 6,
+            "STGU_1": 44.325927,
+            "STGU_125": 27.539761,
+            "G_vis": 27.539761,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 31.428571,
+            "Strict_Eye_Hit": 7.321432
+          },
+          "空水空天": {
+            "EmptyFAR_pct": 8.07,
+            "C_N_in_total": 1.61
+          }
+        },
+        "v12_diagnostics": {
+          "vgu_std": 52.14,
+          "vgu_std_exact": 52.136284671874975,
+          "vgu_prec": 44.66,
+          "vgu_prec_exact": 44.66449601041665,
+          "vgu_spatial": 42.52,
+          "eye_vgu": 15.7,
+          "g_vis": 53.31,
+          "c_empty": 1.17,
+          "empty_far_pct": 8.07,
+          "empty_zero_fp": "3/4",
+          "switch_125ms": 0.833,
+          "jitter_p95": 1.708,
+          "by_scenario_vgu": {
+            "俯冲急转": 50.11,
+            "双鸟空交": 50.44,
+            "开阔起飞": 68.99,
+            "空水空天": -5.87,
+            "远距小飞鸟": 36.27,
+            "高速横飞": 60.74
+          }
+        }
+      }
+    ],
+    "Frame-24": [
+      {
+        "id": "a7r6_fw_s5_full",
+        "brand": "Sony",
+        "model_en": "Sony α7R VI · Stock 1.02 (Sens 5)",
+        "model_zh": "Sony α7R VI · 原厂 1.02",
+        "track": "Frame-24",
+        "role": "main",
+        "stgu_all6": {
+          "n_scenarios": 6,
+          "n_clips": 40,
+          "STGU_1": 62.003721,
+          "STGU_125": 39.235549,
+          "G_vis": 43.662633,
+          "C_N": 4.427083,
+          "Spatial_Eye_Hit": 74.204195,
+          "Strict_Eye_Hit": 74.204195
+        },
+        "stgu_by_scenario": {
+          "远距小飞鸟": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 46.940118,
+            "STGU_125": 23.942075,
+            "G_vis": 23.942075,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 77.839348,
+            "Strict_Eye_Hit": 77.839348
+          },
+          "高速横飞": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 83.669485,
+            "STGU_125": 70.344998,
+            "G_vis": 70.344998,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 84.958204,
+            "Strict_Eye_Hit": 84.958204
+          },
+          "俯冲急转": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 58.876683,
+            "STGU_125": 35.54736,
+            "G_vis": 35.54736,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 65.561217,
+            "Strict_Eye_Hit": 65.561217
+          },
+          "开阔起飞": {
+            "n_scenarios": 1,
+            "n_clips": 6,
+            "STGU_1": 79.143551,
+            "STGU_125": 64.011359,
+            "G_vis": 64.011359,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 77.926729,
+            "Strict_Eye_Hit": 77.926729
+          },
+          "双鸟空交": {
+            "n_scenarios": 1,
+            "n_clips": 6,
+            "STGU_1": 63.524183,
+            "STGU_125": 24.467371,
+            "G_vis": 24.467371,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 66.07143,
+            "Strict_Eye_Hit": 66.07143
+          },
+          "空水空天": {
+            "EmptyFAR_pct": 22.14,
+            "C_N_in_total": 4.43
+          }
+        },
+        "v12_diagnostics": {
+          "vgu_std": 41.29,
+          "vgu_std_exact": 41.286229848958335,
+          "vgu_prec": 40.59,
+          "vgu_prec_exact": 40.59417352083333,
+          "vgu_spatial": 53.27,
+          "eye_vgu": 53.29,
+          "g_vis": 44.91,
+          "c_empty": 3.63,
+          "empty_far_pct": 22.13,
+          "empty_zero_fp": "2/4",
+          "switch_125ms": 3.417,
+          "jitter_p95": 4.861,
+          "by_scenario_vgu": {
+            "俯冲急转": 32.41,
+            "双鸟空交": 55.26,
+            "开阔起飞": 75.71,
+            "空水空天": -18.13,
+            "远距小飞鸟": -10.62,
+            "高速横飞": 71.8
+          }
+        }
+      },
+      {
+        "id": "pana_t15",
+        "brand": "Panasonic",
+        "model_en": "Panasonic S5 II · Stock 3.74",
+        "model_zh": "Panasonic S5 II · 原厂 3.74",
+        "track": "Frame-24",
+        "role": "main",
+        "stgu_all6": {
+          "n_scenarios": 6,
+          "n_clips": 40,
+          "STGU_1": 55.90449,
+          "STGU_125": 36.410524,
+          "G_vis": 39.11886,
+          "C_N": 2.708336,
+          "Spatial_Eye_Hit": 52.609785,
+          "Strict_Eye_Hit": 48.257338
+        },
+        "stgu_by_scenario": {
+          "远距小飞鸟": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 30.123732,
+            "STGU_125": 12.031936,
+            "G_vis": 12.031936,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 3.878101,
+            "Strict_Eye_Hit": 3.878101
+          },
+          "高速横飞": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 74.823953,
+            "STGU_125": 59.537958,
+            "G_vis": 59.537958,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 63.579381,
+            "Strict_Eye_Hit": 60.584958
+          },
+          "俯冲急转": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 57.216581,
+            "STGU_125": 41.19493,
+            "G_vis": 41.19493,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 48.04421,
+            "Strict_Eye_Hit": 41.32651
+          },
+          "开阔起飞": {
+            "n_scenarios": 1,
+            "n_clips": 6,
+            "STGU_1": 74.93924,
+            "STGU_125": 60.463947,
+            "G_vis": 60.463947,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 64.075059,
+            "Strict_Eye_Hit": 61.30473
+          },
+          "双鸟空交": {
+            "n_scenarios": 1,
+            "n_clips": 6,
+            "STGU_1": 55.960624,
+            "STGU_125": 22.365527,
+            "G_vis": 22.365527,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 45.982146,
+            "Strict_Eye_Hit": 39.553581
+          },
+          "空水空天": {
+            "EmptyFAR_pct": 13.54,
+            "C_N_in_total": 2.71
+          }
+        },
+        "v12_diagnostics": {
+          "vgu_std": 35.41,
+          "vgu_std_exact": 35.40797664583333,
+          "vgu_prec": 32.9,
+          "vgu_prec_exact": 32.895389385416664,
+          "vgu_spatial": 42.82,
+          "eye_vgu": 33.49,
+          "g_vis": 37.52,
+          "c_empty": 2.11,
+          "empty_far_pct": 13.54,
+          "empty_zero_fp": "3/4",
+          "switch_125ms": 2.792,
+          "jitter_p95": 2.353,
+          "by_scenario_vgu": {
+            "俯冲急转": 33.46,
+            "双鸟空交": 40.52,
+            "开阔起飞": 66.58,
+            "空水空天": -10.57,
+            "远距小飞鸟": -12.37,
+            "高速横飞": 59.43
+          }
+        }
+      },
+      {
+        "id": "a1p_spec256_center2x",
+        "brand": "Sony (3rd-party)",
+        "model_en": "Sony α1 · 3rd-Party FW V2.00 (2× ROI)",
+        "model_zh": "Sony α1 · 三方固件 V2.00（点/区 2× ROI）",
+        "track": "Frame-24",
+        "role": "main",
+        "stgu_all6": {
+          "n_scenarios": 6,
+          "n_clips": 40,
+          "STGU_1": 56.156105,
+          "STGU_125": 34.657932,
+          "G_vis": 38.720434,
+          "C_N": 4.062501,
+          "Spatial_Eye_Hit": 50.081119,
+          "Strict_Eye_Hit": 41.918877
+        },
+        "stgu_by_scenario": {
+          "远距小飞鸟": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 52.678026,
+            "STGU_125": 30.701865,
+            "G_vis": 30.701865,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 35.180035,
+            "Strict_Eye_Hit": 9.97228
+          },
+          "高速横飞": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 79.673308,
+            "STGU_125": 63.877239,
+            "G_vis": 63.877239,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 66.922011,
+            "Strict_Eye_Hit": 53.690811
+          },
+          "俯冲急转": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 50.009438,
+            "STGU_125": 30.58079,
+            "G_vis": 30.58079,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 38.775502,
+            "Strict_Eye_Hit": 28.911548
+          },
+          "开阔起飞": {
+            "n_scenarios": 1,
+            "n_clips": 6,
+            "STGU_1": 66.740817,
+            "STGU_125": 50.628161,
+            "G_vis": 50.628161,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 54.244877,
+            "Strict_Eye_Hit": 49.955327
+          },
+          "双鸟空交": {
+            "n_scenarios": 1,
+            "n_clips": 6,
+            "STGU_1": 51.991443,
+            "STGU_125": 17.814114,
+            "G_vis": 17.814114,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 42.232133,
+            "Strict_Eye_Hit": 40.535704
+          },
+          "空水空天": {
+            "EmptyFAR_pct": 20.31,
+            "C_N_in_total": 4.06
+          }
+        },
+        "v12_diagnostics": {
+          "vgu_std": 27.56,
+          "vgu_std_exact": 27.564018416666663,
+          "vgu_prec": 25.71,
+          "vgu_prec_exact": 25.71484291666667,
+          "vgu_spatial": 38.59,
+          "eye_vgu": 20.88,
+          "g_vis": 31.47,
+          "c_empty": 3.91,
+          "empty_far_pct": 20.31,
+          "empty_zero_fp": "2/4",
+          "switch_125ms": 2.542,
+          "jitter_p95": 2.583,
+          "by_scenario_vgu": {
+            "俯冲急转": 23.28,
+            "双鸟空交": 27.42,
+            "开阔起飞": 54.1,
+            "空水空天": -19.53,
+            "远距小飞鸟": -6.19,
+            "高速横飞": 58.75
+          }
+        }
+      },
+      {
+        "id": "z8_stock",
+        "brand": "Nikon",
+        "model_en": "Nikon Z8 · Stock 744",
+        "model_zh": "Nikon Z8 · 原厂 744",
+        "track": "Frame-24",
+        "role": "main",
+        "stgu_all6": {
+          "n_scenarios": 6,
+          "n_clips": 40,
+          "STGU_1": 48.947577,
+          "STGU_125": 33.696751,
+          "G_vis": 38.384251,
+          "C_N": 4.6875,
+          "Spatial_Eye_Hit": 48.906287,
+          "Strict_Eye_Hit": 5.683919
+        },
+        "stgu_by_scenario": {
+          "远距小飞鸟": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 16.616765,
+            "STGU_125": 7.910152,
+            "G_vis": 7.910152,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 0.0,
+            "Strict_Eye_Hit": 0.0
+          },
+          "高速横飞": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 68.624914,
+            "STGU_125": 55.843091,
+            "G_vis": 55.843091,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 61.420614,
+            "Strict_Eye_Hit": 9.818945
+          },
+          "俯冲急转": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 50.002068,
+            "STGU_125": 34.438239,
+            "G_vis": 34.438239,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 46.258496,
+            "Strict_Eye_Hit": 2.976192
+          },
+          "开阔起飞": {
+            "n_scenarios": 1,
+            "n_clips": 6,
+            "STGU_1": 85.622689,
+            "STGU_125": 76.738568,
+            "G_vis": 76.738568,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 65.862347,
+            "Strict_Eye_Hit": 10.187674
+          },
+          "双鸟空交": {
+            "n_scenarios": 1,
+            "n_clips": 6,
+            "STGU_1": 47.308949,
+            "STGU_125": 16.991205,
+            "G_vis": 16.991205,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 33.839292,
+            "Strict_Eye_Hit": 0.714287
+          },
+          "空水空天": {
+            "EmptyFAR_pct": 23.44,
+            "C_N_in_total": 4.69
+          }
+        },
+        "v12_diagnostics": {
+          "vgu_std": 48.05,
+          "vgu_std_exact": 48.05338577604164,
+          "vgu_prec": 39.43,
+          "vgu_prec_exact": 39.42968789583334,
+          "vgu_spatial": 37.38,
+          "eye_vgu": 5.27,
+          "g_vis": 51.56,
+          "c_empty": 3.51,
+          "empty_far_pct": 23.44,
+          "empty_zero_fp": "2/4",
+          "switch_125ms": 3.854,
+          "jitter_p95": 2.362,
+          "by_scenario_vgu": {
+            "俯冲急转": 47.89,
+            "双鸟空交": 46.51,
+            "开阔起飞": 73.77,
+            "空水空天": -17.54,
+            "远距小飞鸟": 26.83,
+            "高速横飞": 62.81
+          }
+        }
+      },
+      {
+        "id": "a1p_spec256_2stage",
+        "brand": "Sony (3rd-party)",
+        "model_en": "Sony α1 · 3rd-Party FW V2.00 (1-pass)",
+        "model_zh": "Sony α1 · 三方固件 V2.00（广域单全图）",
+        "track": "Frame-24",
+        "role": "main",
+        "stgu_all6": {
+          "n_scenarios": 6,
+          "n_clips": 40,
+          "STGU_1": 48.923074,
+          "STGU_125": 27.274184,
+          "G_vis": 30.607518,
+          "C_N": 3.333334,
+          "Spatial_Eye_Hit": 43.311887,
+          "Strict_Eye_Hit": 37.806987
+        },
+        "stgu_by_scenario": {
+          "远距小飞鸟": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 31.922887,
+            "STGU_125": 10.801233,
+            "G_vis": 10.801233,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 10.803339,
+            "Strict_Eye_Hit": 3.878115
+          },
+          "高速横飞": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 69.560535,
+            "STGU_125": 49.27938,
+            "G_vis": 49.27938,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 54.317532,
+            "Strict_Eye_Hit": 45.6128
+          },
+          "俯冲急转": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 46.053529,
+            "STGU_125": 27.849611,
+            "G_vis": 27.849611,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 35.969377,
+            "Strict_Eye_Hit": 28.656454
+          },
+          "开阔起飞": {
+            "n_scenarios": 1,
+            "n_clips": 6,
+            "STGU_1": 65.521449,
+            "STGU_125": 49.96917,
+            "G_vis": 49.96917,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 51.653272,
+            "Strict_Eye_Hit": 47.18498
+          },
+          "双鸟空交": {
+            "n_scenarios": 1,
+            "n_clips": 6,
+            "STGU_1": 48.22364,
+            "STGU_125": 15.138197,
+            "G_vis": 15.138197,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 38.03572,
+            "Strict_Eye_Hit": 36.339288
+          },
+          "空水空天": {
+            "EmptyFAR_pct": 16.67,
+            "C_N_in_total": 3.33
+          }
+        },
+        "v12_diagnostics": {
+          "vgu_std": 22.85,
+          "vgu_std_exact": 22.848947994791665,
+          "vgu_prec": 21.17,
+          "vgu_prec_exact": 21.168392510416673,
+          "vgu_spatial": 32.69,
+          "eye_vgu": 18.94,
+          "g_vis": 26.08,
+          "c_empty": 3.23,
+          "empty_far_pct": 16.67,
+          "empty_zero_fp": "2/4",
+          "switch_125ms": 2.25,
+          "jitter_p95": 2.704,
+          "by_scenario_vgu": {
+            "俯冲急转": 19.64,
+            "双鸟空交": 24.28,
+            "开阔起飞": 52.98,
+            "空水空天": -16.14,
+            "远距小飞鸟": -15.1,
+            "高速横飞": 48.58
+          }
+        }
+      },
+      {
+        "id": "a1ii_fw_s5_full",
+        "brand": "Sony",
+        "model_en": "Sony α1 II · Stock 4.00 (Sens 5, =α7R V)",
+        "model_zh": "Sony α1 II · 原厂 4.00（= α7R V 同源）",
+        "track": "Frame-24",
+        "role": "main",
+        "stgu_all6": {
+          "n_scenarios": 6,
+          "n_clips": 40,
+          "STGU_1": 41.921258,
+          "STGU_125": 21.914842,
+          "G_vis": 26.263799,
+          "C_N": 4.348958,
+          "Spatial_Eye_Hit": 44.117477,
+          "Strict_Eye_Hit": 44.095099
+        },
+        "stgu_by_scenario": {
+          "远距小飞鸟": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 33.51239,
+            "STGU_125": 15.022795,
+            "G_vis": 15.022795,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 75.900308,
+            "Strict_Eye_Hit": 75.900308
+          },
+          "高速横飞": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 64.228811,
+            "STGU_125": 46.998842,
+            "G_vis": 46.998842,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 55.292463,
+            "Strict_Eye_Hit": 55.292463
+          },
+          "俯冲急转": {
+            "n_scenarios": 1,
+            "n_clips": 8,
+            "STGU_1": 35.10406,
+            "STGU_125": 18.729309,
+            "G_vis": 18.729309,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 23.979605,
+            "Strict_Eye_Hit": 23.979605
+          },
+          "开阔起飞": {
+            "n_scenarios": 1,
+            "n_clips": 6,
+            "STGU_1": 54.84732,
+            "STGU_125": 35.871976,
+            "G_vis": 35.871976,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 44.057173,
+            "Strict_Eye_Hit": 44.057173
+          },
+          "双鸟空交": {
+            "n_scenarios": 1,
+            "n_clips": 6,
+            "STGU_1": 43.658498,
+            "STGU_125": 14.696074,
+            "G_vis": 14.696074,
+            "C_N": 0.0,
+            "Spatial_Eye_Hit": 41.607139,
+            "Strict_Eye_Hit": 41.517852
+          },
+          "空水空天": {
+            "EmptyFAR_pct": 21.74,
+            "C_N_in_total": 4.35
+          }
+        },
+        "v12_diagnostics": {
+          "vgu_std": 32.36,
+          "vgu_std_exact": 32.35763372395833,
+          "vgu_prec": 28.81,
+          "vgu_prec_exact": 28.81336208333331,
+          "vgu_spatial": 37.98,
+          "eye_vgu": 33.61,
+          "g_vis": 35.43,
+          "c_empty": 3.07,
+          "empty_far_pct": 21.75,
+          "empty_zero_fp": "2/4",
+          "switch_125ms": 2.417,
+          "jitter_p95": 4.639,
+          "by_scenario_vgu": {
+            "俯冲急转": 24.14,
+            "双鸟空交": 36.23,
+            "开阔起飞": 57.56,
+            "空水空天": -15.36,
+            "远距小飞鸟": 7.74,
+            "高速横飞": 51.46
+          }
+        }
+      }
+    ]
+  }
+}

@@ -18,7 +18,7 @@ python -m unittest discover -s tests -p "test_*.py"
 | `test_remote_annotator.py` | Remote access and password gateway |
 | `test_z8_probe_labels.py` | Native table lookup and candidate adaptation |
 | `test_benchmark_1500_v2_hq.py` | Brand-neutral Benchmark 1500 v2-HQ locks & `hierarchical-af-ap-v1` |
-| `test_video_af_v1_2.py` | Video-AF v1.2 18-case anti-gaming suite, Open 248 locks & 80/20 composite parity |
+| `test_video_af_stgu125.py` | Video-AF v1.3 (`STGU-125`) label-invariance, 125 ms sustained-window & anti-gaming suite, FlowBIF-v5 locks & 80/20 parity |
 | `test_brand_neutral_annotator.py` | Brand-neutral static tri-model helpers, verdict/geometry invariants & Video-AF v4.2 config sanity |
 
 Publication tests use the standard library only; they need neither the vendor

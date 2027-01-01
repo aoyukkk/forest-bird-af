@@ -53,7 +53,7 @@
 
 | 产物 | 不发布原因 |
 |---|---|
-| `FlowBird-Expand-v3` `Private` 私有留出集 | 保留用于未来盲测验证，全程未访问；公开 Release `video-af-v1.2-open248` 仅包含 `Open 248` 公开集与对应盲审真值 |
+| `FlowBIF-v5` `Private` 私有留出集与已退役 `Open 248` 旧视频 | `Private` 留出集全程未访问、不公开发布；旧版 Open 248 视频已从 GitHub Releases 撤下，由 `FlowBIF-v5 Open 40`（Release `video-af-v1.3-flowbif-v5`）替代 |
 | 跨品牌厂商固件推理脚本与编译动态库 | 绑定厂商固件与模型权重资产；仅公开评测结果、哈希以及可复算的 Nikon Z8 原厂坐标基线（`z8_stock_frame24.jsonl`） |
 
 ## 6. 未完成的结论

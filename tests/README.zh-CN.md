@@ -18,7 +18,7 @@ python -m unittest discover -s tests -p "test_*.py"
 | `test_remote_annotator.py` | 远程访问与口令网关 |
 | `test_z8_probe_labels.py` | 原生查表与候选适配 |
 | `test_benchmark_1500_v2_hq.py` | 品牌中立 Benchmark 1500 v2-HQ 校验锁与 `hierarchical-af-ap-v1` |
-| `test_video_af_v1_2.py` | Video-AF v1.2 18 项防刷分测试、Open 248 校验锁与 80/20 综合总分一致性 |
+| `test_video_af_stgu125.py` | Video-AF v1.3（`STGU-125`）标签无关性、125 ms 持续窗口防刷分、FlowBIF-v5 校验锁与 80/20 总分一致性 |
 | `test_brand_neutral_annotator.py` | 品牌中立静图三模型辅助函数、裁决/几何不变量守卫与 Video-AF v4.2 配置校验 |
 
 发布相关测试只依赖标准库，不需要原厂包或 CUDA。

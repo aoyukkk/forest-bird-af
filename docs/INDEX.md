@@ -10,7 +10,7 @@ the entry point.
 | I want to… | Entry |
 |---|---|
 | know what the project is and where it stands | [Root README](../README.md) |
-| score a model on continuous video (`Video-AF v1.2` Open 248) or 80/20 Static+Video total | [Video-AF v1.2](../benchmark/video-af-v1.2/README.md) |
+| score a model on pure flying-bird video (`FlowBIF-v5` Open 40 · `STGU-125`) or 80/20 Static+BIF total | [FlowBIF-v5](../benchmark/flowbif-v5/README.md) |
 | score a model on brand-neutral Benchmark 1500 v2-HQ (`composite-af-v4` + `hierarchical-af-ap-v1`) | [Benchmark 1500 v2-HQ](../benchmark/1500-v2-hq/README.md) |
 | score a model on Benchmark 1000 (`composite-af-v3` + `eye-ap-v1`) | [Benchmark 1000](../benchmark/1000/README.md) |
 | use the human-confirmed labels | [Confirmed labels](../data/annotations-2026-10-25/confirmed/README.md) |
@@ -37,7 +37,7 @@ the entry point.
 
 | Folder | Content | Index |
 |---|---|---|
-| `benchmark/` | Video-AF v1.2 (Open 248) + 80/20 Composite and Benchmark 1500 v2-HQ / 1500 / 1000 / 500 / v1 | [benchmark](../benchmark/video-af-v1.2/README.md) |
+| `benchmark/` | FlowBIF-v5 (Open 40 · STGU-125) + 80/20 Composite and Benchmark 1500 v2-HQ / 1500 / 1000 / 500 / v1 | [benchmark](../benchmark/flowbif-v5/README.md) |
 | `data/` | Register, batch manifests, published labels | [data](../data/README.md) |
 | `src/brand_neutral_annotator/` | Brand-neutral tri-model static & Video-AF v4.2 pipelines and review studios | [brand_neutral_annotator](../src/brand_neutral_annotator/README.md) |
 | `src/forest_bird_annotator/` | Annotation service and front end | [src](../src/forest_bird_annotator/README.md) |

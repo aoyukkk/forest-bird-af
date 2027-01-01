@@ -2,7 +2,7 @@
 
 [English](brand-neutral-annotation-architecture.md) | **简体中文**
 
-本文完整介绍用于构建 [Benchmark 1500 v2-HQ](../../benchmark/1500-v2-hq/README.zh-CN.md) 与 [Video-AF v1.2（Open 248）](../../benchmark/video-af-v1.2/README.zh-CN.md) 的**品牌中立多模型自动精标与视觉核验架构**——全流程仅使用开源基座模型与几何/时序守卫，**零相机厂商权重参与**。
+本文完整介绍用于构建 [Benchmark 1500 v2-HQ](../../benchmark/1500-v2-hq/README.zh-CN.md) 与 [FlowBIF-v5（Open 40 · STGU-125）](../../benchmark/flowbif-v5/README.zh-CN.md) 的**品牌中立多模型自动精标与视觉核验架构**——全流程仅使用开源基座模型与几何/时序守卫，**零相机厂商权重参与**。
 
 源码目录：[`src/brand_neutral_annotator/`](../../src/brand_neutral_annotator/README.zh-CN.md) · 可选 GPU 依赖清单：[`requirements-brand-neutral-annotator.txt`](../../requirements-brand-neutral-annotator.txt)。
 

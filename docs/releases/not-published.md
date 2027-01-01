@@ -59,7 +59,7 @@ states exactly what was dropped.
 
 | Artifact | Why it is withheld |
 |---|---|
-| `FlowBird-Expand-v3` `Private` holdout split | Preserved unaccessed for blind future validation; only the `Open 248` split and its audited GT are published via Release `video-af-v1.2-open248` |
+| `FlowBIF-v5` `Private` holdout split & retired `Open 248` clips | `Private` split is preserved unaccessed for blind future validation; retired Open 248 clips were withdrawn and replaced by `FlowBIF-v5 Open 40` via Release `video-af-v1.3-flowbif-v5` |
 | Cross-brand vendor firmware video runners & compiled DLLs | Bound to vendor binaries/firmware assets; only published metrics, hashes, and Nikon stock coordinate predictions (`z8_stock_frame24.jsonl`) are distributed |
 
 ## 6. Conclusions that are not made

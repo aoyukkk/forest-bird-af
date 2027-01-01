@@ -54,8 +54,9 @@
 
 | 脚本 | 作用 |
 |---|---|
-| [`forest_bird_video_af_v1_2.py`](../benchmark/video-af-v1.2/README.zh-CN.md) | Video-AF v1.2（Open 248）校验、评分、分轨榜单与 80/20 静+动综合总分命令行工具 |
-| `video_af_v1_2.py` | 纯标准库 Video-AF v1.2 参考评分引擎（`VGU-Std`、`VGU-Prec`、`Eye-VGU`、连续性、运动补偿抖动、事件恢复与配对 Bootstrap） |
+| [`forest_bird_flowbif_v5.py`](../benchmark/flowbif-v5/README.zh-CN.md) | FlowBIF-v5（Open 40 · STGU-125）校验、评分、分轨榜单与 80/20 静+飞综合总分命令行工具 |
+| `video_af_stgu125.py` | 纯标准库 Video-AF v1.3（`STGU-125`）标签无关连续 125 ms 时空效用核心评分引擎 |
+| `video_af_v1_2.py` | 纯标准库视频几何、输入校验与 v1.2 辅助诊断库（`VGU-Std`、`Eye-VGU`、连续性与运动补偿抖动） |
 | [`forest_bird_benchmark_1500_v2_hq.py`](../benchmark/1500-v2-hq/README.zh-CN.md) | 品牌中立 Benchmark 1500 v2-HQ 校验、双协议评分（`composite-af-v4` + `hierarchical-af-ap-v1`）与 8 组复算 |
 | `hierarchical_af_ap_v1.py` | 纯标准库零超参三级层级相机 AF AP（`Eye AP / Head+ AP / Mask Bird+ AP`）与 RLE 掩码编解码 |
 | [`forest_bird_benchmark_1500.py`](../benchmark/1500/README.zh-CN.md) | 综合评分、空景误报、鸟眼 AP 与 8 组离线榜单复算 |

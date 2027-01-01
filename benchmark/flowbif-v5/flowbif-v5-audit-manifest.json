@@ -1,0 +1,520 @@
+{
+  "benchmark": "flowbif-v5-open40",
+  "protocol_id": "video-af-v1.3-stgu125",
+  "split": "open",
+  "private_set_accessed": false,
+  "p0_pass": true,
+  "p0_errors_total": 0,
+  "clips_count": 40,
+  "frames_count": 7680,
+  "events_count": 146,
+  "fps": 24,
+  "duration_per_clip_s": 8.0,
+  "score_plane": [
+    384,
+    256
+  ],
+  "crop_xyxy_source": [
+    100,
+    0,
+    1180,
+    720
+  ],
+  "scenarios": {
+    "俯冲急转": 8,
+    "双鸟空交": 6,
+    "开阔起飞": 6,
+    "空水空天": 4,
+    "远距小飞鸟": 8,
+    "高速横飞": 8
+  },
+  "frame_state_counts": {
+    "B": 160,
+    "E": 5212,
+    "H": 1540,
+    "N": 768
+  },
+  "instance_eye_visibility_counts": {
+    "hidden": 2108,
+    "visible": 5956
+  },
+  "annotation_and_audit_provenance": "Stage 1 multi-model brand-neutral annotation (Qwen3-VL-32B + SAM 2.1 Large + CoTracker3 + Molmo3-8B, zero camera-vendor weights), followed by 2-round independent visual cross-verification and frame-accurate repair across all 40/40 open clips with 0 P0 geometry/consistency errors.",
+  "clips": [
+    {
+      "clip_id": "V5001",
+      "scenario": "远距小飞鸟",
+      "final_states": {
+        "E": 189,
+        "H": 3
+      },
+      "changed_vs_stage1": 15,
+      "changed_by_round2_audit": 0,
+      "p0_errors": 0,
+      "audit_notes": ""
+    },
+    {
+      "clip_id": "V5003",
+      "scenario": "远距小飞鸟",
+      "final_states": {
+        "H": 20,
+        "E": 172
+      },
+      "changed_vs_stage1": 61,
+      "changed_by_round2_audit": 14,
+      "p0_errors": 0,
+      "audit_notes": "逐帧将 f22、f36–47 的眼点移到白眉下暗眼，f137 从脸颊上移至眼心，14 帧均在头框和轮廓内，P0=0。"
+    },
+    {
+      "clip_id": "V5005",
+      "scenario": "远距小飞鸟",
+      "final_states": {
+        "H": 192
+      },
+      "changed_vs_stage1": 192,
+      "changed_by_round2_audit": 0,
+      "p0_errors": 0,
+      "audit_notes": ""
+    },
+    {
+      "clip_id": "V5007",
+      "scenario": "远距小飞鸟",
+      "final_states": {
+        "H": 192
+      },
+      "changed_vs_stage1": 178,
+      "changed_by_round2_audit": 0,
+      "p0_errors": 0,
+      "audit_notes": ""
+    },
+    {
+      "clip_id": "V5009",
+      "scenario": "远距小飞鸟",
+      "final_states": {
+        "H": 190,
+        "B": 2
+      },
+      "changed_vs_stage1": 60,
+      "changed_by_round2_audit": 8,
+      "p0_errors": 0,
+      "audit_notes": "逐帧收紧八个头框至可见头喙，保留 H 和无眼状态，叠图复核及整片 P0 检查通过。"
+    },
+    {
+      "clip_id": "V5011",
+      "scenario": "远距小飞鸟",
+      "final_states": {
+        "H": 187,
+        "B": 5
+      },
+      "changed_vs_stage1": 42,
+      "changed_by_round2_audit": 2,
+      "p0_errors": 0,
+      "audit_notes": "f15–16 收紧头框上沿，纳入左侧短喙，维持 H 无眼，逐帧回看及 P0 通过。"
+    },
+    {
+      "clip_id": "V5013",
+      "scenario": "远距小飞鸟",
+      "final_states": {
+        "H": 192
+      },
+      "changed_vs_stage1": 95,
+      "changed_by_round2_audit": 0,
+      "p0_errors": 0,
+      "audit_notes": ""
+    },
+    {
+      "clip_id": "V5015",
+      "scenario": "远距小飞鸟",
+      "final_states": {
+        "H": 172,
+        "B": 20
+      },
+      "changed_vs_stage1": 106,
+      "changed_by_round2_audit": 6,
+      "p0_errors": 0,
+      "audit_notes": "翼下可辨的五帧重置头框，f139 头翼难分降 B，未补眼，逐帧叠图复核及 P0 通过。"
+    },
+    {
+      "clip_id": "V5017",
+      "scenario": "高速横飞",
+      "final_states": {
+        "E": 187,
+        "H": 5
+      },
+      "changed_vs_stage1": 34,
+      "changed_by_round2_audit": 4,
+      "p0_errors": 0,
+      "audit_notes": "保留 f125 遮挡，校正 f126–129 红褐额斑后方的黑眼，补 f129 被旧边线截断的头喙，P0=0。"
+    },
+    {
+      "clip_id": "V5019",
+      "scenario": "高速横飞",
+      "final_states": {
+        "E": 187,
+        "B": 5
+      },
+      "changed_vs_stage1": 17,
+      "changed_by_round2_audit": 0,
+      "p0_errors": 0,
+      "audit_notes": ""
+    },
+    {
+      "clip_id": "V5021",
+      "scenario": "高速横飞",
+      "final_states": {
+        "E": 189,
+        "H": 3
+      },
+      "changed_vs_stage1": 77,
+      "changed_by_round2_audit": 0,
+      "p0_errors": 0,
+      "audit_notes": ""
+    },
+    {
+      "clip_id": "V5023",
+      "scenario": "高速横飞",
+      "final_states": {
+        "E": 126,
+        "B": 14,
+        "H": 52
+      },
+      "changed_vs_stage1": 52,
+      "changed_by_round2_audit": 2,
+      "p0_errors": 0,
+      "audit_notes": "依据冠下眼区和邻帧重定两处背景眼，保留 E 并复算事件，叠图复核及整片 P0 检查通过。"
+    },
+    {
+      "clip_id": "V5025",
+      "scenario": "高速横飞",
+      "final_states": {
+        "E": 192
+      },
+      "changed_vs_stage1": 192,
+      "changed_by_round2_audit": 0,
+      "p0_errors": 0,
+      "audit_notes": ""
+    },
+    {
+      "clip_id": "V5027",
+      "scenario": "高速横飞",
+      "final_states": {
+        "E": 189,
+        "H": 3
+      },
+      "changed_vs_stage1": 35,
+      "changed_by_round2_audit": 0,
+      "p0_errors": 0,
+      "audit_notes": ""
+    },
+    {
+      "clip_id": "V5029",
+      "scenario": "高速横飞",
+      "final_states": {
+        "H": 18,
+        "E": 174
+      },
+      "changed_vs_stage1": 24,
+      "changed_by_round2_audit": 0,
+      "p0_errors": 0,
+      "audit_notes": ""
+    },
+    {
+      "clip_id": "V5031",
+      "scenario": "高速横飞",
+      "final_states": {
+        "E": 192
+      },
+      "changed_vs_stage1": 30,
+      "changed_by_round2_audit": 6,
+      "p0_errors": 0,
+      "audit_notes": "仅校正 f7、12、62、146、171、176 的侧眼，前两帧按较模糊的可见暗眼区定位，同步补齐其中 3 帧切眼的局部轮廓，逐帧回看及 P0 通过。"
+    },
+    {
+      "clip_id": "V5033",
+      "scenario": "俯冲急转",
+      "final_states": {
+        "E": 184,
+        "B": 4,
+        "H": 4
+      },
+      "changed_vs_stage1": 13,
+      "changed_by_round2_audit": 4,
+      "p0_errors": 0,
+      "audit_notes": "f105 仅见窄冠缘降 B，f110、112、113 沿冠、喙及颊缘修轮廓并保留原瞳心，叠图与 P0 通过。"
+    },
+    {
+      "clip_id": "V5035",
+      "scenario": "俯冲急转",
+      "final_states": {
+        "H": 186,
+        "B": 6
+      },
+      "changed_vs_stage1": 187,
+      "changed_by_round2_audit": 0,
+      "p0_errors": 0,
+      "audit_notes": ""
+    },
+    {
+      "clip_id": "V5037",
+      "scenario": "俯冲急转",
+      "final_states": {
+        "E": 164,
+        "B": 25,
+        "H": 3
+      },
+      "changed_vs_stage1": 91,
+      "changed_by_round2_audit": 13,
+      "p0_errors": 0,
+      "audit_notes": "逐帧沿头冠、钩喙及下颌补齐 13 帧轮廓，保留全部原眼点，并消除 f178 原轮廓自交，P0=0。"
+    },
+    {
+      "clip_id": "V5039",
+      "scenario": "俯冲急转",
+      "final_states": {
+        "E": 159,
+        "B": 27,
+        "H": 6
+      },
+      "changed_vs_stage1": 38,
+      "changed_by_round2_audit": 6,
+      "p0_errors": 0,
+      "audit_notes": "修正六处眼点与 f58 头框，沿 f105、112 可见额部补齐切眼边界，叠图复核及整片 P0 检查通过。"
+    },
+    {
+      "clip_id": "V5041",
+      "scenario": "俯冲急转",
+      "final_states": {
+        "E": 176,
+        "H": 8,
+        "B": 8
+      },
+      "changed_vs_stage1": 9,
+      "changed_by_round2_audit": 0,
+      "p0_errors": 0,
+      "audit_notes": ""
+    },
+    {
+      "clip_id": "V5043",
+      "scenario": "俯冲急转",
+      "final_states": {
+        "E": 158,
+        "H": 32,
+        "B": 2
+      },
+      "changed_vs_stage1": 47,
+      "changed_by_round2_audit": 4,
+      "p0_errors": 0,
+      "audit_notes": "f80–83 沿亮冠缘和右脸重描，保留头框、眼点与体框，叠图复核眼点在轮廓内，P0 通过。"
+    },
+    {
+      "clip_id": "V5045",
+      "scenario": "俯冲急转",
+      "final_states": {
+        "E": 167,
+        "H": 10,
+        "B": 15
+      },
+      "changed_vs_stage1": 46,
+      "changed_by_round2_audit": 21,
+      "p0_errors": 0,
+      "audit_notes": "f0–14 按黑眼与反光逐帧定位，补齐片头及六个俯冲帧的脸缘，f117 消除旧轮廓自交，叠图与 P0 通过。"
+    },
+    {
+      "clip_id": "V5047",
+      "scenario": "俯冲急转",
+      "final_states": {
+        "E": 168,
+        "B": 17,
+        "H": 7
+      },
+      "changed_vs_stage1": 55,
+      "changed_by_round2_audit": 4,
+      "p0_errors": 0,
+      "audit_notes": "f123 从腿爪改框可见头眼，f125 仅框露出的头喙并清眼，校准 f126 侧眼和 f134 头眼，补 f123、134 眼缘，P0=0。"
+    },
+    {
+      "clip_id": "V5049",
+      "scenario": "开阔起飞",
+      "final_states": {
+        "E": 192
+      },
+      "changed_vs_stage1": 10,
+      "changed_by_round2_audit": 6,
+      "p0_errors": 0,
+      "audit_notes": "六帧沿额顶至喙尖重画轮廓，原眼点和头框不变，叠图复核及整片 P0 检查通过。"
+    },
+    {
+      "clip_id": "V5051",
+      "scenario": "开阔起飞",
+      "final_states": {
+        "E": 186,
+        "H": 6
+      },
+      "changed_vs_stage1": 48,
+      "changed_by_round2_audit": 0,
+      "p0_errors": 0,
+      "audit_notes": ""
+    },
+    {
+      "clip_id": "V5053",
+      "scenario": "开阔起飞",
+      "final_states": {
+        "E": 189,
+        "H": 3
+      },
+      "changed_vs_stage1": 4,
+      "changed_by_round2_audit": 0,
+      "p0_errors": 0,
+      "audit_notes": ""
+    },
+    {
+      "clip_id": "V5055",
+      "scenario": "开阔起飞",
+      "final_states": {
+        "E": 190,
+        "H": 2
+      },
+      "changed_vs_stage1": 2,
+      "changed_by_round2_audit": 0,
+      "p0_errors": 0,
+      "audit_notes": ""
+    },
+    {
+      "clip_id": "V5057",
+      "scenario": "开阔起飞",
+      "final_states": {
+        "E": 173,
+        "H": 19
+      },
+      "changed_vs_stage1": 152,
+      "changed_by_round2_audit": 31,
+      "p0_errors": 0,
+      "audit_notes": "f92–95、136–154、176–183 逐帧校正至黑瞳，保留 E，f184 不变，同步补齐其中 21 帧切眼的局部轮廓，逐帧回看及 P0 通过。"
+    },
+    {
+      "clip_id": "V5059",
+      "scenario": "开阔起飞",
+      "final_states": {
+        "E": 189,
+        "H": 3
+      },
+      "changed_vs_stage1": 3,
+      "changed_by_round2_audit": 0,
+      "p0_errors": 0,
+      "audit_notes": ""
+    },
+    {
+      "clip_id": "V5061",
+      "scenario": "双鸟空交",
+      "final_states": {
+        "E": 192
+      },
+      "changed_vs_stage1": 118,
+      "changed_by_round2_audit": 18,
+      "p0_errors": 0,
+      "audit_notes": "校正交叉前后 b1 的 18 个眼点及 b2 的 3 个眼点，复位 b2 f98 头框并处理眼区和接触边界，f89–96 不变，叠图与 P0 通过。"
+    },
+    {
+      "clip_id": "V5063",
+      "scenario": "双鸟空交",
+      "final_states": {
+        "E": 183,
+        "H": 9
+      },
+      "changed_vs_stage1": 192,
+      "changed_by_round2_audit": 3,
+      "p0_errors": 0,
+      "audit_notes": "按黑冠和可见喙重框 b2 f105–107，保留无眼，修正交界处轮廓并分开灰鸟爪与白鸟头，P0=0。"
+    },
+    {
+      "clip_id": "V5065",
+      "scenario": "双鸟空交",
+      "final_states": {
+        "E": 192
+      },
+      "changed_vs_stage1": 114,
+      "changed_by_round2_audit": 24,
+      "p0_errors": 0,
+      "audit_notes": "重定白鸥 21 处眼点并补齐切眼边缘，补 f99–101 白翼尖及体框，修正同帧双鸟交叠及切眼，猛禽眼点不动，叠图复核及整片 P0 检查通过。"
+    },
+    {
+      "clip_id": "V5067",
+      "scenario": "双鸟空交",
+      "final_states": {
+        "E": 192
+      },
+      "changed_vs_stage1": 36,
+      "changed_by_round2_audit": 3,
+      "p0_errors": 0,
+      "audit_notes": "f79–81 沿黑鸟头脸与可见喙缘分开两鸟，扩展 b1 体框右缘，保留双眼点，叠图及相交检查通过，P0 为零。"
+    },
+    {
+      "clip_id": "V5069",
+      "scenario": "双鸟空交",
+      "final_states": {
+        "E": 177,
+        "H": 5,
+        "B": 10
+      },
+      "changed_vs_stage1": 150,
+      "changed_by_round2_audit": 15,
+      "p0_errors": 0,
+      "audit_notes": "分鸟重定 11 个眼点，补白鸟 f88–90 露喙并细分 f94–95 叉尾，修正相应眼区和接触边界，叠图与 P0 通过。"
+    },
+    {
+      "clip_id": "V5071",
+      "scenario": "双鸟空交",
+      "final_states": {
+        "E": 184,
+        "H": 8
+      },
+      "changed_vs_stage1": 164,
+      "changed_by_round2_audit": 3,
+      "p0_errors": 0,
+      "audit_notes": "沿 b1 f59、62、63 外侧羽片、羽隙和下伸羽尖补轮廓，体框随羽尖外扩，双鸟轮廓分离，P0=0。"
+    },
+    {
+      "clip_id": "V5073",
+      "scenario": "空水空天",
+      "final_states": {
+        "N": 192
+      },
+      "changed_vs_stage1": 0,
+      "changed_by_round2_audit": 0,
+      "p0_errors": 0,
+      "audit_notes": ""
+    },
+    {
+      "clip_id": "V5075",
+      "scenario": "空水空天",
+      "final_states": {
+        "N": 192
+      },
+      "changed_vs_stage1": 0,
+      "changed_by_round2_audit": 0,
+      "p0_errors": 0,
+      "audit_notes": ""
+    },
+    {
+      "clip_id": "V5077",
+      "scenario": "空水空天",
+      "final_states": {
+        "N": 192
+      },
+      "changed_vs_stage1": 0,
+      "changed_by_round2_audit": 0,
+      "p0_errors": 0,
+      "audit_notes": ""
+    },
+    {
+      "clip_id": "V5079",
+      "scenario": "空水空天",
+      "final_states": {
+        "N": 192
+      },
+      "changed_vs_stage1": 0,
+      "changed_by_round2_audit": 0,
+      "p0_errors": 0,
+      "audit_notes": ""
+    }
+  ]
+}

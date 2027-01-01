@@ -2,7 +2,7 @@
 
 **English** | [简体中文](brand-neutral-annotation-architecture.zh-CN.md)
 
-This document describes the complete open-weight multi-model annotation architecture and visual verification workflow used to produce **brand-neutral** Bird / Head / Eye + Pixel-Mask ground truth for [Benchmark 1500 v2-HQ](../../benchmark/1500-v2-hq/README.md) and [Video-AF v1.2 (Open 248)](../../benchmark/video-af-v1.2/README.md).
+This document describes the complete open-weight multi-model annotation architecture and visual verification workflow used to produce **brand-neutral** Bird / Head / Eye + Pixel-Mask ground truth for [Benchmark 1500 v2-HQ](../../benchmark/1500-v2-hq/README.md) and [FlowBIF-v5 (Open 40 · STGU-125)](../../benchmark/flowbif-v5/README.md).
 
 Source package: [`src/brand_neutral_annotator/`](../../src/brand_neutral_annotator/README.md) · Optional GPU dependencies: [`requirements-brand-neutral-annotator.txt`](../../requirements-brand-neutral-annotator.txt).
 

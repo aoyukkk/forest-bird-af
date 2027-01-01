@@ -1,0 +1,79 @@
+{
+  "protocol_id": "video-af-v1.3-stgu125",
+  "benchmark_id": "flowbif-v5-open40",
+  "frozen_date": "2027-01-01",
+  "score_plane": [
+    384,
+    256
+  ],
+  "source_resolution": [
+    1280,
+    720
+  ],
+  "crop_xyxy_source": [
+    100,
+    0,
+    1180,
+    720
+  ],
+  "fps": 24,
+  "primary_metric": "STGU-125",
+  "stgu_window_frames": 3,
+  "stgu_window_ms": 125.0,
+  "label_invariant": true,
+  "spatial_reward_table": {
+    "E": {
+      "hit_eye": 1.0,
+      "hit_head_near_eye_1r_to_2r": "0.50 + 0.50 * smooth_near_eye_q(d / r)",
+      "hit_head_ge_2r": 0.5,
+      "hit_body": 0.25
+    },
+    "H": {
+      "hit_head": 1.0,
+      "hit_body": 0.5
+    },
+    "B": {
+      "hit_body": 1.0
+    },
+    "error_background_distractor_or_N": -1.0,
+    "abstain_or_hold": 0.0
+  },
+  "eye_acceptance_radius": {
+    "alpha_head_diag": 0.15,
+    "min_px": 2.5,
+    "max_px": 6.0,
+    "fallback_px": 4.0,
+    "near_eye_multiplier": 2.0
+  },
+  "scenario_aggregation": "equal_scenario_ratio: 100 * sum_s(mean_{c in s} A_c) / sum_s(mean_{c in s} D_c)",
+  "empty_scene_penalty": "C_N = 100 * mean_{c in empty}(C3_n) / sum_s(mean_{c in s} D_c) (= 20% * EmptyFAR% across 5 visible + 1 empty scenarios)",
+  "composite_formula": {
+    "name": "static-bif-composite-80-20",
+    "expression": "0.80 * BM1500_v2_HQ(composite-af-v4) + 0.20 * FlowBIF_v5(STGU-125)",
+    "weights": {
+      "static": 0.8,
+      "bif": 0.2
+    },
+    "sensitivity_weights": [
+      [
+        0.7,
+        0.3
+      ],
+      [
+        0.5,
+        0.5
+      ]
+    ]
+  },
+  "auxiliary_metrics": [
+    "STGU-1",
+    "G_vis",
+    "C_N",
+    "Spatial_Eye_Hit",
+    "Strict_Eye_Hit",
+    "Video_AF_v1_2_VGU_Std",
+    "Video_AF_v1_2_Eye_VGU",
+    "Switch_125ms_per_s",
+    "Jitter_P95_px"
+  ]
+}
