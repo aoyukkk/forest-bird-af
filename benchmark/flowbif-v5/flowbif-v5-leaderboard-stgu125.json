@@ -787,8 +787,8 @@
       {
         "id": "pana_t15",
         "brand": "Panasonic",
-        "model_en": "Panasonic S5 II · Stock 3.74",
-        "model_zh": "Panasonic S5 II · 原厂 3.74",
+        "model_en": "Panasonic S5 II · Stock 3.7 (int. 3.74)",
+        "model_zh": "Panasonic S5 II · 原厂 3.7（内部 3.74）",
         "track": "Frame-24",
         "role": "main",
         "stgu_all6": {
@@ -883,8 +883,8 @@
       {
         "id": "a1p_spec256_center2x",
         "brand": "Sony (3rd-party)",
-        "model_en": "Sony α1 · 3rd-Party FW V2.00 (2× ROI)",
-        "model_zh": "Sony α1 · 三方固件 V2.00（点/区 2× ROI）",
+        "model_en": "Sony α1 · 3rd-Party FW V2.60 (2× ROI)",
+        "model_zh": "Sony α1 · 三方固件 V2.60（点/区 2× ROI）",
         "track": "Frame-24",
         "role": "main",
         "stgu_all6": {
@@ -979,8 +979,8 @@
       {
         "id": "z8_stock",
         "brand": "Nikon",
-        "model_en": "Nikon Z8 · Stock 744",
-        "model_zh": "Nikon Z8 · 原厂 744",
+        "model_en": "Nikon Z8 · Stock C 3.11 (744)",
+        "model_zh": "Nikon Z8 · 原厂 C 3.11（744）",
         "track": "Frame-24",
         "role": "main",
         "stgu_all6": {
@@ -1075,8 +1075,8 @@
       {
         "id": "a1p_spec256_2stage",
         "brand": "Sony (3rd-party)",
-        "model_en": "Sony α1 · 3rd-Party FW V2.00 (1-pass)",
-        "model_zh": "Sony α1 · 三方固件 V2.00（广域单全图）",
+        "model_en": "Sony α1 · 3rd-Party FW V2.60 (1-pass)",
+        "model_zh": "Sony α1 · 三方固件 V2.60（广域单全图）",
         "track": "Frame-24",
         "role": "main",
         "stgu_all6": {
@@ -1171,8 +1171,8 @@
       {
         "id": "a1ii_fw_s5_full",
         "brand": "Sony",
-        "model_en": "Sony α1 II · Stock 4.00 (Sens 5, =α7R V)",
-        "model_zh": "Sony α1 II · 原厂 4.00（= α7R V 同源）",
+        "model_en": "Sony α1 II · Stock 4.00 (Sens 5, =α7R V 4.00)",
+        "model_zh": "Sony α1 II · 原厂 4.00（= α7R V 4.00 同源）",
         "track": "Frame-24",
         "role": "main",
         "stgu_all6": {

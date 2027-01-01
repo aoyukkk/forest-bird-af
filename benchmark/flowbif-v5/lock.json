@@ -41,9 +41,9 @@
     "benchmark/flowbif-v5/flowbif-v5-clips.jsonl": "fae2ae44a308135d6c86da54fb382cc36464bbf90e642587834934b4bd21663a",
     "benchmark/flowbif-v5/flowbif-v5-events.jsonl": "6215b44008cdee23d9a49fa228cc6c819a846ff5cab5ada2d32151828d1dba2e",
     "benchmark/flowbif-v5/flowbif-v5-audit-manifest.json": "5e3919e3d761d83c0c2099ca9b6e0e82950d19d41455dcd4e95f95b836e1daef",
-    "benchmark/flowbif-v5/flowbif-v5-leaderboard-stgu125.json": "2783e63e3c1221e138c583e890380fb2bf89ed2170606868bb66a556d78f050c",
-    "benchmark/flowbif-v5/static-bif-composite-80-20.json": "ce74f4be3ecd3ba3f0ec206ae8941a1148f316d60f586eca4147a99dad318d0e",
-    "docs/figures/figure-static-bif-composite-80-20.png": "b63f74f620129d44a3f74086dcf26990e7ddfbae5d59271fe2b21c4478b34a8e"
+    "benchmark/flowbif-v5/flowbif-v5-leaderboard-stgu125.json": "001fea8c6bf40df5041a5dd4b92012286b508819bdf67fd13ba5d98a34106989",
+    "benchmark/flowbif-v5/static-bif-composite-80-20.json": "2d0e68b755259e8977d8dec26b05a985c96ea0f66636137c6730765e8dee9f34",
+    "docs/figures/figure-static-bif-composite-80-20.png": "950d8a432b7e0fc7ac1a2955ea17f43498c843cf84c19444939d1e0726528530"
   },
   "release_assets": [
     {

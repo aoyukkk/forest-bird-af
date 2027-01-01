@@ -147,7 +147,7 @@
     {
       "id": "pana_t15",
       "brand": "Panasonic",
-      "model": "Panasonic S5 II · 原厂 3.74",
+      "model": "Panasonic S5 II · 原厂 3.7（内部 3.74）",
       "video_track": "Frame-24",
       "bif_key": "pana_t15",
       "static": {
@@ -208,13 +208,13 @@
         "contrib_static_80": 57.44,
         "contrib_bif_20": 7.28
       },
-      "model_zh": "Panasonic S5 II · 原厂 3.74",
-      "model_en": "Panasonic S5 II · Stock 3.74"
+      "model_zh": "Panasonic S5 II · 原厂 3.7（内部 3.74）",
+      "model_en": "Panasonic S5 II · Stock 3.7 (int. 3.74)"
     },
     {
       "id": "a1p_spec256_center2x",
       "brand": "Sony (3rd-party)",
-      "model": "Sony α1 · 三方固件 V2.00（点/区 2× ROI）",
+      "model": "Sony α1 · 三方固件 V2.60（点/区 2× ROI）",
       "video_track": "Frame-24",
       "bif_key": "a1p_spec256_center2x",
       "static": {
@@ -267,13 +267,13 @@
         "contrib_static_80": 57.34,
         "contrib_bif_20": 6.93
       },
-      "model_zh": "Sony α1 · 三方固件 V2.00（点/区 2× ROI）",
-      "model_en": "Sony α1 · 3rd-Party FW V2.00 (2× ROI)"
+      "model_zh": "Sony α1 · 三方固件 V2.60（点/区 2× ROI）",
+      "model_en": "Sony α1 · 3rd-Party FW V2.60 (2× ROI)"
     },
     {
       "id": "a1ii_fw_s5_full",
       "brand": "Sony",
-      "model": "Sony α1 II · 原厂 4.00（= α7R V 同源）",
+      "model": "Sony α1 II · 原厂 4.00（= α7R V 4.00 同源）",
       "video_track": "Frame-24",
       "bif_key": "a1ii_fw_s5_full",
       "static": {
@@ -334,13 +334,13 @@
         "contrib_static_80": 56.85,
         "contrib_bif_20": 4.38
       },
-      "model_zh": "Sony α1 II · 原厂 4.00（= α7R V 同源）",
-      "model_en": "Sony α1 II · Stock 4.00 (Sens 5, =α7R V)"
+      "model_zh": "Sony α1 II · 原厂 4.00（= α7R V 4.00 同源）",
+      "model_en": "Sony α1 II · Stock 4.00 (Sens 5, =α7R V 4.00)"
     },
     {
       "id": "a1p_spec256_2stage",
       "brand": "Sony (3rd-party)",
-      "model": "Sony α1 · 三方固件 V2.00（广域单全图）",
+      "model": "Sony α1 · 三方固件 V2.60（广域单全图）",
       "video_track": "Frame-24",
       "bif_key": "a1p_spec256_2stage",
       "static": {
@@ -393,8 +393,8 @@
         "contrib_static_80": 48.05,
         "contrib_bif_20": 5.45
       },
-      "model_zh": "Sony α1 · 三方固件 V2.00（广域单全图）",
-      "model_en": "Sony α1 · 3rd-Party FW V2.00 (1-pass)"
+      "model_zh": "Sony α1 · 三方固件 V2.60（广域单全图）",
+      "model_en": "Sony α1 · 3rd-Party FW V2.60 (1-pass)"
     },
     {
       "id": "canon_m100",
@@ -466,7 +466,7 @@
     {
       "id": "z8_stock",
       "brand": "Nikon",
-      "model": "Nikon Z8 · 原厂 744",
+      "model": "Nikon Z8 · 原厂 C 3.11（744）",
       "video_track": "Frame-24",
       "bif_key": "z8_stock",
       "static": {
@@ -527,8 +527,8 @@
         "contrib_static_80": 42.92,
         "contrib_bif_20": 6.74
       },
-      "model_zh": "Nikon Z8 · 原厂 744",
-      "model_en": "Nikon Z8 · Stock 744"
+      "model_zh": "Nikon Z8 · 原厂 C 3.11（744）",
+      "model_en": "Nikon Z8 · Stock C 3.11 (744)"
     }
   ],
   "v3_mode_references": {
